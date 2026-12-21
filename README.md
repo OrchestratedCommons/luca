@@ -90,6 +90,12 @@ Windows (PowerShell), one line:
 Invoke-WebRequest -Uri https://luca.orchestratedcommons.org/install-luca.ps1 -OutFile install-luca.ps1; if ((Get-FileHash .\install-luca.ps1).Hash -ne '9ee41e5c98902bcf131529c82282c2e52fdd95a20a394a6938c335d146ac8592'.ToUpper()) { throw 'install-luca.ps1 checksum mismatch' }
 ```
 
+This command only downloads and checks the script. To run it, type this command in the same PowerShell window:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-luca.ps1
+```
+
 **Access key.** No access key is shipped with LUC Analytics or baked into the image. Each install
 generates its own key on its first start and keeps it in the `/data` volume (`/data/state/access-key`),
 so it survives restarts and upgrades of the container. The link is printed only when the key is
