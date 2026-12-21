@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": {
+      "title": "Type de fichier non pris en charge",
+      "body": "Ce type de fichier n’est pas pris en charge. Téléversez un CSV, un classeur Excel (.xlsx), un GeoJSON, un KML ou un shapefile compressé (.zip).",
+      "action": "Essayez un CSV, un fichier Excel (.xlsx), un GeoJSON, un KML ou un shapefile (.zip)."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "Fichier trop volumineux",
+      "body": "Ce fichier est trop volumineux. Divisez-le en listes plus petites et téléversez à nouveau.",
+      "action": "Divisez-le en listes plus petites."
+    },
+    "XLSX_TOO_WIDE": {
+      "title": "Feuille de calcul trop large",
+      "body": "Cette feuille de calcul contient trop de colonnes sur une ligne. Supprimez les colonnes en trop et téléversez à nouveau.",
+      "action": "Supprimez les colonnes en trop et réessayez."
+    },
+    "TOO_MANY_LOCATIONS": {
+      "title": "Trop d'emplacements",
+      "body": "Cette liste contient trop d'emplacements. Divisez-la en listes plus petites et téléversez à nouveau.",
+      "action": "Divisez-la en listes plus petites."
+    },
+    "EMPTY_LIST": {
+      "title": "Aucun emplacement trouvé",
+      "body": "Aucun emplacement n’a été trouvé dans ce fichier. Vérifiez que le fichier contient des lignes et réessayez.",
+      "action": "Vérifiez que le fichier contient des lignes."
+    },
+    "CORRUPT_ARCHIVE": {
+      "title": "Impossible d’ouvrir l’archive",
+      "body": "Cette archive n’a pas pu être ouverte. Réexportez le fichier et téléversez à nouveau.",
+      "action": "Réexportez puis téléversez à nouveau."
+    },
+    "CSV_MISSING_COLUMNS": {
+      "title": "Nous n’avons pas trouvé les colonnes des emplacements",
+      "body": "Nous n’avons pas pu déterminer quelles colonnes contiennent les emplacements. Utilisez la correspondance des champs pour nous les indiquer.",
+      "action": "Définissez la correspondance des champs et téléversez à nouveau."
+    },
+    "FIELD_MAP_INVALID": {
+      "title": "Cette colonne ne figure pas dans votre fichier",
+      "body": "La correspondance des champs désigne une colonne absente de votre fichier. Vérifiez-la puis réessayez.",
+      "action": "Vérifiez la correspondance des champs."
+    },
+    "NO_VALID_GEOMETRY": {
+      "title": "Aucun emplacement valide",
+      "body": "Aucun emplacement valide n’a été trouvé dans ce fichier. Vérifiez les coordonnées et réessayez.",
+      "action": "Vérifiez les coordonnées."
+    },
+    "GEOMETRY_SOURCE_AMBIGUOUS": {
+      "title": "Deux façons de placer ces emplacements",
+      "body": "Ce fichier comporte une colonne de forme et des colonnes de latitude/longitude, et elles ne concordent pas. Choisissez-en une dans la correspondance des champs.",
+      "action": "Choisissez les colonnes de l’emplacement dans la correspondance des champs."
+    },
+    "MALFORMED_KML": {
+      "title": "Impossible de lire le KML/KMZ",
+      "body": "Ce fichier KML/KMZ n’a pas pu être lu. Réexportez-le puis téléversez à nouveau.",
+      "action": "Réexportez puis téléversez à nouveau."
+    },
+    "POINT_SIZE_REQUIRED": {
+      "title": "Les emplacements ont besoin d’une taille",
+      "body": "Ce fichier contient des points sans taille. Indiquez la taille de chaque emplacement, puis téléversez à nouveau.",
+      "action": "Ajoutez une taille pour les emplacements ponctuels."
+    },
+    "SIZE_UNIT_REQUIRED": {
+      "title": "Choisissez une unité",
+      "body": "Une taille a été fournie sans unité. Choisissez hectares, kilomètres ou mètres : nous ne devinons jamais l’unité.",
+      "action": "Choisissez une unité."
+    },
+    "SIZE_COLUMN_NOT_FOUND": {
+      "title": "Colonne introuvable",
+      "body": "Nous n’avons pas trouvé cette colonne dans votre fichier. Vérifiez que l’en-tête est saisi exactement tel quel et réessayez.",
+      "action": "Vérifiez l’en-tête de la colonne."
+    },
+    "SIZE_VALUE_INVALID": {
+      "title": "Valeur de taille inutilisable",
+      "body": "Une ou plusieurs valeurs de taille sont manquantes, nulles ou trop grandes. Vérifiez ces lignes et téléversez à nouveau.",
+      "action": "Vérifiez les valeurs de taille."
+    },
+    "SOURCE_CRS_REQUIRED": {
+      "title": "Quelle projection cartographique ?",
+      "body": "Ces coordonnées ne sont pas en latitude et longitude WGS 84 comme attendu : elles ressemblent à celles d’une carte projetée (par exemple Web Mercator, EPSG:3857). Indiquez-nous la projection utilisée par le fichier et cliquez à nouveau sur le bouton Téléverser et analyser.",
+      "action": "Indiquez la projection du fichier."
+    },
+    "SOURCE_CRS_INVALID": {
+      "title": "Projection non reconnue",
+      "body": "Nous ne reconnaissons pas cette projection cartographique, ou elle ne peut pas être utilisée pour ce type de fichier. Choisissez-en une dans la liste et réessayez.",
+      "action": "Choisissez une projection prise en charge."
+    },
+    "SHAPEFILE_PRJ_MISSING": {
+      "title": "Le fichier .prj du shapefile est manquant",
+      "body": "Ce shapefile n’a pas de fichier .prj, sa projection cartographique est donc inconnue. Ajoutez le fichier .prj à l’archive zip ou choisissez la projection du fichier, puis téléversez-le à nouveau.",
+      "action": "Ajoutez le fichier .prj à l’archive zip ou choisissez la projection du fichier, puis téléversez-le à nouveau."
+    },
+    "INGEST_ERROR": {
+      "title": "Impossible de traiter le fichier",
+      "body": "Nous n’avons pas pu traiter ce fichier. Vérifiez le fichier et réessayez.",
+      "action": "Vérifiez le fichier et réessayez."
+    },
+    "DATASETS_UNAVAILABLE": {
+      "title": "Jeux de données indisponibles",
+      "body": "Les jeux de données d’analyse sont temporairement indisponibles. Veuillez réessayer sous peu.",
+      "action": "Réessayez sous peu."
+    },
+    "GEOMETRY_TOO_SMALL": {
+      "title": "Parcelle trop petite",
+      "body": "Parcelles trop petites pour une analyse : la perte de couvert arboré et les alertes (données à 10 m) demandent environ 0.016 ha ou plus, et les émissions (données d’environ 30 m à l’équateur) environ 0.16 ha ou plus. Sur des parcelles plus petites, un résultat d’émissions peut manquer ou valoir zéro. Une parcelle longue et étroite peut échouer quelle que soit sa taille si elle ne couvre le centre d’aucune cellule de données.",
+      "action": "Dessinez l’emplacement plus grand, ou donnez au point une taille plus grande."
+    },
+    "DATASETS_MISSING": {
+      "title": "Jeux de données introuvables",
+      "body": "LUC Analytics ne trouve pas ses jeux de données d’analyse. Définissez l’emplacement des données dans Paramètres, puis réessayez.",
+      "action": "Définissez l’emplacement des données dans Paramètres."
+    },
+    "DATASETS_KEY_MISSING": {
+      "title": "Clé AWS requise",
+      "body": "Les jeux de données d’analyse sont lus en ligne chez WRI, mais aucune clé AWS n’est définie : une nouvelle liste ne peut donc pas être analysée.",
+      "action": "Ouvrez Paramètres > Identifiants > AWS (jeux de données S3), saisissez votre clé, cliquez sur Vérifier les identifiants, cliquez sur Enregistrer, puis revenez à Nouvelle liste et ajoutez vos emplacements."
+    },
+    "SOURCE_CRS_UNREADABLE": {
+      "title": "Le système de coordonnées du jeu de données n’a pas pu être converti",
+      "body": "Un jeu de données d’analyse déclare un système de coordonnées que LUC Analytics ne peut ni lire ni convertir en WGS 84 (EPSG:4326) ; l’analyse s’est donc arrêtée plutôt que de deviner.",
+      "action": "Demandez à la personne qui a installé l’application de vérifier le système de coordonnées consigné dans le jeu de données nommé dans le message, ou de le remplacer par une copie en EPSG:4326."
+    },
+    "SOURCE_AREA_CRS": {
+      "title": "Jeu de données de surface hors WGS 84",
+      "body": "Un jeu de données de surface (aire de pixel, SBTN ou JRC) n’est pas en WGS 84 (EPSG:4326). Convertir ses aires par pixel modifierait les totaux ; l’analyse s’est donc arrêtée.",
+      "action": "Demandez à la personne qui a installé l’application de remplacer le jeu de données nommé dans le message par sa copie en EPSG:4326, ou de définir le bon emplacement des données dans Paramètres."
+    },
+    "INTERRUPTED": {
+      "title": "Téléversement interrompu",
+      "body": "Ce téléversement a été interrompu avant la fin. Veuillez relancer le téléversement.",
+      "action": "Relancez le téléversement."
+    },
+    "EXPIRED": {
+      "title": "Téléversement expiré",
+      "body": "Ce téléversement a expiré avant d’être validé. Veuillez téléverser à nouveau.",
+      "action": "Téléversez à nouveau."
+    },
+    "DISCARDED": {
+      "title": "Téléversement abandonné",
+      "body": "Ce téléversement a été annulé puis abandonné.",
+      "action": "Commencez un nouveau téléversement."
+    },
+    "INTERNAL": {
+      "title": "Erreur inattendue",
+      "body": "Une erreur inattendue s’est produite pendant le traitement de ce téléversement.",
+      "action": "Réessayez."
+    },
+    "THREAD_START_FAILED": {
+      "title": "Service de traitement indisponible",
+      "body": "Le service de traitement des téléversements est indisponible pour le moment. Veuillez réessayer.",
+      "action": "Réessayez."
+    },
+    "COMMIT_FAILED": {
+      "title": "Échec de validation",
+      "body": "Le téléversement n’a pas pu être validé. Veuillez réessayer la validation.",
+      "action": "Réessayez la validation."
+    },
+    "NETWORK_ERROR": {
+      "title": "Impossible de joindre le serveur",
+      "body": "Nous n’avons pas pu joindre le serveur. Vérifiez votre connexion et réessayez.",
+      "action": "Vérifiez votre connexion."
+    },
+    "_fallback5xx": {
+      "title": "Problème serveur",
+      "body": "Le serveur a mis trop de temps à répondre ou était inaccessible — essayez une liste plus petite ou réessayez.",
+      "action": "Essayez une liste plus petite ou réessayez."
+    },
+    "_fallback4xx": {
+      "title": "Problème de requête",
+      "body": "Nous n’avons pas pu traiter cette requête de téléversement. Vérifiez le fichier et réessayez.",
+      "action": "Vérifiez le fichier et réessayez."
+    },
+    "UPLOADS_DISABLED": {
+      "title": "Les téléversements sont désactivés",
+      "body": "Les téléversements sont désactivés dans la configuration de ce serveur : il est impossible de créer de nouvelles listes ou de les relancer.",
+      "action": "Pour les activer, définissez ingest.upload_enabled: true dans le config.yaml du serveur (sous Docker, /data/config.yaml) puis redémarrez l'application. N'activez les téléversements que lorsque la clé d'accès protège l'application."
+    }
+  },
+  "records": {
+    "GEOMETRY_INVALID": "Ligne {{row}} : la géométrie de l’emplacement n’a pas pu être lue.",
+    "POINT_SIZE_REQUIRED": "Ligne {{row}} : Point sans taille",
+    "SIZE_VALUE_INVALID": "Ligne {{row}} : une valeur de taille est absente, nulle ou trop grande pour être utilisée.",
+    "GEOMETRY_NOT_AREA": "Ligne {{row}} : Objet linéaire",
+    "GEOMETRY_SELF_INTERSECTION": "Ligne {{row}} : Auto-intersection",
+    "GEOMETRY_PINCHED": "Ligne {{row}} : Forme pincée",
+    "GEOMETRY_SPIKE": "Ligne {{row}} : Pointe de largeur nulle",
+    "GEOMETRY_PARTS_SHARE_EDGE": "Ligne {{row}} : Bords partagés",
+    "GEOMETRY_PARTS_OVERLAP": "Ligne {{row}} : Parties superposées",
+    "GEOMETRY_HOLE_CROSSING": "Ligne {{row}} : Trou sécant",
+    "GEOMETRY_HOLE_OUTSIDE": "Ligne {{row}} : Trou mal placé",
+    "GEOMETRY_HOLES_SPLIT": "Ligne {{row}} : Coupée par des trous",
+    "GEOMETRY_TOO_SMALL": "Ligne {{row}} : Parcelle trop petite",
+    "ANALYSIS_ERROR": "Ligne {{row}} : l’analyse a échoué pour cet emplacement.",
+    "DATASETS_UNAVAILABLE": "Ligne {{row}} : aucune couverture de données pour cet emplacement.",
+    "EF_LOSS_LAYER_MISSING": "Ligne {{row}} : Aucune donnée de perte de couvert arboré",
+    "SOURCE_CRS_UNREADABLE": "Ligne {{row}} : Le système de coordonnées du jeu de données n’a pas pu être converti",
+    "SOURCE_AREA_CRS": "Ligne {{row}} : Jeu de données de surface hors WGS 84",
+    "INTERNAL": "Ligne {{row}} : l’analyse a échoué pour une raison non reconnue.",
+    "LEGACY_UNCODED": "Ligne {{row}} : cet emplacement a échoué et la raison n’a pas été consignée sous une forme que nous pouvons classer."
+  }
+}

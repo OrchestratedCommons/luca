@@ -1,0 +1,59 @@
+{
+  "menu": {
+    "ariaLabel": "Help",
+    "buttonLabel": "Help (?)",
+    "about": "About",
+    "guide": "User guide",
+    "downloads": "Downloads"
+  },
+  "dialog": {
+    "close": "Close"
+  },
+  "about": {
+    "title": "About {{app}}",
+    "beta": "Beta",
+    "version": "Version",
+    "build": "Build",
+    "commitUnknown": "not recorded",
+    "license": "License",
+    "contact": "Contact",
+    "wriNote": "Not supported by WRI. LUC Analytics is an independent project. World Resources Institute (WRI) does not endorse, support or maintain it. Send inquiries and bugs to info@orchestratedcommons.org (note that there is no support commitment).",
+    "legalHeading": "License and notices",
+    "legal": {
+      "LICENSE": "License text",
+      "NOTICE": "Notice",
+      "DATA-ATTRIBUTION": "Data attribution",
+      "THIRD-PARTY-NOTICES": "Third-party notices"
+    },
+    "loadFailed": "The app information could not be loaded."
+  },
+  "downloads": {
+    "title": "Download the app",
+    "intro": "Each link downloads the newest image file of the app for Docker Desktop (.tar.gz). The check file (.sha256) has its own link. Download the two files. Select the build for your computer.",
+    "amd64Win": "Windows or Linux (Intel or AMD processor)",
+    "arm64": "Windows on ARM, or Mac with Apple silicon (M1 or later)",
+    "amd64Mac": "Mac with an Intel processor",
+    "download": "Download the image file",
+    "checksum": "Check file (SHA-256)",
+    "notConfigured": "No download link is set for this build.",
+    "howTo": "How to install the app: user guide, page 1",
+    "scriptsTitle": "Install or upgrade with one command",
+    "scriptsIntro": "The install script downloads the newest image file, checks it and starts the app. If the app is installed, the script upgrades it and keeps your data. For the steps, see the user guide, page 1.",
+    "scriptWindows": "Windows (PowerShell)",
+    "scriptMacLinux": "Mac or Linux (Terminal)",
+    "scriptDownload": "Download {{file}}",
+    "scriptInFolder": "{{file}} is in the download folder.",
+    "scriptRun": "Copy the command and paste it into the window. The command downloads the script and runs it.",
+    "scriptVerify": "Verify the script (optional, recommended)",
+    "scriptVerifyIntro": "Optional, recommended if you want to confirm the install script is unmodified since publication. The first command downloads the script and shows its SHA-256 value. Compare it with the value on the download page. If the values are the same, run the second command. The install script checks the app image automatically.",
+    "loadFailed": "The download links could not be loaded."
+  },
+  "guide": {
+    "contents": "User guide pages",
+    "englishFallback": "This page is not available in your language. It is shown in English.",
+    "loadFailed": "The user guide page could not be loaded."
+  },
+  "legal": {
+    "loadFailed": "The file could not be loaded."
+  }
+}

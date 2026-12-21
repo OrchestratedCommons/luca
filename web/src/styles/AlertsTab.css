@@ -1,0 +1,327 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.alerts-tab {
+  padding: 1rem 0;
+}
+
+.toolbar {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tint class: affirmative (strictly positive) gets a soft light red background and red text */
+.alerts-cell--present {
+  background-color: var(--luc-err-bg);
+  color: var(--luc-err);
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+/* AlertsTab-only base box geometry so plain/tinted values align. */
+.alerts-tab .alerts-cell-value {
+  display: inline-block;
+  box-sizing: border-box;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Additive AlertsTab-only override: keep shared .alerts-cell--present global for PostTab. */
+.alerts-tab .alerts-cell-value.alerts-cell--present {
+  font-weight: inherit;
+}
+
+/* Alerts window chip and range picker styles */
+.window-chip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.window-chip-badge {
+  background-color: var(--luc-chrome-soft);
+  color: var(--luc-chrome);
+  padding: 0.5rem 1rem;
+  border-radius: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--luc-chrome-soft);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.window-chip-badge:hover {
+  background-color: var(--luc-chrome-soft-strong); /* distinct hover background */
+  border-color: var(--luc-chrome);
+}
+
+/* "Use list default": shown beside the badge only while a saved configuration's alert range is on screen, so a range
+   a configuration decided can be put back to the list's own default without touching the saved configuration. */
+.window-chip-use-default {
+  margin-left: 0.4rem;
+  appearance: none;
+  background: transparent;
+  color: var(--luc-chrome);
+  border: 1px solid var(--luc-chrome-soft);
+  border-radius: 1rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.window-chip-use-default:hover {
+  background-color: var(--luc-chrome-soft);
+}
+
+.window-chip-use-default:focus-visible {
+  outline: 2px solid var(--luc-chrome);
+  outline-offset: 1px;
+}
+
+.window-picker-popover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 320px;
+  background: white;
+  border: 1px solid var(--luc-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 1.25rem;
+  z-index: 100;
+}
+
+.info-bubble {
+  font-size: 0.75rem;
+  color: var(--luc-muted);
+  background-color: var(--luc-bg);
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  border-left: 3px solid var(--luc-chrome);
+}
+
+.info-bubble p {
+  margin: 0;
+}
+
+.preset-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.preset-chip {
+  background-color: white;
+  border: 1px solid var(--luc-border);
+  border-radius: 1rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--luc-mid);
+  cursor: pointer;
+}
+
+.preset-chip:hover:not(:disabled) {
+  background-color: var(--luc-hairline);
+  border-color: var(--luc-muted-light);
+}
+
+.preset-chip.active {
+  background-color: var(--oc-ink);
+  border-color: var(--oc-ink);
+  color: white;
+}
+
+.preset-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.window-picker-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.form-row label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--luc-ink);
+}
+
+.date-input {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  outline: none;
+  width: 100%;
+}
+
+.date-input:focus {
+  border-color: var(--luc-chrome);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.btn-primary, .btn-secondary {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--luc-chrome);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--luc-chrome-strong);
+}
+
+.btn-primary:disabled {
+  background-color: var(--luc-border);
+  color: var(--luc-muted-light);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--luc-mid);
+  border: 1px solid var(--luc-border);
+}
+
+.btn-secondary:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-close-popover {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--luc-muted);
+  cursor: pointer;
+}
+
+.btn-close-popover:hover {
+  color: var(--luc-ink);
+}
+
+/* Pagination controls */
+.pagination-controls {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.5rem 0;
+}
+
+.pagination-btn {
+  background-color: white;
+  color: var(--luc-mid);
+  border: 1px solid var(--luc-border);
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: var(--luc-bg);
+  color: var(--luc-chrome);
+  border-color: var(--luc-chrome-soft);
+}
+
+.pagination-btn:disabled {
+  color: #c4c7c5;
+  border-color: #e3e3e3;
+  cursor: not-allowed;
+  background-color: #fdfdfd;
+}
+
+.pagination-info {
+  font-size: 0.875rem;
+  color: var(--luc-muted);
+}
+
+/*
+ * Responsive bottom-sheet for the shared date/window picker popover on narrow
+ * viewports. Shared by MapDateRangeChip and AlertsWindowChip.
+ * Breakpoint mirrors the existing precedent in MapLayers.css (@media max-width: 480px).
+ * NOTE: CSS @media cannot read a custom property, so the breakpoint is a literal 480px
+ * (see tokens.css comment). Keep in sync with MapLayers.css.
+ */
+@media (max-width: 480px) {
+  .window-picker-popover {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: 100vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: var(--luc-radius-lg) var(--luc-radius-lg) 0 0;
+    border-bottom: none;
+    box-shadow: 0 -4px 24px rgba(16, 24, 32, 0.18);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Stack Start/End inputs so each is usable on a ~320px phone. */
+  .window-picker-popover .window-picker-form {
+    gap: 0.75rem;
+  }
+
+  .window-picker-popover .form-row {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .window-picker-popover .form-row label {
+    gap: 0.25rem;
+  }
+
+  .window-picker-popover .date-input {
+    padding: 0.5rem 0.625rem;
+  }
+
+  .window-picker-popover .form-actions {
+    justify-content: stretch;
+    margin-top: 0.125rem;
+  }
+
+  .window-picker-popover .form-actions .btn-primary {
+    width: 100%;
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "chunks": [
+    {
+      "layer": "eftcl",
+      "factor": 1,
+      "R": 1,
+      "C": 1,
+      "row0": 512,
+      "col0": 512,
+      "h": 2,
+      "w": 2,
+      "raster": "KLUv/SAIQQAABAAEAAQABAA=",
+      "year_raster": "KLUv/SAEIQAABhkAGQ==",
+      "codes": [
+        6,
+        25,
+        0,
+        25
+      ],
+      "share_raster": null,
+      "shares": null,
+      "share_years": null,
+      "year_share_raster": null,
+      "year_shares": null
+    },
+    {
+      "layer": "tcl",
+      "factor": 1,
+      "R": 1,
+      "C": 1,
+      "row0": 512,
+      "col0": 512,
+      "h": 2,
+      "w": 2,
+      "raster": "KLUv/SAIQQAABAAEAAQABAA=",
+      "year_raster": null,
+      "codes": null,
+      "share_raster": null,
+      "shares": null,
+      "share_years": null,
+      "year_share_raster": null,
+      "year_shares": null
+    },
+    {
+      "layer": "eftcl",
+      "factor": 8,
+      "R": 1,
+      "C": 1,
+      "row0": 512,
+      "col0": 512,
+      "h": 2,
+      "w": 2,
+      "raster": "KLUv/SAIQQAARQZEBkIGQwY=",
+      "year_raster": "KLUv/SAEIQAAFxgACg==",
+      "codes": [
+        23,
+        24,
+        0,
+        10
+      ],
+      "share_raster": "KLUv/SAEIQAAxEAABA==",
+      "shares": [
+        196,
+        64,
+        0,
+        4
+      ],
+      "share_years": [
+        2010,
+        2023,
+        2024
+      ],
+      "year_share_raster": "KLUv/SAMYQAAwAQAAABAAAAABAAA",
+      "year_shares": [
+        192,
+        4,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ]
+    }
+  ]
+}

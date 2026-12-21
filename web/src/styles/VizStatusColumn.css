@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.viz-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--luc-radius);
+  border: 1px solid;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.viz-badge__icon {
+  font-size: 0.7rem;
+}
+
+.viz-badge--idle {
+  color: var(--luc-muted);
+  background: var(--luc-bg);
+  border-color: var(--luc-border);
+}
+
+.viz-badge--requested {
+  color: var(--luc-chrome);
+  background: var(--luc-chrome-soft);
+  border-color: var(--luc-chrome-soft-strong);
+}
+
+.viz-badge--processing {
+  color: var(--luc-info);
+  background: var(--luc-info-bg);
+  border-color: var(--luc-info);
+}
+
+.viz-badge--processing .viz-badge__icon {
+  animation: viz-processing-spin 1.1s linear infinite;
+}
+
+.viz-badge--complete {
+  color: var(--luc-ok);
+  background: var(--luc-ok-bg);
+  border-color: var(--luc-ok);
+}
+
+.viz-badge--failed {
+  color: var(--luc-err);
+  background: var(--luc-err-bg);
+  border-color: var(--luc-err-border);
+}
+
+.viz-action {
+  margin-left: 0.25rem;
+}
+
+.viz-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@keyframes viz-processing-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz-badge--processing .viz-badge__icon {
+    animation: none;
+  }
+}
+
+.viz-load-hint {
+  color: var(--luc-warn-ink);
+  background: var(--luc-warn-bg);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--luc-radius);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}

@@ -1,0 +1,201 @@
+{
+  "errors": {
+    "UNSUPPORTED_FORMAT": {
+      "title": "Unsupported file type",
+      "body": "That file type isn’t supported. Upload a CSV, Excel workbook (.xlsx), GeoJSON, KML, or a zipped shapefile.",
+      "action": "Try a CSV, Excel (.xlsx), GeoJSON, KML, or shapefile (.zip)."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "File too large",
+      "body": "That file is too large. Split it into smaller lists and upload again.",
+      "action": "Split into smaller lists."
+    },
+    "XLSX_TOO_WIDE": {
+      "title": "Spreadsheet too wide",
+      "body": "This spreadsheet has too many columns in one row. Remove extra columns and upload again.",
+      "action": "Remove extra columns and try again."
+    },
+    "TOO_MANY_LOCATIONS": {
+      "title": "Too many locations",
+      "body": "That list has too many locations. Split it into smaller lists and upload again.",
+      "action": "Split into smaller lists."
+    },
+    "EMPTY_LIST": {
+      "title": "No locations found",
+      "body": "No locations were found in that file. Check the file has rows and try again.",
+      "action": "Check the file has rows."
+    },
+    "CORRUPT_ARCHIVE": {
+      "title": "Archive couldn’t be opened",
+      "body": "That archive couldn’t be opened. Re-export the file and upload again.",
+      "action": "Re-export and upload again."
+    },
+    "CSV_MISSING_COLUMNS": {
+      "title": "We couldn’t find the location columns",
+      "body": "We couldn’t tell which columns hold the locations. Use the field mapping to point us at them.",
+      "action": "Set the field mapping and upload again."
+    },
+    "FIELD_MAP_INVALID": {
+      "title": "That column isn’t in your file",
+      "body": "The field mapping points at a column that isn’t in your file. Check the mapping and try again.",
+      "action": "Check the field mapping."
+    },
+    "NO_VALID_GEOMETRY": {
+      "title": "No valid locations",
+      "body": "No valid locations were found in that file. Check the coordinates and try again.",
+      "action": "Check the coordinates."
+    },
+    "GEOMETRY_SOURCE_AMBIGUOUS": {
+      "title": "Two ways to place these locations",
+      "body": "This file has a shape column and latitude/longitude columns, and they don't agree. Choose one in the field mapping.",
+      "action": "Choose the location columns in the field mapping."
+    },
+    "MALFORMED_KML": {
+      "title": "KML/KMZ couldn’t be read",
+      "body": "That KML/KMZ file couldn’t be read. Re-export it and upload again.",
+      "action": "Re-export and upload again."
+    },
+    "POINT_SIZE_REQUIRED": {
+      "title": "Locations need a size",
+      "body": "This file holds single points with no size. Tell us how big each location is, then upload again.",
+      "action": "Add a size for point locations."
+    },
+    "SIZE_UNIT_REQUIRED": {
+      "title": "Choose a unit",
+      "body": "A size was given without a unit. Pick hectares, kilometers, or meters — we never guess the unit.",
+      "action": "Pick a unit."
+    },
+    "SIZE_COLUMN_NOT_FOUND": {
+      "title": "Column not found",
+      "body": "We couldn’t find that column in your file. Check the heading is typed exactly as it appears and try again.",
+      "action": "Check the column heading."
+    },
+    "SIZE_VALUE_INVALID": {
+      "title": "Size value can’t be used",
+      "body": "One or more size values are missing, zero, or too large to use. Check those rows and upload again.",
+      "action": "Check the size values."
+    },
+    "SOURCE_CRS_REQUIRED": {
+      "title": "Which map projection?",
+      "body": "These coordinates aren't in expected WGS 84 latitude and longitude - they look like a projected map (for example Web Mercator, EPSG:3857). Tell us which projection the file uses and click the upload & analyze button again.",
+      "action": "Tell us which projection the file uses."
+    },
+    "SOURCE_CRS_INVALID": {
+      "title": "Projection not recognized",
+      "body": "We don’t recognize that map projection, or it can’t be used for this file type. Pick one from the list and try again.",
+      "action": "Pick a supported projection."
+    },
+    "SHAPEFILE_PRJ_MISSING": {
+      "title": "Shapefile is missing its .prj file",
+      "body": "This shapefile has no .prj file, so its map projection is unknown. Add the .prj file to the zip, or choose the file's projection, then upload again.",
+      "action": "Add the .prj file to the zip, or choose the file's projection, then upload again."
+    },
+    "INGEST_ERROR": {
+      "title": "Couldn’t process file",
+      "body": "We couldn’t process that file. Check the file and try again.",
+      "action": "Check the file and try again."
+    },
+    "DATASETS_UNAVAILABLE": {
+      "title": "Datasets unavailable",
+      "body": "Analysis datasets are temporarily unavailable. Please try again shortly.",
+      "action": "Try again shortly."
+    },
+    "GEOMETRY_TOO_SMALL": {
+      "title": "Plot too small",
+      "body": "Plots too small for an analysis: forest loss and alerts (10 m data) need about 0.016 ha or more, and emissions (about 30 m data at the equator) about 0.16 ha or more. On smaller plots an emissions result may be missing or zero. A long, narrow plot can fail at any size if it covers the center of no data cell.",
+      "action": "Draw the location larger, or give the point a larger size."
+    },
+    "DATASETS_MISSING": {
+      "title": "Datasets not found",
+      "body": "LUC Analytics can’t find its analysis datasets. Set the dataset location in Settings, then try again.",
+      "action": "Set the dataset location in Settings."
+    },
+    "DATASETS_KEY_MISSING": {
+      "title": "AWS key needed",
+      "body": "The analysis datasets are read from WRI online, but no AWS key is set, so a new list cannot be analyzed.",
+      "action": "Open Settings > Credentials > AWS (S3 datasets), enter your key, push Check credentials, push Save, then return to New list and add your locations."
+    },
+    "SOURCE_CRS_UNREADABLE": {
+      "title": "Dataset coordinate system could not be converted",
+      "body": "An analysis dataset declares a coordinate system that LUC Analytics cannot read or convert to WGS 84 (EPSG:4326), so the analysis stopped instead of guessing.",
+      "action": "Ask the person who installed the app to check the coordinate system recorded in the dataset named in the message, or to replace it with an EPSG:4326 copy."
+    },
+    "SOURCE_AREA_CRS": {
+      "title": "Area dataset not in WGS 84",
+      "body": "An area dataset (pixel area, SBTN or JRC) is not in WGS 84 (EPSG:4326). Converting its per-pixel areas would change the totals, so the analysis stopped.",
+      "action": "Ask the person who installed the app to replace the dataset named in the message with its EPSG:4326 copy, or set the right dataset location in Settings."
+    },
+    "INTERRUPTED": {
+      "title": "Upload interrupted",
+      "body": "This upload was interrupted before completion. Please retry the upload.",
+      "action": "Retry the upload."
+    },
+    "EXPIRED": {
+      "title": "Upload expired",
+      "body": "This upload expired before it was committed. Please upload again.",
+      "action": "Upload again."
+    },
+    "DISCARDED": {
+      "title": "Upload discarded",
+      "body": "This upload was canceled and discarded.",
+      "action": "Start a new upload."
+    },
+    "INTERNAL": {
+      "title": "Unexpected error",
+      "body": "An unexpected error occurred while processing this upload.",
+      "action": "Try again."
+    },
+    "THREAD_START_FAILED": {
+      "title": "Worker unavailable",
+      "body": "The upload worker is unavailable right now. Please retry.",
+      "action": "Retry."
+    },
+    "COMMIT_FAILED": {
+      "title": "Commit failed",
+      "body": "The upload could not be committed. Please retry commit.",
+      "action": "Retry commit."
+    },
+    "NETWORK_ERROR": {
+      "title": "Can’t reach the server",
+      "body": "We couldn’t reach the server. Check your connection and try again.",
+      "action": "Check your connection."
+    },
+    "_fallback5xx": {
+      "title": "Server problem",
+      "body": "The server took too long or was unreachable — try a smaller list or retry.",
+      "action": "Try a smaller list or retry."
+    },
+    "_fallback4xx": {
+      "title": "Request problem",
+      "body": "We couldn’t process that upload request. Check the file and try again.",
+      "action": "Check the file and try again."
+    },
+    "UPLOADS_DISABLED": {
+      "title": "Uploads are disabled",
+      "body": "Uploads are disabled in this server's configuration, so new lists cannot be created or run again.",
+      "action": "To enable them, set ingest.upload_enabled: true in the server's config.yaml (in Docker, /data/config.yaml) and restart the app. Enable uploads only when the access key protects the app."
+    }
+  },
+  "records": {
+    "GEOMETRY_INVALID": "Row {{row}}: the location geometry could not be read.",
+    "POINT_SIZE_REQUIRED": "Row {{row}}: Point with no size",
+    "SIZE_VALUE_INVALID": "Row {{row}}: a size value is missing, zero, or too large to use.",
+    "GEOMETRY_NOT_AREA": "Row {{row}}: Line object",
+    "GEOMETRY_SELF_INTERSECTION": "Row {{row}}: Self-intersection",
+    "GEOMETRY_PINCHED": "Row {{row}}: Pinched shape",
+    "GEOMETRY_SPIKE": "Row {{row}}: Zero-width spike",
+    "GEOMETRY_PARTS_SHARE_EDGE": "Row {{row}}: Shared edges",
+    "GEOMETRY_PARTS_OVERLAP": "Row {{row}}: Overlapping parts",
+    "GEOMETRY_HOLE_CROSSING": "Row {{row}}: Crossing hole",
+    "GEOMETRY_HOLE_OUTSIDE": "Row {{row}}: Misplaced hole",
+    "GEOMETRY_HOLES_SPLIT": "Row {{row}}: Split by holes",
+    "GEOMETRY_TOO_SMALL": "Row {{row}}: Plot too small",
+    "ANALYSIS_ERROR": "Row {{row}}: analysis failed for this location.",
+    "DATASETS_UNAVAILABLE": "Row {{row}}: no dataset coverage for this location.",
+    "EF_LOSS_LAYER_MISSING": "Row {{row}}: No tree cover loss data",
+    "SOURCE_CRS_UNREADABLE": "Row {{row}}: Dataset coordinate system could not be converted",
+    "SOURCE_AREA_CRS": "Row {{row}}: Area dataset not in WGS 84",
+    "INTERNAL": "Row {{row}}: analysis failed for an unrecognized reason.",
+    "LEGACY_UNCODED": "Row {{row}}: this location failed and the reason was not recorded in a form we can classify."
+  }
+}

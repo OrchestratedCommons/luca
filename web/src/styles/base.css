@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+:root {
+  --font-sans: var(--luc-font);   /* Inter throughout */
+  accent-color: var(--luc-chrome);
+}
+
+html, body, #root {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+/* Form controls & table elements reset to UA fonts (often serif/mono); force inherit. */
+button, input, select, textarea, table, th, td {
+  font-family: inherit;
+}
+
+/* --- Shared component classes (used by multiple components; one source of truth) --- */
+
+/* Download button (prominent, filled chrome) */
+.download-button {
+  background-color: var(--luc-chrome);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.download-button:hover { background-color: var(--luc-chrome-strong); }
+
+/* Inline error text (download-failure spans in PostTab/AlertsTab toolbars). */
+.error-text { color: var(--luc-err); font-size: 0.875rem; }
+
+/* Drivers accordion toggle (mirrors .action-button visual language) */
+.drivers-accordion-header { display: inline-flex; align-items: center; gap: 0.4rem; }
+.drivers-accordion-toggle {
+  background: none;
+  border: 1px solid var(--luc-chrome);
+  color: var(--luc-chrome);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+}
+.drivers-accordion-toggle:hover { background-color: var(--luc-chrome); color: #fff; }
+
+/* An overlay takes programmatic focus when it opens (hooks/useModalFocus.ts) so keyboard and screen-reader users
+   start inside it. The overlay itself is not a control, so it draws no focus ring; its controls keep theirs. */
+[role="dialog"][tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Sortable table headers: the header text is a button for the keyboard and reads as plain header text. A header
+   with its own controls gets a sort button that is shown only while it has keyboard focus. */
+.header-sort-button {
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.header-sort-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.header-sort-button--focus-only:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

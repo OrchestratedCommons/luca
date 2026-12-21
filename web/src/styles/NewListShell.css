@@ -1,0 +1,339 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.new-list-shell {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--luc-surface);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-sans);
+}
+
+.new-list-shell h1 {
+  font-size: 1.8rem;
+  color: var(--luc-ink);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.new-list-shell-note {
+  font-size: 0.95rem;
+  color: var(--luc-mid);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.list-link {
+  display: inline-block;
+  color: var(--luc-chrome);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.list-link:hover {
+  text-decoration: underline;
+}
+
+.new-list-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.new-list-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.new-list-field > span { font-size: 0.9rem; color: var(--luc-ink); font-weight: 500; }
+.new-list-field em { color: var(--luc-muted); font-style: normal; font-weight: 400; }
+.new-list-field input[type="text"] {
+  border: 1px solid var(--luc-border); border-radius: 4px; padding: 0.5rem 0.6rem; font-size: 0.95rem;
+}
+.new-list-file-picker { display: flex; align-items: center; }
+.new-list-file-picker-button {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  background: var(--luc-surface);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.new-list-file-picker-button:hover { background: color-mix(in srgb, var(--luc-border) 25%, white); }
+.new-list-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.new-list-actions { display: flex; align-items: center; gap: 1.25rem; margin-top: 0.5rem; }
+.new-list-submit {
+  background-color: var(--luc-chrome); color: #fff; border: none; border-radius: 4px;
+  padding: 0.55rem 1.1rem; font-size: 0.95rem; font-weight: 500; cursor: pointer;
+}
+.new-list-submit:hover:not(:disabled) { background-color: var(--luc-chrome-strong); }
+.new-list-submit:disabled { background-color: var(--luc-border); cursor: not-allowed; }
+.new-list-view-link { text-decoration: none; display: inline-block; }
+.new-list-upload-hint { font-size: 0.9rem; color: var(--luc-muted); margin-top: 1rem; }
+.new-list-progress { width: 100%; height: 1rem; margin: 0.75rem 0 0.25rem; }
+.new-list-report { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+.new-list-report th, .new-list-report td { border: 1px solid var(--luc-border); padding: 0.4rem 0.5rem; font-size: 0.85rem; text-align: left; }
+.new-list-report-error { background: color-mix(in srgb, var(--luc-err-bg) 80%, white); }
+.new-list-incomplete-warning { color: var(--luc-err-strong); font-weight: 600; margin: 0.25rem 0 0.8rem; }
+.new-list-success-name { font-size: 1.05rem; font-weight: 600; color: var(--luc-ink); margin: 0.25rem 0 1rem; }
+.new-list-runstatus { display: grid; grid-template-columns: repeat(3, auto); gap: 0.25rem 1.5rem;
+  margin: 0 0 1.25rem; }
+.new-list-runstatus dt { font-size: 0.8rem; color: var(--luc-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.new-list-runstatus dd { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--luc-ink); }
+.new-list-runstatus-partial dd { color: var(--luc-warn-ink); }
+.new-list-runstatus-pending { color: var(--luc-muted); margin: 0 0 1.25rem; }
+.new-list-error {
+  background-color: var(--luc-err-bg); border: 1px solid var(--luc-err-border); color: var(--luc-err);
+  border-radius: 4px; padding: 0.75rem 1rem;
+}
+.new-list-error-message {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--luc-err-strong);
+}
+.new-list-error-technical-details {
+  margin-top: 0.6rem;
+}
+.new-list-error-technical-summary {
+  cursor: pointer;
+  color: var(--luc-muted);
+  font-size: 0.85rem;
+}
+.new-list-error-technical {
+  margin: 0.45rem 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--luc-muted);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.new-list-error-code {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.new-list-error-raw {
+  font-weight: 400;
+}
+.new-list-error-detail { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem;
+  margin: 0; font-size: 0.85rem; }
+.new-list-error-detail dt { font-weight: 600; }
+.new-list-error-detail dd { margin: 0; }
+
+/* Manual field-map step. Auto-map stays the default and stays low-friction;
+   the "Change field mapping" action is always present and is NOT styled as an error. */
+.new-list-fieldmap {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.new-list-fieldmap-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.new-list-fieldmap-advanced {
+  justify-self: start;
+  background: none;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+}
+.new-list-fieldmap-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.new-list-fieldmap-table th,
+.new-list-fieldmap-table td { text-align: left; padding: 0.3rem 0.5rem; vertical-align: top; }
+.new-list-fieldmap-samples { color: var(--luc-muted); font-variant-numeric: tabular-nums; }
+.new-list-fieldmap-required { margin: 0; color: var(--luc-err-strong); font-size: 0.9rem; }
+/* The CONTEXTUAL Area/Radius fieldset. It carries `new-list-size` too, so it inherits
+   the size-section rules below for the shared readback/blocked children; this rule adds only the
+   boxed framing that sets a required in-flow prompt apart from the optional panel. */
+.new-list-size-entry {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+}
+/* --- size-for-point-locations section --- */
+.new-list-size { border-top: 1px solid var(--luc-border, #ddd); padding-top: 0.75rem; }
+.new-list-size-heading {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0; font-size: 1rem; font-weight: 600;
+}
+.new-list-size-toggle {
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; line-height: 1; padding: 0.15rem 0.35rem;
+}
+.new-list-size-body { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.new-list-size-help { margin: 0; font-size: 0.85rem; color: var(--luc-muted); }
+.new-list-size-source { border: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.new-list-size-source legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.new-list-size-source label { display: flex; align-items: center; gap: 0.4rem; }
+.new-list-size-step { border: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.new-list-size-source + .new-list-size-step { margin-top: 0.3rem; }
+.new-list-size-step > legend { font-weight: 600; padding: 0; margin-bottom: 0.1rem; }
+.new-list-size-kind { border: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.new-list-size-kind legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.new-list-size-buffer-toggle { display: flex; align-items: center; gap: 0.4rem; }
+/* Buffer + readback state is carried by TEXT, never by colour alone (a11y). */
+.new-list-size-readback { display: grid; gap: 0.2rem; font-size: 0.9rem; }
+.new-list-size-readback-note { color: var(--luc-muted); font-size: 0.8rem; }
+.new-list-size-readback-ring { margin-top: 0.35rem; }
+.new-list-size-blocked { margin: 0; font-size: 0.85rem; color: var(--luc-err-strong, #a11); }
+.new-list-size-kind-option { display: flex; align-items: center; gap: 0.4rem; }
+.new-list-size-kind-option > span { font-size: 0.9rem; color: var(--luc-ink); font-weight: 500; }
+.new-list-size-unit-inline { display: flex; align-items: center; gap: 0.4rem; }
+
+/* Manual single-location block. The two creation blocks are mutually exclusive;
+   the selector is the one explicit choice, and exactly one block's fields are live. */
+.new-list-block-select {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.6rem 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.new-list-block-select legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.new-list-block-option { display: flex; align-items: center; gap: 0.4rem; }
+.new-list-block-option > span { font-size: 0.95rem; color: var(--luc-ink); font-weight: 500; }
+.new-list-manual-block { display: flex; flex-direction: column; gap: 1.25rem; }
+.new-list-upload-block { display: flex; flex-direction: column; gap: 1.25rem; }
+.new-list-manual-geometry {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.6rem 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.new-list-manual-geometry legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.new-list-coord-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: end; }
+.new-list-remove-point {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  background: none;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--luc-err-strong);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.new-list-remove-point:disabled { color: var(--luc-muted); cursor: not-allowed; }
+.new-list-coord-row input[type="text"] {
+  border: 1px solid var(--luc-border); border-radius: 4px; padding: 0.5rem 0.6rem; font-size: 0.95rem;
+}
+
+/* ── Import review table ───────────────────────────────────────────────────────────────────────────────
+   The review screen is evidence-dense (5 columns), so it is the one new-list state that gets a wider
+   shell. The decision bar is sticky under the title: Commit/Discard stay reachable at any row count. */
+.new-list-shell--review {
+  max-width: 1100px;
+}
+
+.new-list-review-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;                    /* above the DataTable header (3) and its pinned cells (5) */
+  background: var(--luc-bg);     /* opaque, so rows scrolling under it do not show through */
+  padding: 0.75rem 0 0.5rem;
+  border-bottom: 1px solid var(--luc-border);
+}
+
+.new-list-review-actions {
+  flex-wrap: wrap;
+}
+
+.new-list-review-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--luc-mid);
+}
+
+.new-list-review-stat-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--luc-chrome);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* D8's "ERRORS 8 →": the arrow is presentational (CSS content), so the stat's text stays the number and
+   an assistive reader hears the button's aria-label, not a glyph. */
+.new-list-review-stat-button::after {
+  content: ' →';
+}
+
+.new-list-review-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.new-list-review-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.new-list-review-chips button {
+  border: 1px solid var(--luc-border);
+  border-radius: 999px;
+  background: var(--luc-surface);
+  color: var(--luc-mid);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.new-list-review-chips button[aria-pressed='true'] {
+  border-color: var(--luc-chrome);
+  color: var(--luc-chrome);
+  font-weight: 600;
+}
+
+.new-list-review-chips button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.new-list-review-search {
+  min-width: 18rem;
+}
+
+.new-list-review-table-region:focus {
+  outline: 2px solid var(--luc-chrome);
+  outline-offset: 2px;
+}
+
+/* D11: explanations wrap rather than truncate; the cap keeps a long sentence readable. */
+.new-list-review-table-region .data-cell:last-child {
+  white-space: normal;
+  max-width: 48ch;
+}
+
+.new-list-review-nomatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+@media (max-width: 600px) {
+  .new-list-review-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .new-list-review-search {
+    min-width: 0;
+    width: 100%;
+  }
+}

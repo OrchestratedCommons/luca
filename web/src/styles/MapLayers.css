@@ -1,0 +1,1085 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.map-key {
+  position: absolute;
+  /* Reserved top lane. A surface that mounts the Analysis-layers toggle declares --luc-analysis-lane
+     on its map wrapper (drawer: .location-boundary-map; MapView: .map-container), and the Map Key
+     is pushed below the toggle by it. The custom property inherits through .map-container,
+     .leaflet-container and .map-key even though the toggle is not an ancestor of the Map Key.
+     Surfaces with no toggle resolve the 0px fallback and lay out unchanged. */
+  top: calc(8px + var(--luc-analysis-lane, 0px));
+  right: 8px;
+  z-index: 900;
+  z-index: var(--mapview-z-overlay-panels, 900);
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 8px;
+  min-width: 280px;                                                  /* preserved width contract */
+  /* Reserve the map's top-left control column so the right-pinned panel can never reach the Leaflet
+     zoom buttons. Leftmost possible left edge = GUTTER - right(8px) = 56px, against a zoom-control
+     right edge of ~40px (leaflet.css margin-left:10px + 26/30px width). Constant at every container
+     width. Edit the var, not the rules, to retune. */
+  --map-key-control-gutter: 64px;
+  min-width: min(280px, calc(100% - var(--map-key-control-gutter))); /* …clamped by the gutter */
+  max-width: calc(100% - var(--map-key-control-gutter));
+  display: grid;
+  gap: 6px;
+  box-shadow: var(--luc-shadow-1);
+}
+
+/* Lane geometry for the Map Key, in the same idiom as --luc-analysis-lane. .map-key is right-pinned
+   and grows downward; on a narrow container its lower edge can reach the bottom-left pills. The
+   MapView mount reserves a bottom lane by setting `--map-key-bottom-lane` on its .map-container;
+   this rule bounds the key's max-height so it never descends into that lane:
+   max-height: calc(100% - 8px - lane) places the bottom edge at (100% - bottom-lane) regardless of
+   content size. Scoped to the mounting surface: surfaces that do not declare the reservation (the
+   LocationDetailDrawer) pay nothing. */
+/* With the view open and the key open, the Overview notice must not run under the key's lower rows.
+   Raising the displaced lanes one stack gap above the open panel lifts the notice into the key's
+   vertical span, so the reservation (--map-key-bottom-lane, 200px, set in MapView.tsx) is derived
+   from the ladder it has to clear: it reads --luc-zone-bl-downsampled, which already carries the
+   panel shift, so the key yields automatically whenever the stack rises.
+   max() keeps 200px as a floor: the derived value is smaller than 200px when closed (129 + 48 =
+   177), and the closed layout must not change, so this can only reserve more.
+   The custom property inherits .map-content -> .map-container -> .leaflet-container -> .map-key,
+   the chain LocationDetailDrawer.css documents. */
+.map-container--reserved-bottom-lane .map-key {
+  max-height: calc(
+    100% - 8px - var(--luc-analysis-lane, 0px)
+    - max(var(--map-key-bottom-lane, 0px), calc(var(--luc-zone-bl-downsampled, 0px) + 48px))
+  );
+  /* The scroll lives on the body, not the panel, so the header does not scroll away: at 390px with
+     the panel open the key is 113px tall against 434px of content, which would put the collapse
+     control, the only way to give the map back, out of reach. */
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.map-container--reserved-bottom-lane .map-key .map-key-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* minmax(0,1fr) above plus min-height:0 here: without it a grid item refuses to shrink below its
+     content and the box never scrolls. */
+  min-height: 0;
+  /* The platform scrollbar measured 2px wide: present, and no cue whatsoever. */
+  scrollbar-width: thin;
+}
+
+/* The edge cue. `data-scroll` is written by MapKey from real scroll metrics, so these rules only
+   match when content genuinely continues past that edge. The exact-match selectors are deliberate:
+   with `~=` the two single-edge rules would both match the 'top bottom' case and the cascade would
+   silently drop one end. */
+.map-key-body[data-scroll="bottom"],
+.sheet-host__body[data-scroll="bottom"] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+}
+.map-key-body[data-scroll="top"],
+.sheet-host__body[data-scroll="top"] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24px);
+}
+.map-key-body[data-scroll="top bottom"],
+.sheet-host__body[data-scroll="top bottom"] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+
+/* A key section hosted in a chip sheet: the key's rows, without the floating panel's chrome. */
+.map-key-sheet {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.map-key-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map-key-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--luc-ink);
+}
+
+.map-key-collapse-btn,
+.map-key-subkey-toggle,
+.basemap-selector-toggle {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--luc-mid);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: var(--luc-radius);
+}
+
+.map-key-collapse-btn:hover,
+.map-key-subkey-toggle:hover,
+.basemap-selector-toggle:hover {
+  color: var(--luc-ink);
+  background: var(--luc-bg);
+}
+
+.map-key-collapse-btn:focus-visible,
+.map-key-subkey-toggle:focus-visible {
+  outline: 2px solid var(--luc-chrome);
+  outline-offset: 1px;
+}
+
+.basemap-selector-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--luc-chrome);
+}
+
+.map-key--collapsed {
+  min-width: 0;
+}
+
+.map-key-body {
+  display: grid;
+  gap: 6px;
+}
+
+.map-key-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--luc-ink);
+  font-size: 12px;
+}
+
+.map-key-toggle {
+  margin: 0;
+}
+
+.map-key-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--luc-border);
+  flex-shrink: 0;
+}
+
+/* The Style sheet's boundary line and selection halo controls. The Layers rows keep a static
+   swatch; there is no pop-up palette. */
+.map-style-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-style-group {
+  margin: 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--luc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The fieldset's <legend> is a rendered legend, laid in the border area and not a flex item, so with
+   padding-top 0 its descenders sat on the swatch row. Floated, it becomes the first item of the
+   column, spaced by the group's gap like every row under it. */
+.map-style-legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.map-style-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.map-style-field-label {
+  flex: 0 0 64px;
+}
+
+/* The colour input sits beside the quick picks, which wrap inside their own box instead of pushing
+   the input onto a row of its own; the halo's width and opacity share a row. */
+.map-style-field--colour {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.map-style-field--colour .map-style-picks {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.map-style-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.map-style-colour {
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--luc-border);
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+/* The free colour input carries a visible caption, so it is not mistaken for a duplicate of quick pick 1. */
+.map-style-custom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.map-style-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-style-pick {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--luc-border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.map-style-pick:hover,
+.map-style-pick--selected {
+  box-shadow: 0 0 0 2px var(--luc-chrome);
+}
+
+.map-style-pick--editing {
+  border-style: dashed;
+}
+
+.map-style-pick:focus-visible {
+  outline: 2px solid var(--luc-chrome);
+  outline-offset: 1px;
+}
+
+.map-style-picks-edit:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--luc-chrome);
+}
+
+.map-style-picks-edit {
+  min-height: 28px;
+  font-size: 12px;
+}
+
+.map-style-note,
+.map-style-warning {
+  margin: 0;
+  font-size: 11px;
+}
+
+.map-style-warning {
+  font-weight: 600;
+}
+
+.map-key-label {
+  flex: 0 0 140px;
+  /* Allow long/unbroken labels to wrap inside the fixed basis without widening the map-key control. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.map-key-opacity-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-key-opacity {
+  width: 72px;
+}
+
+.map-key-opacity-value {
+  width: 44px;
+  font-size: 12px;
+  padding: 1px 2px;
+}
+
+.map-key-opacity-unit {
+  color: var(--luc-mid);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.map-key-subkey {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--luc-hairline);
+}
+
+.map-key-subkey-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map-key-subkey-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--luc-mid);
+  /* width:0 + min-width:100% removes this text block from .map-key's intrinsic-width computation
+     while it still occupies the full row-determined width, so it wraps at the name+slider width
+     instead of stretching the panel to the sentence's single-line width. .map-key is absolutely
+     positioned with no width constraint above the 480px media query, so without this the
+     paragraph's intrinsic width governs the panel. */
+  width: 0;
+  min-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.map-key-confidence-disclosure {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--luc-mid);
+  /* width:0 + min-width:100% removes this text block from .map-key's intrinsic-width computation
+     while it still occupies the full row-determined width, so it wraps at the name+slider width
+     instead of stretching the panel to the sentence's single-line width. .map-key is absolutely
+     positioned with no width constraint above the 480px media query, so without this the
+     paragraph's intrinsic width governs the panel. */
+  width: 0;
+  min-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.map-key-subkey-body {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.map-key-confidence-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--luc-ink);
+}
+
+.map-key-confidence-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--luc-border);
+  flex-shrink: 0;
+}
+
+/* Template Save / Load control row, last child of .map-key-body. A flex row sized to the panel;
+   nothing here may govern the panel's intrinsic width (the wrap hack above is required on the error
+   text too). */
+.map-key-template-row {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--luc-border);
+  display: grid;
+  gap: 4px;
+}
+
+/* Save and Save as new: one row of buttons that wraps at narrow widths. */
+.map-key-template-controls,
+.map-key-template-saved-controls,
+.map-key-template-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.map-key-template-row button {
+  appearance: none;
+  border: 1px solid var(--luc-border);
+  background: var(--luc-surface);
+  color: var(--luc-ink);
+  border-radius: var(--luc-radius);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.map-key-template-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-key-template-row button:hover:not(:disabled) {
+  background: var(--luc-bg);
+}
+
+.map-key-template-row button:focus-visible {
+  outline: 2px solid var(--luc-chrome);
+  outline-offset: 1px;
+}
+
+.map-key-template-filename-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--luc-chrome);
+}
+
+.map-key-template-filename-input {
+  flex: 1 1 12rem;
+  min-width: 6rem;
+  font-size: 11px;
+  color: var(--luc-ink);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  background: var(--luc-surface);
+  padding: 3px 6px;
+}
+
+.map-key-template-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.map-key-template-saved-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--luc-mid);
+}
+
+/* The folder's files, one row each with the whole name shown (it wraps, never cut). Capped in height with its own
+   scroll. Same width:0 + min-width:100% pair as the error text: a long name must not govern the panel's width. */
+.map-key-template-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 0;
+  min-width: 100%;
+  max-height: 11rem;
+  overflow-y: auto;
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  background: var(--luc-surface);
+}
+
+.map-key-template-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 3px 6px;
+  font-size: 11px;
+  color: var(--luc-ink);
+  cursor: pointer;
+}
+
+.map-key-template-item.is-selected {
+  background: var(--luc-bg);
+}
+
+.map-key-template-item input {
+  margin: 0;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.map-key-template-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.map-key-template-item-when {
+  color: var(--luc-mid);
+  white-space: nowrap;
+}
+
+.map-key-template-item-in-use {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A question asked inside the panel (new name, replace, rename, delete): never a browser pop-up. */
+.map-key-template-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  width: 0;
+  min-width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  background: var(--luc-bg);
+  font-size: 11px;
+  color: var(--luc-ink);
+  overflow-wrap: anywhere;
+}
+
+.map-key-template-folder,
+.map-key-template-empty,
+.map-key-template-browser-only {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  width: 0;
+  min-width: 100%;
+  font-size: 11px;
+  color: var(--luc-mid);
+}
+
+.map-key-template-folder-path {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--luc-ink);
+  font-family: ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.map-key-template-error {
+  font-size: 11px;
+  color: var(--luc-err);
+  /* Same width:0 + min-width:100% pair as .map-key-confidence-disclosure: a long error message must
+     not govern the panel's intrinsic width. */
+  width: 0;
+  min-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* What the last action did ("Saved … at 10:42"); never an error. */
+.map-key-template-note {
+  font-size: 11px;
+  color: var(--luc-mid);
+  width: 0;
+  min-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 480px) {
+  .map-key-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+}
+
+/* The Analysis-layers checkbox (.zarr-master-toggle) is retired: both map surfaces carry the one-tap
+   chip (.zarr-master-chip, styled with the chip zone in MapView.css). */
+
+/* The single veil rule over the zarr composite-grid set, shared by MapView and the drawer. The class
+   is placed on the capture root (.map-container) by setZarrVeil(), and the matched pane is produced
+   by MapLayers.tsx (<Pane name="luc-composite-grid">). Scoped to the capture root so it can never
+   reach another surface.
+   Leaflet's createPane turns the name into the real class `leaflet-luc-composite-grid-pane`
+   (`'leaflet-' + name + '-pane'`), so the rule targets that class; the bare `.luc-composite-grid`
+   is kept as a fallback. */
+.map-container.luc-zarr-veiled .luc-composite-grid,
+.map-container.luc-zarr-veiled .leaflet-luc-composite-grid-pane {
+  display: none;
+}
+
+.map-layers-empty {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 900;
+  z-index: var(--mapview-z-overlay-panels, 900);
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--luc-muted);
+}
+
+.map-selection-halo--option-a {
+  filter: drop-shadow(0 0 4px var(--luc-halo-color)) drop-shadow(0 0 8px var(--luc-halo-color));
+}
+
+.map-selection-halo--option-b {
+  filter: drop-shadow(0 0 4px var(--luc-halo-color)) drop-shadow(0 0 8px var(--luc-halo-color));
+}
+
+.map-selection-halo--option-c {
+  filter: drop-shadow(0 0 3px var(--luc-halo-color)) drop-shadow(0 0 6px var(--luc-halo-color));
+}
+
+.map-composite-cell {
+  pointer-events: none;
+}
+
+.map-composite-downsampled {
+  /* Consume the lane token instead of a literal. The token is calc(var(--luc-attribution-height, 0px)
+     + 40px), so with the bar height unset this resolves to the historical 40px; when the credits
+     wrap, the banner rises with them. A literal here would leave this data-integrity disclosure in
+     place while a tall attribution bar overlapped it. */
+  bottom: var(--luc-zone-bl-downsampled, 40px);
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: calc(100% - 16px);
+}
+
+/* The coarse-zoom "Overview" banner is dismissible so the map-key opacity sliders stay operable on
+   small viewports. The x control is small, right-aligned and spaced from the text; the text wraps
+   within the banner. */
+
+/* `--luc-zone-bl-downsampled` is the lowest disclosure lane (56px), so the banner hugs the chip set
+   by declaration, with no :has() override. */
+
+.map-composite-downsampled-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.map-composite-downsampled-dismiss {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--luc-mid);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  border-radius: var(--luc-radius);
+  flex: 0 0 auto;
+}
+
+.map-composite-downsampled-dismiss:hover {
+  color: var(--luc-ink);
+  background: var(--luc-bg);
+}
+
+.map-composite-downsampled-dismiss:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--luc-chrome);
+}
+
+/* Once dismissed, a compact restore control sits in the same bottom-left lane so the summarization
+   warning remains available. text-align keeps it a tidy pill. */
+.map-composite-downsampled-restore {
+  /* The restore control reads the same lane token as the banner rather than a literal (a literal
+     `bottom: 40px` landed on the chip row, which sits at calc(attribution + 8px)). Dismissed and
+     shown are the same disclosure in two states and only one renders at a time, so they share one
+     lane, one stack gap clear of the chip row. */
+  position: absolute;
+  left: 8px;
+  bottom: var(--luc-zone-bl-downsampled);
+  z-index: 900;
+  z-index: var(--mapview-z-overlay-panels, 900);
+  appearance: none;
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  color: var(--luc-ink);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 8px;
+  box-shadow: var(--luc-shadow-1);
+}
+
+.map-composite-downsampled-restore:hover {
+  background: var(--luc-bg);
+}
+
+.map-composite-downsampled-restore:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--luc-chrome), var(--luc-shadow-1);
+}
+
+/* The pixel-size calibration readout and the zoom indicator. Both pills adopt the `.map-layers-empty`
+   pill idiom under distinct classes (same surface, distinct element). */
+
+/* The readout: a geometry fact about the active band. It lives inside the BL live-zoom chip's panel
+   (`.map-live-zoom-panel` in MapView.css), which supplies all positioning on its behalf: this rule
+   contributes none (no position/bottom/left/z-index). It carries no numeric literal for any band's
+   metre size or ratio; the figure comes from the helpers only. */
+.map-pixel-scale-readout {
+  display: grid;
+  gap: 2px;
+  max-width: min(260px, calc(100% - var(--map-key-control-gutter, 64px)));
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--luc-muted);
+}
+
+.map-pixel-scale-readout-figure {
+  color: var(--luc-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-pixel-scale-readout-qualifier {
+  font-size: 10px;
+  color: var(--luc-muted);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* The no-period imagery prompt: a never-collapsing line in its own BL lane with one tap to the Basemap &
+   comparison sheet. The measured stack (lib/blStack.ts) places it; the ladder value is only the
+   pre-measurement fallback. */
+.map-imagery-prompt {
+  position: absolute;
+  left: 8px;
+  bottom: var(--luc-zone-bl-imagery-prompt);
+  z-index: var(--mapview-z-overlay-panels, 900);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(320px, calc(100% - var(--map-key-control-gutter, 64px)));
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--luc-ink);
+  overflow-wrap: anywhere;
+}
+
+.map-imagery-prompt-action {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid var(--luc-border);
+  border-radius: 999px;
+  background: var(--luc-bg);
+  color: var(--luc-ink);
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+/* The live Leaflet zoom integer is the disclosure chip inside the BL chip row (ZoomLevelIndicator,
+   `<button aria-expanded>`), styled by `.map-chip-zone > [aria-expanded]` in MapView.css; the panel
+   it reveals hosts `.map-pixel-scale-readout`. Nothing here styles the indicator. */
+
+/* The refusal disclosure sits on the map surface, always shown and non-dismissible: a refusal has
+   an empty map behind it, so dismissal would leave the user with nothing and no explanation. It is
+   its own element (the `.map-layers-empty` pill idiom under a distinct class) because it is a status
+   (the request was refused), not a coarseness disclosure. It sits one stack gap above the BL
+   `toast` lane (--luc-zone-bl-toast), clear of both the downsampled banner above an unservable
+   zoom and the transient "Updating map grid..." toast shown while a refused render is refreshed. */
+.map-grid-refused {
+  position: absolute;
+  left: 8px;
+  bottom: calc(var(--luc-zone-bl-toast, 152px) + 24px);
+  z-index: var(--mapview-z-overlay-panels, 900);
+  max-width: min(320px, calc(100% - 16px));
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--luc-ink);
+}
+
+/* Per-layer disclosure labels, the "Data:" line and the caption.
+   They share one wrapper in the top-left lane so they cannot overlap each other; the bottom-left
+   lane stays the coarseness banner's and the refusal notice's. The label is a red box: white text
+   on #c62828 with a 2px border, `role="status"`, a disclosure the reader must not mistake for the
+   map's own colours. */
+/* The disclosure lane does not occupy the top-left chip corner. This wrapper must not sit at the
+   inset (left 8 / top 8) above the TL chip zone (z-index 850), or the "Data:" box and the red
+   labels would paint over the Configuration chip. Two mechanisms, because either alone is fragile:
+     1. Placement: the lane starts one chip row below the TL inset (40px clears the chip's padding,
+        line and border), so in the common case nothing overlaps.
+     2. Z-order: `calc(--mapview-z-controls - 1)` puts the lane under the chip zones. A narrow
+        viewport can wrap the TL chips onto a second row, which no fixed offset anticipates; with
+        the lane below the controls the chips still paint on top and stay hit-testable.
+   The left edge below the TL row is otherwise free: the rail is pinned to the right edge
+   (MapView.css `.map-rail`) and the BL disclosures are bottom-anchored in the BL lane stack. */
+.map-vizgrid-overlay {
+  position: absolute;
+  left: 8px;
+  top: calc(var(--luc-zone-tl-top, 8px) + 40px);
+  z-index: calc(var(--mapview-z-controls, 850) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: min(320px, calc(100% - 16px));
+  pointer-events: none;
+}
+
+.map-vizgrid-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #c62828;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: var(--luc-radius);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: auto;
+}
+
+.map-vizgrid-label-text {
+  overflow-wrap: anywhere;
+}
+
+.map-vizgrid-label-info {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+}
+
+.map-vizgrid-label-info:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.map-vizgrid-label-info:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+/* The (i) chip's description. Referenced by `aria-describedby`, so it is kept out of the visual
+   flow without `display: none` (a described-by target that is display:none is dropped by several
+   assistive-technology pairs). */
+.map-vizgrid-label-info-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No `.map-vizgrid-data-line` rule: the dataset versions live in the Datasets chip's sheet, and a
+   rule for an element nothing renders is dead styling for a removed feature. The sibling caption
+   rule stays. */
+.map-vizgrid-empty {
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--luc-ink);
+  overflow-wrap: anywhere;
+}
+
+/* The Datasets sheet's rows: one line per grid layer in the served response, "<layer name>:
+   YYYY-MM-DD". Each row is the sentence, so there is no fixed label column to wrap inside: the text
+   takes the sheet's full width. */
+.map-key-datasets {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.map-key-datasets-row {
+  font-size: 12px;
+  color: var(--luc-ink);
+  overflow-wrap: anywhere;
+}
+
+/* The explanation shown once under the lines when any dataset is `latest_unrecorded`.
+   `overflow-wrap: anywhere` so a long sentence wraps inside the panel at 390px rather than widening it. */
+.map-key-datasets-info {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--luc-muted);
+  overflow-wrap: anywhere;
+}
+
+/* The global grid's Map key rows, its cell-details tooltip / keyboard readout, and the tier-switch notice.
+   The key rows are ordinary rows of the same key: a mark plus the label, so they read as part of
+   the legend rather than a second panel inside it. The marks are inert decoration (the words carry
+   the meaning), so each is `aria-hidden`.
+   The legend must not read as a column of controls. The rows live in their own `.map-key-legend`
+   group under a heading; a mark is a borderless 16px map cell (never a 12/13px outlined box, which
+   looks like the 13px layer checkboxes in the same column); and the neutral state is a faint diagonal
+   hatch (a sample of an unpainted cell), not a white box with a gray outline. */
+.map-key-legend {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  /* The subsection rule separates the samples from the toggles above them. */
+  border-top: 1px solid var(--luc-border);
+}
+
+.map-key-legend-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--luc-ink);
+}
+
+.map-key-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--luc-ink);
+  font-size: 12px;
+}
+
+/* A legend note is not a layer label. `.map-key-label`'s 140px basis keeps the layer rows' swatch
+   column aligned; legend rows reusing it would wrap every note inside 140px while the row stretches
+   to the sheet's width. The note takes the row's remaining width after its mark (scoped to
+   `.map-key-legend-row`). */
+.map-key-legend-row .map-key-label {
+  flex: 1 1 auto;
+}
+
+.map-key-legend-mark {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  /* A map-cell sample, not a control box: square corners and no outline, so it cannot be confused
+     with the 13px native checkbox beside it in the key. */
+  border: 0;
+  border-radius: 0;
+}
+
+/* Gray: the not-fully-calculated veil, the same tone the map paints. */
+.map-key-legend-mark--gray {
+  background: rgba(156, 163, 175, 0.3);
+}
+
+/* Dashed line: the edge of the mapped area. */
+.map-key-legend-mark--dashed {
+  border: none;
+  border-top: 2px dashed #64748b;
+  border-radius: 0;
+  height: 0;
+}
+
+/* No colour inside it: an empty cell, drawn as a faint diagonal hatch so the row reads as a sample
+   of an unpainted cell rather than as an empty checkbox. */
+.map-key-legend-mark--none {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(100, 116, 139, 0.45) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* Square size: a smaller cell (TCL magenta) centred inside a larger one (JRC blue), ~15px, so the
+   row shows that a coarse square stacks the visible layers. Both colours are the existing layer tokens. */
+.map-key-legend-mark--square {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 0;
+  background: var(--luc-data-jrc);
+  display: grid;
+  place-items: center;
+}
+
+.map-key-legend-mark--square .map-key-legend-mark-inner {
+  width: 7px;
+  height: 7px;
+  background: var(--luc-data-tcl);
+}
+
+.map-key-alerts-rows {
+  display: grid;
+  gap: 4px;
+  /* Indented directly under the Alerts layer row, so the block reads as that row's key rather than a
+     sibling layer. */
+  margin-left: 20px;
+}
+
+/* The hover tooltip is now a FLOATING hint: `components/FloatingHint.tsx` portals it to <body> and
+   places it `position: fixed` from the shared rule in lib/floatingPlacement.ts, which also states its
+   width (never below the readable minimum). So this rule carries PRESENTATION ONLY — no `position`,
+   no `max-width` (a shrink-to-fit box inside the map collapsed the text into a one-character
+   column), and `overflow-wrap: normal` / `word-break: normal` so a word is never broken inside
+   itself. */
+.map-vizgrid-tooltip {
+  background: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--luc-ink);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* The keyboard readout: real text for assistive technology, out of the visual flow without
+   `display: none` (a display:none live region is not announced). */
+.map-vizgrid-readout {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* An info bubble opened inside the Configuration block flows in the panel: the sheet scrolls and would clip a
+   floating one. */
+.map-key-template-row .info-chip-container {
+  position: static;
+}
+
+.map-key-template-row .info-chip-popover {
+  position: relative;
+  top: auto;
+  display: block;
+  min-width: 0;
+  max-width: none;
+  margin-top: 4px;
+  box-shadow: none;
+}
+
+/* Forced-colors mode drops box-shadow, so the listed rings need a real outline there. The
+   transparent outline is not used in normal mode because the box-shadow ring is the design. */
+@media (forced-colors: active) {
+  .basemap-selector-toggle:focus-visible,
+  .map-style-picks-edit:focus-visible,
+  .map-key-template-filename-input:focus-visible,
+  .map-composite-downsampled-dismiss:focus-visible,
+  .map-composite-downsampled-restore:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 1px;
+  }
+}

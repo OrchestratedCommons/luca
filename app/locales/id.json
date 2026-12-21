@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "access": {
+    "lockedHeading": "Kunci akses diperlukan",
+    "lockedBody": "Server LUC Analytics ini meminta kunci akses.\nBuka LUC Analytics dari pintasan \"LUC Analytics\" di desktop atau menu Start Anda, atau dari tautan yang Anda simpan di favorit.\nJika Anda tidak memiliki keduanya, jalankan penginstal lagi: penginstal akan membukakan aplikasinya.\n<br><small>Administrator: kunci ada di <code>/data/state/access-key</code>.</small>",
+    "keyMissingHeading": "Kunci akses tidak tersedia",
+    "keyMissingBody": "Server LUC Analytics ini memerlukan kunci akses tetapi tidak dapat lagi membacanya (file kuncinya mungkin\ntelah dihapus). Mulai ulang server: server akan membuat kunci baru dan menampilkan tautan baru.",
+    "requiredDetail": "Kunci akses diperlukan.",
+    "unavailableDetail": "Kunci akses tidak tersedia; mulai ulang server.",
+    "welcomeHeading": "LUC Analytics siap",
+    "welcomeBody": "LUC Analytics siap di komputer ini. <strong>Simpan tautan di bawah ke favorit (bookmark) Anda</strong>: itulah jalan Anda untuk kembali masuk.\nJaga kerahasiaannya: siapa pun yang memiliki tautan ini dapat memakai aplikasi. Penginstal juga menaruh pintasan \"LUC Analytics\" di desktop Anda.\nTidak didukung oleh WRI. LUC Analytics adalah proyek independen. World Resources Institute (WRI) tidak mendukung, menyokong, atau memeliharanya. Kirim pertanyaan dan bug ke info@orchestratedcommons.org (perhatikan bahwa tidak ada komitmen dukungan).",
+    "welcomeOpen": "Buka LUC Analytics",
+    "welcomeCopy": "Salin tautan",
+    "welcomeNext": "Berikutnya: masukkan kunci AWS Anda di Pengaturan > Kredensial.",
+    "welcomeKeyExisting": "Kunci AWS yang ada akan digunakan kecuali Anda memilih untuk memasukkan kunci baru.",
+    "welcomeKeyKeep": "Lanjutkan tanpa mengubah kunci",
+    "welcomeKeyNew": "Masukkan kunci baru"
+  },
+  "ef": {
+    "yieldNeeded": "Hasil panen {year} belum ada: tambahkan untuk menghitung faktor emisi."
+  },
+  "attribution": {
+    "gnwCitation": "Global Nature Watch. {year}. World Resources Institute. Diakses pada {date}.",
+    "methodNote": "Dihitung dengan LUC Analytics, sebuah proyek independen, menggunakan metode yang diadaptasi dari skrip yang dipublikasikan WRI (post2020.py, ghg.py, GNW Self-Hosted Monitoring). WRI tidak mendukung proyek ini maupun hasilnya.",
+    "syntheticNote": "Data demo sintetis yang dibuat oleh LUC Analytics. Tidak ada set data WRI yang dibaca untuk angka-angka ini.",
+    "termsLine": "Penggunaan data ini tunduk pada Ketentuan Penggunaan Khusus WRI untuk GNW Self-Hosted Monitoring: {url}",
+    "jrcLicense": "Gratis, tanpa batasan penggunaan (Regulasi Copernicus dari Komisi Eropa)",
+    "datasets": {
+      "tcl": "Kehilangan tutupan pohon",
+      "drivers": "Pemicu dominan hilangnya hutan",
+      "sbtn": "Hutan alam SBTN",
+      "jrc": "Tutupan hutan global JRC 2020",
+      "alerts": "Peringatan gangguan terpadu global",
+      "emissions": "Emisi kotor (model fluks karbon hutan)"
+    },
+    "components": {
+      "integrated": "Peringatan terpadu",
+      "gladl": "GLAD-L",
+      "glads2": "GLAD-S2",
+      "radd": "RADD",
+      "distalert": "DIST-ALERT"
+    },
+    "machineTranslatedNote": "Teks dalam berkas ini diterjemahkan oleh mesin dan mungkin mengandung kesalahan."
+  },
+  "dataUsed": {
+    "notRecorded": "vintase tidak tercatat",
+    "dateNotRecorded": "tanggal tidak tercatat",
+    "allDatasets": "(semua)",
+    "latestProfile": "Terbaru (manifes)",
+    "latestNotRead": "Setelan {name}, dari daftar WRI tersimpan (tidak dibaca saat eksekusi dimulai)",
+    "modified": "{name} (diubah)",
+    "noProfile": "tidak ada"
+  },
+  "errors": {
+    "listNotFound": "Daftar '{list_id}' tidak ditemukan",
+    "locationNotFound": "Lokasi {loc_id} tidak ditemukan dalam daftar '{list_id}'",
+    "listNameEmpty": "Nama daftar tidak boleh kosong",
+    "listNameTooLong": "Nama daftar terlalu panjang (maks. {max} karakter)",
+    "locationNameEmpty": "Nama lokasi tidak boleh kosong",
+    "locationNameTooLong": "Nama lokasi terlalu panjang (maks. {max} karakter)",
+    "annotationTooLong": "Anotasi terlalu panjang (maks. {max} karakter)",
+    "alertsWindowUnavailable": "Jendela peringatan tidak tersedia untuk daftar ini"
+  },
+  "importCsv": {
+    "denominator": "{errors} kesalahan dari {total}",
+    "columnOrder": "Urutan",
+    "columnName": "Nama",
+    "columnPhase": "Tahap",
+    "columnStatus": "Kondisi",
+    "columnErrorCode": "Kode kesalahan",
+    "columnErrorNumber": "Nomor kesalahan",
+    "columnExplanation": "Penjelasan",
+    "phaseParse": "Penguraian",
+    "phaseAnalysis": "Analisis",
+    "statusOk": "Berhasil",
+    "statusError": "Kesalahan",
+    "error": {
+      "GEOMETRY_INVALID": "Baris {row}: geometri lokasi tidak dapat dibaca.",
+      "POINT_SIZE_REQUIRED": "Baris {row}: Titik tanpa ukuran",
+      "SIZE_VALUE_INVALID": "Baris {row}: nilai ukuran tidak ada, nol, atau terlalu besar untuk digunakan.",
+      "GEOMETRY_NOT_AREA": "Baris {row}: Objek garis",
+      "GEOMETRY_SELF_INTERSECTION": "Baris {row}: Perpotongan diri",
+      "GEOMETRY_PINCHED": "Baris {row}: Bentuk terjepit",
+      "GEOMETRY_SPIKE": "Baris {row}: Tonjolan selebar nol",
+      "GEOMETRY_PARTS_SHARE_EDGE": "Baris {row}: Sisi bersama",
+      "GEOMETRY_PARTS_OVERLAP": "Baris {row}: Bagian tumpang tindih",
+      "GEOMETRY_HOLE_CROSSING": "Baris {row}: Lubang bersilangan",
+      "GEOMETRY_HOLE_OUTSIDE": "Baris {row}: Lubang salah letak",
+      "GEOMETRY_HOLES_SPLIT": "Baris {row}: Terbelah oleh lubang",
+      "GEOMETRY_TOO_SMALL": "Baris {row}: Petak terlalu kecil",
+      "ANALYSIS_ERROR": "Baris {row}: analisis gagal untuk lokasi ini.",
+      "DATASETS_UNAVAILABLE": "Baris {row}: tidak ada cakupan data untuk lokasi ini.",
+      "EF_LOSS_LAYER_MISSING": "Baris {row}: Tidak ada data kehilangan tutupan pohon",
+      "SOURCE_CRS_UNREADABLE": "Baris {row}: Sistem koordinat set data tidak dapat dikonversi",
+      "SOURCE_AREA_CRS": "Baris {row}: Set data luas tidak dalam WGS 84",
+      "INTERNAL": "Baris {row}: analisis gagal karena alasan yang tidak dikenali.",
+      "LEGACY_UNCODED": "Baris {row}: lokasi ini gagal dan alasannya tidak tercatat dalam bentuk yang dapat kami klasifikasikan."
+    }
+  },
+  "language": {
+    "machineTranslatedNotice": "Antarmuka ini diterjemahkan oleh mesin dan mungkin mengandung kesalahan."
+  }
+}

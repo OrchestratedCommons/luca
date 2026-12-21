@@ -1,0 +1,293 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.data-table-container {
+  /* Mobile table pattern: each table surface owns horizontal overflow so right-side
+     columns remain reachable on narrow screens. We keep DataTable's overflow-y:auto +
+     max-height because sticky headers require this container to be the scroll context,
+     whereas ListsTable intentionally leaves vertical overflow to the page flow. */
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 220px); /* bounded so the container (not an ancestor) is the sticky scroll context; 220px ≈ topbar+tabs+toolbar height */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.header-cell {
+  background-color: var(--luc-bg);
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--luc-border);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 3;                  /* above data cells and tinted chips */
+}
+
+.header-cell.sortable {
+  cursor: pointer;
+}
+
+.header-cell.sortable:hover {
+  background-color: var(--luc-hairline);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aggregate-row {
+  background-color: var(--luc-chrome-soft);  /* chrome tint (reuses AlertsTab.css window-chip tint) */
+  font-weight: 500;
+}
+
+.aggregate-cell {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--luc-border);
+  position: sticky;
+  top: var(--agg-top, 2.7rem);   /* COUPLING: HEADER_ROW_REM in DataTable.tsx; header stack height */
+  z-index: 2;                    /* below header (3), above data cells — masks scrolled-under content */
+  background-color: var(--luc-chrome-soft);     /* opaque so sticky sees content scrolled under it; matches .aggregate-row */
+}
+
+.data-row {
+  border-bottom: 1px solid var(--luc-hairline);
+}
+
+.data-row:hover {
+  background-color: var(--luc-bg);
+}
+
+.data-row.clickable {
+  cursor: pointer;
+}
+
+.data-row.error-row {
+  background-color: #f8f9fa;   /* neutral, not red — color derives from values only */
+}
+
+/* Row-select tint = 25% alpha of the selection hue (tokens.css). */
+.data-row.selected { background-color: color-mix(in srgb, var(--luc-selection) 25%, transparent); }
+.data-row.selected:hover { background-color: color-mix(in srgb, var(--luc-selection) 32%, transparent); }
+
+.data-cell {
+  padding: 0.75rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* The DETAILS/MAP pair OWNS its width. Without this the actions column laid out at 84-98 px with 143 px of buttons
+   spilling past the table edge: ListsTable.css declared a bare `.row-actions { width: 60px }` for the lists page's
+   "⋯" cell, and the app ships ONE global stylesheet, so it reached these tables. That rule is now scoped
+   (`.lists-row-actions`); these rules make the results tables' pair immune to any future same-named leak: the pair
+   is never squeezed below its buttons, so the auto table layout gives the actions column its content width and
+   other columns yield instead. */
+.data-table .row-actions {
+  width: auto;
+  flex-wrap: nowrap;
+}
+
+.data-table .row-actions .action-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.data-table .data-cell--actions,
+.data-table .header-cell--actions {
+  white-space: nowrap;
+}
+
+/* ONE DETAILS/MAP pair at a time, in the placement that is reachable at the width.
+   Wide (desktop): the trailing actions column. Narrow (<= 480px, the breakpoint AlertsTab.css and
+   MapLayers.css already use): the pair renders STACKED inside the row's first cell, and the trailing column's cells
+   hide, so MAP sits inside the first 390 px without horizontal scroll and no other column gives up readable width
+   (the table still scrolls for the rest; nothing shrinks). RowActions renders ONLY the placement for the current
+   width (it reads this same query through matchMedia), so no rule here hides an element holding live controls.
+   Without this, the table laid out 885 px wide at 390 px and MAP's right edge sat at 873 px — reachable only by
+   scrolling. */
+@media (max-width: 480px) {
+  /* the Order cell is numeric (right-aligned), so the stacked pair aligns to the same edge as the number above it */
+  .row-actions--narrow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .data-table .data-cell--actions,
+  .data-table .header-cell--actions {
+    display: none;
+  }
+}
+
+/* The Order column (number + DETAILS + MAP) is sticky at the left edge of the scroll container on both
+   tabs: header cell(s), aggregate cell and data cells are sticky-left with an OPAQUE background (a sticky cell over a
+   translucent row tint would show the columns scrolling under it), stacked above the cells that slide beneath. The
+   z-order: sticky-left header (5) > other header cells (3) = sticky-left aggregate (3, never overlapping the header) >
+   other aggregate cells (2) > sticky-left data (1) > other data cells (auto). A hairline on the right edge marks where
+   the scroll begins. The sticky property has no effect until the table is wider than its container (1600 px: nothing
+   to scroll, the column simply sits at the left edge); at 390 px the table overflows and the column holds its place. */
+.data-table .header-cell--pinned,
+.data-table .aggregate-cell--pinned,
+.data-table .data-cell--pinned {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 0 var(--luc-hairline);
+}
+
+.data-table .header-cell--pinned {
+  z-index: 5;
+}
+
+.data-table .aggregate-cell--pinned {
+  z-index: 3;
+}
+
+.data-table .data-cell--pinned {
+  z-index: 1;
+  background-color: var(--luc-surface);
+}
+
+/* the sticky-left cell mirrors every row tint OPAQUELY (the row's own tints are translucent) */
+.data-row:hover .data-cell--pinned {
+  background-color: var(--luc-bg);
+}
+
+.data-row.error-row .data-cell--pinned {
+  background-color: #f8f9fa;
+}
+
+.data-row.selected .data-cell--pinned {
+  background-color: color-mix(in srgb, var(--luc-selection) 25%, var(--luc-surface));
+}
+
+.data-row.selected:hover .data-cell--pinned {
+  background-color: color-mix(in srgb, var(--luc-selection) 32%, var(--luc-surface));
+}
+
+.action-button {
+  background: none;
+  border: 1px solid var(--luc-chrome);
+  color: var(--luc-chrome);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.action-button:hover {
+  background-color: var(--luc-chrome);
+  color: white;
+}
+
+/* A table with a super-header row + sub-header row stacks them when sticky. A one-row header only matches :first-child (top:0). */
+.data-table thead tr:first-child .header-cell { top: 0; }
+.data-table thead tr:nth-child(2) .header-cell { top: 2.7rem; } /* ≈ super-header row height: padding 1.5rem + line ~1.2rem. Measure in-browser and adjust if a seam appears. */
+
+.cell-numeric { text-align: right; font-variant-numeric: tabular-nums; }
+
+.value-cell {
+  display: inline-block;
+  box-sizing: border-box;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.5rem;
+}
+
+.header-cell--numeric .header-content { justify-content: flex-end; }
+/* Optional pager additions (the import review passes them; PostTab/AlertsTab do not). */
+.pagination-range {
+  font-size: 0.875rem;
+  color: var(--luc-muted);
+}
+
+.pagination-page-size {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--luc-muted);
+}
+
+.pagination-page-size select {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  color: var(--luc-ink);
+  background: var(--luc-surface);
+}
+
+/* "Go to page": a typed page number beside the pager's Page x of y, so a long list is reachable in one move.
+   The box is narrow (4.5em) and the form is one flex item, so the pager stays on ONE row on desktop. */
+.pagination-goto {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--luc-muted);
+  min-width: 0;
+}
+
+.pagination-goto-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.pagination-goto input {
+  width: 4.5em;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  color: var(--luc-ink);
+  background: var(--luc-surface);
+}
+
+.pagination-goto-btn {
+  background-color: white;
+  color: var(--luc-mid);
+  border: 1px solid var(--luc-border);
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pagination-goto-btn:hover {
+  background-color: var(--luc-bg);
+  color: var(--luc-chrome);
+  border-color: var(--luc-chrome-soft);
+}
+
+/* At 480px and below the pager may take two rows instead of overflowing sideways; the page-size label and the
+   go-to form each stay whole. Scoped to .data-table-wrapper (the pager is a sibling BELOW the scroll container) so it wins over the shared .pagination-controls rule
+   without editing it. */
+@media (max-width: 480px) {
+  .data-table-wrapper .pagination-controls {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-inline: 0.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pagination-goto {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": {
+      "title": "Tipo de arquivo não compatível",
+      "body": "Esse tipo de arquivo não é compatível. Envie um CSV, uma pasta de trabalho do Excel (.xlsx), GeoJSON, KML ou um shapefile compactado (.zip).",
+      "action": "Tente um CSV, Excel (.xlsx), GeoJSON, KML ou shapefile (.zip)."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "Arquivo muito grande",
+      "body": "Esse arquivo é muito grande. Divida-o em listas menores e envie novamente.",
+      "action": "Divida em listas menores."
+    },
+    "XLSX_TOO_WIDE": {
+      "title": "Planilha larga demais",
+      "body": "Esta planilha tem colunas demais em uma linha. Remova as colunas extras e envie novamente.",
+      "action": "Remova as colunas extras e tente novamente."
+    },
+    "TOO_MANY_LOCATIONS": {
+      "title": "Locais demais",
+      "body": "Essa lista tem locais demais. Divida-a em listas menores e envie novamente.",
+      "action": "Divida em listas menores."
+    },
+    "EMPTY_LIST": {
+      "title": "Nenhum local encontrado",
+      "body": "Nenhum local foi encontrado nesse arquivo. Verifique se o arquivo tem linhas e tente novamente.",
+      "action": "Verifique se o arquivo tem linhas."
+    },
+    "CORRUPT_ARCHIVE": {
+      "title": "Não foi possível abrir o arquivo compactado",
+      "body": "Não foi possível abrir esse arquivo compactado. Exporte o arquivo novamente e envie outra vez.",
+      "action": "Exporte novamente e envie outra vez."
+    },
+    "CSV_MISSING_COLUMNS": {
+      "title": "Não encontramos as colunas dos locais",
+      "body": "Não conseguimos identificar quais colunas contêm os locais. Use o mapeamento de campos para indicá-las.",
+      "action": "Defina o mapeamento de campos e envie novamente."
+    },
+    "FIELD_MAP_INVALID": {
+      "title": "Essa coluna não está no seu arquivo",
+      "body": "O mapeamento de campos aponta para uma coluna que não está no seu arquivo. Confira o mapeamento e tente novamente.",
+      "action": "Confira o mapeamento de campos."
+    },
+    "NO_VALID_GEOMETRY": {
+      "title": "Nenhum local válido",
+      "body": "Nenhum local válido foi encontrado nesse arquivo. Verifique as coordenadas e tente novamente.",
+      "action": "Verifique as coordenadas."
+    },
+    "GEOMETRY_SOURCE_AMBIGUOUS": {
+      "title": "Duas formas de posicionar estes locais",
+      "body": "Este arquivo tem uma coluna de forma e colunas de latitude/longitude, e elas não concordam. Escolha uma no mapeamento de campos.",
+      "action": "Escolha as colunas do local no mapeamento de campos."
+    },
+    "MALFORMED_KML": {
+      "title": "Não foi possível ler o KML/KMZ",
+      "body": "Não foi possível ler esse arquivo KML/KMZ. Exporte-o novamente e envie outra vez.",
+      "action": "Exporte novamente e envie outra vez."
+    },
+    "POINT_SIZE_REQUIRED": {
+      "title": "Os locais precisam de um tamanho",
+      "body": "Este arquivo contém pontos sem tamanho. Informe o tamanho de cada local e envie novamente.",
+      "action": "Adicione um tamanho para os locais pontuais."
+    },
+    "SIZE_UNIT_REQUIRED": {
+      "title": "Escolha uma unidade",
+      "body": "Foi informado um tamanho sem unidade. Escolha hectares, quilômetros ou metros — nunca adivinhamos a unidade.",
+      "action": "Escolha uma unidade."
+    },
+    "SIZE_COLUMN_NOT_FOUND": {
+      "title": "Coluna não encontrada",
+      "body": "Não encontramos essa coluna no seu arquivo. Verifique se o cabeçalho está digitado exatamente como aparece e tente novamente.",
+      "action": "Verifique o cabeçalho da coluna."
+    },
+    "SIZE_VALUE_INVALID": {
+      "title": "Valor de tamanho não utilizável",
+      "body": "Um ou mais valores de tamanho estão ausentes, são zero ou são grandes demais para uso. Verifique essas linhas e envie novamente.",
+      "action": "Verifique os valores de tamanho."
+    },
+    "SOURCE_CRS_REQUIRED": {
+      "title": "Qual projeção cartográfica?",
+      "body": "Estas coordenadas não estão em latitude e longitude WGS 84, como esperado — parecem as de um mapa projetado (por exemplo, Web Mercator, EPSG:3857). Informe qual projeção o arquivo usa e clique novamente no botão Enviar e analisar.",
+      "action": "Informe qual projeção o arquivo usa."
+    },
+    "SOURCE_CRS_INVALID": {
+      "title": "Projeção não reconhecida",
+      "body": "Não reconhecemos essa projeção cartográfica, ou ela não pode ser usada para este tipo de arquivo. Escolha uma da lista e tente novamente.",
+      "action": "Escolha uma projeção compatível."
+    },
+    "SHAPEFILE_PRJ_MISSING": {
+      "title": "O shapefile não tem o arquivo .prj",
+      "body": "Este shapefile não tem arquivo .prj, portanto sua projeção cartográfica é desconhecida. Adicione o arquivo .prj ao zip ou escolha a projeção do arquivo e envie novamente.",
+      "action": "Adicione o arquivo .prj ao zip ou escolha a projeção do arquivo e envie novamente."
+    },
+    "INGEST_ERROR": {
+      "title": "Não foi possível processar o arquivo",
+      "body": "Não conseguimos processar esse arquivo. Verifique o arquivo e tente novamente.",
+      "action": "Verifique o arquivo e tente novamente."
+    },
+    "DATASETS_UNAVAILABLE": {
+      "title": "Conjuntos de dados indisponíveis",
+      "body": "Os conjuntos de dados de análise estão temporariamente indisponíveis. Tente novamente em instantes.",
+      "action": "Tente novamente em instantes."
+    },
+    "GEOMETRY_TOO_SMALL": {
+      "title": "Parcela pequena demais",
+      "body": "Parcelas pequenas demais para uma análise: a perda de cobertura arbórea e os alertas (dados de 10 m) precisam de cerca de 0.016 ha ou mais, e as emissões (dados de cerca de 30 m no equador), de cerca de 0.16 ha ou mais. Em parcelas menores, um resultado de emissões pode faltar ou ser zero. Uma parcela longa e estreita pode falhar em qualquer tamanho se não cobrir o centro de nenhuma célula de dados.",
+      "action": "Desenhe o local maior, ou dê ao ponto um tamanho maior."
+    },
+    "DATASETS_MISSING": {
+      "title": "Conjuntos de dados não encontrados",
+      "body": "O LUC Analytics não encontra os conjuntos de dados de análise. Defina o local dos dados em Configurações e tente novamente.",
+      "action": "Defina o local dos dados em Configurações."
+    },
+    "DATASETS_KEY_MISSING": {
+      "title": "Chave AWS necessária",
+      "body": "Os conjuntos de dados de análise são lidos do WRI online, mas não há nenhuma chave AWS definida, por isso uma nova lista não pode ser analisada.",
+      "action": "Abra Configurações > Credenciais > AWS (conjuntos de dados S3), insira a sua chave, clique em Verificar credenciais, clique em Salvar e depois volte para Nova lista e adicione os seus locais."
+    },
+    "SOURCE_CRS_UNREADABLE": {
+      "title": "Não foi possível converter o sistema de coordenadas do conjunto de dados",
+      "body": "Um conjunto de dados de análise declara um sistema de coordenadas que o LUC Analytics não consegue ler nem converter para WGS 84 (EPSG:4326), por isso a análise parou em vez de adivinhar.",
+      "action": "Peça à pessoa que instalou o aplicativo para verificar o sistema de coordenadas registrado no conjunto de dados nomeado na mensagem, ou para substituí-lo por uma cópia em EPSG:4326."
+    },
+    "SOURCE_AREA_CRS": {
+      "title": "Conjunto de dados de área fora de WGS 84",
+      "body": "Um conjunto de dados de área (área de pixel, SBTN ou JRC) não está em WGS 84 (EPSG:4326). Converter suas áreas por pixel alteraria os totais, por isso a análise parou.",
+      "action": "Peça à pessoa que instalou o aplicativo para substituir o conjunto de dados nomeado na mensagem pela sua cópia em EPSG:4326, ou para definir o local correto dos dados em Configurações."
+    },
+    "INTERRUPTED": {
+      "title": "Envio interrompido",
+      "body": "Este envio foi interrompido antes da conclusão. Tente enviar novamente.",
+      "action": "Tente enviar novamente."
+    },
+    "EXPIRED": {
+      "title": "Envio expirado",
+      "body": "Este envio expirou antes de ser confirmado. Envie novamente.",
+      "action": "Envie novamente."
+    },
+    "DISCARDED": {
+      "title": "Envio descartado",
+      "body": "Este envio foi cancelado e descartado.",
+      "action": "Inicie um novo envio."
+    },
+    "INTERNAL": {
+      "title": "Erro inesperado",
+      "body": "Ocorreu um erro inesperado ao processar este envio.",
+      "action": "Tente novamente."
+    },
+    "THREAD_START_FAILED": {
+      "title": "Processo de envio indisponível",
+      "body": "O processo de envio está indisponível agora. Tente novamente.",
+      "action": "Tente novamente."
+    },
+    "COMMIT_FAILED": {
+      "title": "Falha ao confirmar",
+      "body": "Não foi possível confirmar o envio. Tente confirmar novamente.",
+      "action": "Tente confirmar novamente."
+    },
+    "NETWORK_ERROR": {
+      "title": "Não foi possível acessar o servidor",
+      "body": "Não conseguimos acessar o servidor. Verifique sua conexão e tente novamente.",
+      "action": "Verifique sua conexão."
+    },
+    "_fallback5xx": {
+      "title": "Problema no servidor",
+      "body": "O servidor demorou demais ou não pôde ser acessado — tente uma lista menor ou tente novamente.",
+      "action": "Tente uma lista menor ou tente novamente."
+    },
+    "_fallback4xx": {
+      "title": "Problema na solicitação",
+      "body": "Não conseguimos processar essa solicitação de envio. Verifique o arquivo e tente novamente.",
+      "action": "Verifique o arquivo e tente novamente."
+    },
+    "UPLOADS_DISABLED": {
+      "title": "Os envios estão desativados",
+      "body": "Os envios estão desativados na configuração deste servidor, portanto não é possível criar novas listas nem executá-las novamente.",
+      "action": "Para ativá-los, defina ingest.upload_enabled: true no config.yaml do servidor (no Docker, /data/config.yaml) e reinicie o aplicativo. Ative os envios somente quando a chave de acesso proteger o aplicativo."
+    }
+  },
+  "records": {
+    "GEOMETRY_INVALID": "Linha {{row}}: não foi possível ler a geometria do local.",
+    "POINT_SIZE_REQUIRED": "Linha {{row}}: Ponto sem tamanho",
+    "SIZE_VALUE_INVALID": "Linha {{row}}: falta um valor de tamanho, é zero ou é grande demais para ser usado.",
+    "GEOMETRY_NOT_AREA": "Linha {{row}}: Objeto de linha",
+    "GEOMETRY_SELF_INTERSECTION": "Linha {{row}}: Autointerseção",
+    "GEOMETRY_PINCHED": "Linha {{row}}: Forma estrangulada",
+    "GEOMETRY_SPIKE": "Linha {{row}}: Ponta de largura zero",
+    "GEOMETRY_PARTS_SHARE_EDGE": "Linha {{row}}: Bordas compartilhadas",
+    "GEOMETRY_PARTS_OVERLAP": "Linha {{row}}: Partes sobrepostas",
+    "GEOMETRY_HOLE_CROSSING": "Linha {{row}}: Buraco que cruza",
+    "GEOMETRY_HOLE_OUTSIDE": "Linha {{row}}: Buraco mal posicionado",
+    "GEOMETRY_HOLES_SPLIT": "Linha {{row}}: Dividida por buracos",
+    "GEOMETRY_TOO_SMALL": "Linha {{row}}: Parcela pequena demais",
+    "ANALYSIS_ERROR": "Linha {{row}}: a análise falhou para este local.",
+    "DATASETS_UNAVAILABLE": "Linha {{row}}: não há cobertura de dados para este local.",
+    "EF_LOSS_LAYER_MISSING": "Linha {{row}}: Sem dados de perda de cobertura arbórea",
+    "SOURCE_CRS_UNREADABLE": "Linha {{row}}: Não foi possível converter o sistema de coordenadas do conjunto de dados",
+    "SOURCE_AREA_CRS": "Linha {{row}}: Conjunto de dados de área fora de WGS 84",
+    "INTERNAL": "Linha {{row}}: a análise falhou por um motivo não reconhecido.",
+    "LEGACY_UNCODED": "Linha {{row}}: este local falhou e o motivo não foi registrado de uma forma que possamos classificar."
+  }
+}

@@ -1,0 +1,273 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.lists-table-container {
+  /* Mobile table pattern: each table surface owns horizontal overflow so right-side
+     columns remain reachable on narrow screens. We mirror DataTable's overflow-x:auto,
+     but keep vertical flow unconstrained here (instead of DataTable's overflow-y:auto)
+     so list row menus and page-level scrolling are not clipped. Row menus are portaled to
+     <body> by RowMenu, so this container's overflow never clips one. */
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.lists-table-container h1 {
+  margin-bottom: 1rem;
+}
+
+.lists-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.lists-table th,
+.lists-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--luc-border);
+}
+
+.lists-table th {
+  background-color: var(--luc-bg);
+  font-weight: 600;
+}
+
+.list-link {
+  color: var(--luc-chrome);
+  text-decoration: none;
+}
+
+.list-link:hover {
+  text-decoration: underline;
+}
+
+.analyses-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.analysis-badge {
+  background-color: var(--luc-hairline);
+  color: var(--luc-mid);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* Lists Home elements */
+.lists-header-block {
+  display: flex;
+  flex-wrap: wrap;   /* a long title plus "+ New list" wraps at phone width instead of overflowing */
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.new-list-cta {
+  background-color: var(--luc-chrome);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.new-list-cta:hover {
+  background-color: var(--luc-chrome-strong);
+}
+
+.lists-search-container {
+  margin-bottom: 1.5rem;
+}
+
+.lists-search {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.lists-search:focus {
+  border-color: var(--luc-chrome);
+  box-shadow: var(--luc-shadow-1);
+}
+
+.lists-notice {
+  background-color: var(--luc-info-bg);
+  color: var(--luc-info);
+  border: 1px solid var(--luc-info);
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  background-color: var(--luc-hairline) !important;
+}
+
+.no-matches-row {
+  text-align: center;
+  color: var(--luc-muted);
+  font-style: italic;
+  padding: 2rem !important;
+}
+
+.list-name-cell {
+  position: relative;
+}
+
+/* The Name column (first column, header cell and every data cell) is sticky at the left edge of the
+   scroll container: at 390 px the table overflows and scrolls, and the list's name stays visible
+   instead of scrolling out of view. Opaque background because a sticky cell over the row's
+   transparent cells would show the columns sliding under it; the hairline marks where the scroll
+   begins. Sticky has no effect until the table is wider than its container. */
+.lists-table th:first-child,
+.lists-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--luc-surface);
+  box-shadow: 1px 0 0 var(--luc-hairline);
+}
+
+.lists-table th:first-child {
+  z-index: 2;   /* above the sticky data cells, which slide beneath the header */
+  background-color: var(--luc-bg);
+}
+
+/* A dataset this list used reads a different source now */
+.list-newer-data-marker {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--luc-chrome);
+  color: var(--luc-chrome);
+  background: var(--luc-chrome-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The in-flight update chip (Last Processed cell). Same chip shape as the newer-data marker, with the
+   burnt-orange status colour from the token layer. At most one of the two renders: update_in_progress wins. */
+.list-updating-marker {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--luc-status-updating);
+  color: var(--luc-status-updating);
+  background: var(--luc-status-updating-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.list-incomplete-marker {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--luc-warning, #c27a00);
+  color: var(--luc-warning, #c27a00);
+  background: var(--luc-warning-bg, #fff6e6);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.list-name-input {
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--luc-chrome);
+  border-radius: 4px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.lists-row-actions {
+  position: relative;
+  text-align: right;
+  width: 60px;
+}
+
+.ellipsis-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: var(--luc-muted);
+}
+
+.ellipsis-btn:hover {
+  background-color: var(--luc-hairline);
+  color: var(--luc-ink);
+}
+
+.row-menu {
+  /* Portaled to <body> and placed `position: fixed` from the anchor's rect by RowMenu (inline
+     top/left, clamped to the viewport and flipped above the anchor near the bottom edge), so a
+     table's overflow container can never clip it. */
+  position: fixed;
+  background: white;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  /* Above every surface a menu can be anchored in: the Details drawer and the map modal (1000), the all-locations
+     map (1600). At 100 the PDF choice menu opened behind the Details drawer. Same level as FloatingHint. */
+  z-index: 1700;
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+}
+
+.row-menu button {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--luc-mid);
+}
+
+.row-menu button:hover {
+  background-color: var(--luc-bg);
+  color: var(--luc-chrome);
+}
+
+/* A refused item (an export of an unfinished list) reads as unavailable and does not highlight on hover. */
+.row-menu button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.row-menu button:disabled:hover {
+  background: none;
+  color: var(--luc-mid);
+}

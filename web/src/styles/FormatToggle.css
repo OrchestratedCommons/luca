@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.format-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.format-toggle-buttons {
+  display: inline-flex;
+  border: 1px solid var(--luc-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.toggle-button {
+  background: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.toggle-button:not(:last-child) {
+  border-right: 1px solid var(--luc-border);
+}
+
+.toggle-button:hover {
+  background-color: var(--luc-bg);
+}
+
+.toggle-button.active {
+  background-color: var(--luc-chrome);
+  color: white;
+}

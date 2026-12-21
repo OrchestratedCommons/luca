@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "menu": {
+    "ariaLabel": "Ajuda",
+    "buttonLabel": "Ajuda (?)",
+    "about": "Sobre",
+    "guide": "Guia do usuário",
+    "downloads": "Baixar o aplicativo"
+  },
+  "dialog": {
+    "close": "Fechar"
+  },
+  "about": {
+    "title": "Sobre o {{app}}",
+    "beta": "Versão beta",
+    "version": "Versão",
+    "build": "Compilação",
+    "commitUnknown": "não registrada",
+    "license": "Licença",
+    "contact": "Contato",
+    "wriNote": "Não é suportado pela WRI. O LUC Analytics é um projeto independente. O World Resources Institute (WRI) não o endossa, apoia ou mantém. Envie dúvidas e erros para info@orchestratedcommons.org (observe que não há compromisso de suporte).",
+    "legalHeading": "Licença e avisos",
+    "legal": {
+      "LICENSE": "Texto da licença",
+      "NOTICE": "Aviso",
+      "DATA-ATTRIBUTION": "Atribuição dos dados",
+      "THIRD-PARTY-NOTICES": "Avisos de terceiros"
+    },
+    "loadFailed": "Não foi possível carregar as informações do aplicativo."
+  },
+  "downloads": {
+    "title": "Baixar o aplicativo",
+    "intro": "Cada link baixa o arquivo de imagem mais recente do aplicativo para o Docker Desktop (.tar.gz). O arquivo de verificação (.sha256) tem o seu próprio link. Baixe os dois arquivos. Selecione a compilação para o seu computador.",
+    "amd64Win": "Windows ou Linux (processador Intel ou AMD)",
+    "arm64": "Windows em ARM, ou Mac com chip da Apple (M1 ou posterior)",
+    "amd64Mac": "Mac com processador Intel",
+    "download": "Baixar o arquivo de imagem",
+    "checksum": "Arquivo de verificação (SHA-256)",
+    "notConfigured": "Nenhum link de download está definido para esta compilação.",
+    "howTo": "Como instalar o aplicativo: guia do usuário, página 1",
+    "scriptsTitle": "Instalar ou atualizar com um só comando",
+    "scriptsIntro": "O script de instalação baixa o arquivo de imagem mais recente, verifica-o e inicia o aplicativo. Se o aplicativo já estiver instalado, o script o atualiza e mantém os seus dados. Para as etapas, consulte o guia do usuário, página 1.",
+    "scriptWindows": "Windows (com PowerShell)",
+    "scriptMacLinux": "Mac ou Linux (Terminal)",
+    "scriptDownload": "Baixar {{file}}",
+    "scriptInFolder": "{{file}} está na pasta de download.",
+    "scriptRun": "Copie o comando e cole-o na janela. O comando baixa o script e o executa.",
+    "scriptVerify": "Verificar o script (opcional, recomendado)",
+    "scriptVerifyIntro": "Opcional, recomendado se você quiser confirmar que o script de instalação não foi modificado desde a publicação. O primeiro comando baixa o script e mostra o valor SHA-256 dele. Compare com o valor na página de download. Se os valores forem iguais, execute o segundo comando. O script de instalação verifica automaticamente o arquivo de imagem do aplicativo.",
+    "loadFailed": "Não foi possível carregar os links de download."
+  },
+  "guide": {
+    "contents": "Páginas do guia do usuário",
+    "englishFallback": "Esta página não está disponível no seu idioma. Ela é mostrada em inglês.",
+    "loadFailed": "Não foi possível carregar a página do guia do usuário."
+  },
+  "legal": {
+    "loadFailed": "Não foi possível carregar o arquivo."
+  }
+}

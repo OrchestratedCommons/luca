@@ -1,0 +1,3 @@
+name,latitude,longitude,geometry
+Dual A,1.0,1.0,POINT (2 2)
+Dual B,3.0,3.0,POINT (4 4)

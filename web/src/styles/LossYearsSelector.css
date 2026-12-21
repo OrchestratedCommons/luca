@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.loss-years-selector-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--luc-bg);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--luc-hairline);
+}
+
+.selector-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--luc-mid);
+}
+
+.chips-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.year-chip {
+  background-color: var(--luc-surface);
+  border: 1px solid var(--luc-border);
+  border-radius: 1rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--luc-mid);
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.year-chip:hover {
+  background-color: var(--luc-hairline);
+  border-color: var(--luc-muted-light);
+}
+
+.year-chip.active {
+  background-color: var(--oc-ink);
+  border-color: var(--oc-ink);
+  color: var(--luc-on-ink);
+}
+
+.year-chip.active:hover {
+  background-color: var(--oc-ink);
+  border-color: var(--oc-ink);
+}
+
+.selector-action-button {
+  background-color: var(--luc-surface);
+  border: 1px solid var(--oc-ink);
+  border-radius: 1rem;
+  color: var(--oc-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.375rem 0.75rem;
+}
+
+.selector-action-button:hover {
+  background-color: var(--luc-hairline);
+}
+
+.selector-action-button.active {
+  background-color: var(--oc-ink);
+  border-color: var(--oc-ink);
+  color: var(--luc-on-ink);
+}

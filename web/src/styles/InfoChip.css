@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.info-chip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.info-chip-badge {
+  background: none;
+  border: none;
+  cursor: help;
+  padding: 0 0.15rem;
+  font-size: 0.85em;
+  color: var(--luc-chrome);
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.info-chip-badge:hover {
+  color: var(--luc-chrome-strong);
+}
+
+.info-chip-popover {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 100;
+  min-width: 240px;
+  max-width: 320px;
+  background: #fff;
+  border: 1px solid var(--luc-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 0.75rem 1.75rem 0.5rem 0.75rem;
+  text-align: left;
+  white-space: normal;
+  font-weight: 400;
+}
+
+.info-chip-title {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--luc-ink);
+  margin-bottom: 0.35rem;
+}
+
+.info-chip-popover .info-bubble {
+  font-size: 0.75rem;
+  color: var(--luc-muted);
+  background-color: var(--luc-bg);
+  border-left: 3px solid var(--luc-chrome);
+  border-radius: 4px;
+  padding: 0.6rem;
+  margin: 0;
+}
+
+.info-chip-popover .info-bubble p {
+  margin: 0 0 0.4rem;
+}
+
+.info-chip-popover .info-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.info-chip-popover .btn-close-popover {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.35rem;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--luc-muted);
+}

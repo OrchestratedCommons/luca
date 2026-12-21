@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.ef-tab {
+  padding: 1rem 0;
+}
+
+.ef-year-select {
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--luc-border);
+  border-radius: 0.25rem;
+  background: white;
+}
+
+.ef-helper {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--luc-mid);
+}
+
+.ef-processing-note {
+  margin: 0 0 1rem;
+  color: var(--luc-info);
+  background-color: var(--luc-info-bg);
+  border: 1px solid var(--luc-info);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.ef-tab .ef-cell-value {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.5rem;
+}
+
+.ef-cell-note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--luc-mid);
+}
+
+.ef-coverage-warning {
+  cursor: help;
+}
+
+.ef-coverage-warning {
+  color: var(--luc-err);
+  margin-right: 0.25rem;
+}
+
+.ef-unit {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--luc-mid);
+}
+
+.ef-yield-needed {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ef-yield-input {
+  width: 7rem;
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--luc-border);
+  border-radius: 0.25rem;
+}
+
+.ef-note {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--luc-mid);
+}
+
+.ef-method-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--luc-chrome);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.ef-method-body li {
+  margin-bottom: 0.5rem;
+}

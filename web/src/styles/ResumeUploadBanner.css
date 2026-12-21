@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Resume-interrupted-upload banner on the Lists surface. */
+.resume-upload-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  border-radius: var(--luc-radius);
+  border: 1px solid var(--luc-info);
+  background: var(--luc-info-bg);
+  color: var(--luc-ink);
+  font-size: 0.95rem;
+}
+
+.resume-upload-banner-text {
+  flex: 1 1 auto;
+}
+
+.resume-upload-banner-action {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--luc-radius);
+  cursor: pointer;
+  background: var(--luc-chrome);
+  color: var(--luc-surface);
+}
+
+.resume-upload-banner-action:hover {
+  background: var(--luc-chrome-strong);
+}
+
+.resume-upload-banner[data-job-bucket='needs_review'] {
+  background: var(--luc-warn-bg);
+  border-color: var(--luc-warn-ink);
+  color: var(--luc-warn-ink);
+}

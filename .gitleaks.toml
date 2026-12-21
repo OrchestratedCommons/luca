@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# gitleaks configuration for LUC Analytics: extends the default ruleset with explicit AWS and Google Maps key rules.
+#
+# The repository holds no key-shaped literal. The rules below therefore spell the AWS and Google key prefixes with a
+# one-character class (for example `A[K]IA`) and the keywords with TOML unicode escapes, so this file never matches
+# its own rules. Tests build fake keys at run time (tests/fakekeys.py, web/src/test/fakeKeys.js) and prove the scanner
+# fires on them.
+title = "LUC Analytics secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-access-key-id"
+description = "AWS Access Key ID: must never be committed"
+regex = '''(?:A3T[A-Z0-9]|A[K]IA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}'''
+keywords = ["\u0041KIA", "aws_access_key_id", "AWS_ACCESS_KEY_ID"]
+
+[[rules]]
+id = "aws-secret-access-key"
+description = "AWS Secret Access Key (40-char base64): must never be committed"
+regex = '''(?i)aws_secret_access_key\s*[=:]\s*['"]?[A-Za-z0-9/+=]{40}['"]?'''
+keywords = ["aws_secret_access_key", "AWS_SECRET_ACCESS_KEY"]
+
+[[rules]]
+id = "google-maps-api-key"
+description = "Google Maps JS API key (35 characters after the prefix): never commit; load it from the server-side settings or environment only"
+regex = '''AI[z]a[0-9A-Za-z_\-]{35}'''
+keywords = ["\u0041Iza", "GOOGLE_MAPS", "google_maps_api_key"]
+
+# There is deliberately no allowlist. A line-level regex allowlist (a placeholder such as <REDACTED> or ${NAME}) would
+# let anyone hide a real key by adding the placeholder to the same line, and the tree needs none: the scan reports
+# nothing without it. If a file ever needs an exception, scope it by `paths` to that one file and say why here.

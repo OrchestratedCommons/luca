@@ -1,0 +1,115 @@
+{
+  "_captured_at": "684818e74ff0f3ae1f9beb2d4bb859adc6470ef6",
+  "_ladder": [
+    1,
+    8,
+    16,
+    125,
+    960
+  ],
+  "payload": {
+    "viz": {
+      "tier_factors": [
+        1,
+        8,
+        16,
+        64
+      ],
+      "draw_floor_css_px": 2.0
+    },
+    "driver_keys": [
+      "perm_agric",
+      "hard_commod",
+      "shift_cult",
+      "logging",
+      "wildfire",
+      "settle_infra",
+      "other_nat"
+    ],
+    "driver_labels": {
+      "hard_commod": "Hard commodities",
+      "logging": "Logging",
+      "other_nat": "Other natural disturbances",
+      "perm_agric": "Permanent agriculture",
+      "settle_infra": "Settlements & infrastructure",
+      "shift_cult": "Shifting cultivation",
+      "wildfire": "Wildfire"
+    },
+    "hysteresis_zoom": 0.5,
+    "loss_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "mixed_threshold": 0.5,
+    "none_floor_ha": 0.01,
+    "projection_m_per_px_z0": 156543.03,
+    "render_bands": [
+      {
+        "agg": 1.0,
+        "cell_px": 4.0,
+        "disabled": false,
+        "zoom_max": 22.0,
+        "zoom_min": 16.0
+      },
+      {
+        "agg": 8.0,
+        "cell_px": 4.0,
+        "disabled": false,
+        "zoom_max": 15.0,
+        "zoom_min": 13.0
+      },
+      {
+        "agg": 16.0,
+        "cell_px": 4.0,
+        "disabled": false,
+        "zoom_max": 12.0,
+        "zoom_min": 12.0
+      },
+      {
+        "agg": 125.0,
+        "cell_px": 4.0,
+        "disabled": false,
+        "zoom_max": 11.0,
+        "zoom_min": 9.0
+      },
+      {
+        "agg": 960.0,
+        "cell_px": 4.0,
+        "disabled": false,
+        "zoom_max": 8.0,
+        "zoom_min": 6.0
+      },
+      {
+        "agg": 7500.0,
+        "cell_px": 4.0,
+        "disabled": true,
+        "zoom_max": 5.0,
+        "zoom_min": 3.0
+      },
+      {
+        "agg": 60000.0,
+        "cell_px": 4.0,
+        "disabled": true,
+        "zoom_max": 2.0,
+        "zoom_min": 0.0
+      }
+    ],
+    "show_eudr_badge": false,
+    "units": {
+      "area": [
+        "ha"
+      ],
+      "buffer": [
+        "m"
+      ],
+      "radius": [
+        "km"
+      ]
+    },
+    "memory": null,
+    "ef_lookback": null
+  }
+}

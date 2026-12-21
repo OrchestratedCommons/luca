@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# ---- secrets and credentials: never commit (supply them through the environment or Docker secrets) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+.aws/
+*aws*credential*
+*.secret
+secrets.yaml
+secrets.yml
+secrets.json
+*.enc.json
+
+# ---- local runtime state: config, results, caches, downloaded datasets, the secret store ----
+data/
+datasets/
+config.yaml
+config.yml
+config.yaml.bak-*
+exports/
+*.duckdb
+*.duckdb.wal
+
+# ---- datasets and large binaries ----
+*.zarr/
+*.zarr
+*.shp
+*.zip
+*.parquet
+*.tif
+*.tiff
+*.csv
+# test fixtures are synthetic and small: keep them
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.zip
+
+# ---- python / build ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+dist/
+build/
+
+# ---- node / web ----
+node_modules/
+web/dist/
+web/dist.bak-*
+web/.vite/
+web/.vitest-attachments/
+web/src/**/__screenshots__/
+*.tsbuildinfo
+
+# ---- os / editor ----
+.DS_Store
+*.log
+.idea/
+.vscode/

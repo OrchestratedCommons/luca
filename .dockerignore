@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# An ALLOWLIST: everything in the build context is excluded and only what the Dockerfile COPYs is let back
+# in (tests/repo/test_dockerfile_thin.py keeps the "!" set equal to the Dockerfile's COPY sources). A new file in
+# the repository root - a key file, a .env, a local config.yaml, the data/ tree, a DuckDB - can therefore never
+# reach the image by accident. scripts/image-hygiene.sh checks the built image as well.
+*
+
+!app/
+!web/
+!requirements.lock
+!pyproject.toml
+!LICENSE
+!NOTICE
+!README.md
+!DATA-ATTRIBUTION.md
+!THIRD-PARTY-NOTICES.md
+!config.example.yaml
+!entrypoint.sh
+!docs/user-guide/
+# stage 1 only (web/src test files import them; see the Dockerfile)
+!tests/fixtures/vizgrid_wire_v1.json
+!tests/fixtures/vizgrid_wire_year_v1.json
+!tests/e2e/vizgridWire.mjs
+
+# Re-excluded INSIDE the allowed trees: credentials and runtime state by name, wherever they appear...
+**/.env
+**/.env.*
+**/*.key
+**/*.enc.json
+**/secrets.d
+**/source_config.json
+**/runtime-overlay*.yaml
+**/config.yaml
+**/*.duckdb
+**/*.zarr
+
+# ...and build / test cruft (the SPA is rebuilt in stage 1 from web/ sources).
+web/node_modules/
+web/dist/
+web/.vitest-attachments/
+web/tsconfig.tsbuildinfo
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/

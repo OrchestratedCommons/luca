@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.near-budget-banner {
+  background-color: var(--luc-warn-bg);
+  color: var(--luc-warn-ink);
+  border-bottom: 1px solid var(--luc-border);
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+}
+
+.too-large-panel {
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--luc-border);
+  background-color: var(--luc-warn-bg);
+  color: var(--luc-warn-ink);
+}
+
+.too-large-panel h3 {
+  margin-top: 0;
+}
+
+.too-large-panel ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.too-large-footnote {
+  margin-bottom: 0;
+}

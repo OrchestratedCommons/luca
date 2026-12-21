@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Default owner for every path.
+* @eichimura
+
+# Method code: the post2020, ghg, area and rounding modules.
+app/core/datasets.py @eichimura
+app/core/engine.py @eichimura
+app/core/models.py @eichimura
+app/results/ef_factors.py @eichimura
+app/results/area_check.py @eichimura
+app/ingest/geometry_build.py @eichimura
+app/results/drivers.py @eichimura
+
+# Dataset manifests.
+third_party/gnw-self-hosted-monitoring/manifests/post2020-manifest.json @eichimura
+
+# Citation and attribution text.
+DATA-ATTRIBUTION.md @eichimura
+app/results/attribution.py @eichimura
+app/api/routers/attribution.py @eichimura
+web/src/api/attribution.ts @eichimura
+
+# Notices and provenance.
+NOTICE @eichimura
+PROVENANCE.md @eichimura
+THIRD-PARTY-NOTICES.md @eichimura
+
+# Dependency files.
+pyproject.toml @eichimura
+requirements.lock @eichimura
+requirements-test.lock @eichimura
+web/package.json @eichimura
+web/package-lock.json @eichimura
+
+# Container, install and supply-chain files.
+Dockerfile @eichimura
+entrypoint.sh @eichimura
+.gitleaks.toml @eichimura
+scripts/check_lock_sync.py @eichimura
+scripts/install-luca.sh @eichimura
+scripts/install-luca.ps1 @eichimura
+scripts/publish-content-patterns.toml @eichimura
+scripts/publish_check.py @eichimura
+scripts/secret-scan.sh @eichimura
+
+# Repository automation and contribution files.
+.github/ @eichimura

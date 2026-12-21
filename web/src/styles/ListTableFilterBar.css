@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The list page's whole-list search + status chips (ListTableFilterBar). Sits above the table, wraps on
+   a narrow viewport, and uses the same tokens and the same chip idiom as the new-list review page
+   (.new-list-review-chips) so the two screens read as one paradigm. */
+.list-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.list-filter-search {
+  flex: 1 1 16rem;
+  min-width: 12rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--luc-border);
+  border-radius: var(--luc-radius);
+  background: var(--luc-surface);
+  color: var(--luc-ink);
+  font: inherit;
+}
+
+.list-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.list-filter-chip {
+  border: 1px solid var(--luc-border);
+  border-radius: 999px;
+  background: var(--luc-surface);
+  color: var(--luc-mid);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.list-filter-chip[aria-pressed='true'] {
+  border-color: var(--luc-chrome);
+  color: var(--luc-chrome);
+  font-weight: 600;
+}
+
+/* The honest zero state for a search/filter that matches nothing (the table still shows its headers). */
+.list-filter-nomatch {
+  margin: 0.5rem 0;
+  color: var(--luc-mid);
+}

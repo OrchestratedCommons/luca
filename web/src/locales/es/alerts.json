@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "presets": {
+    "ariaLabel": "Preajustes de rango de alertas"
+  },
+  "tab": {
+    "recentDisturbanceAlerts": "ALERTAS RECIENTES DE PERTURBACIÓN",
+    "emissionsFactor": "FACTOR DE EMISIONES"
+  },
+  "results": {
+    "postTab": "EVALUACIÓN DE RIESGO POSTERIOR A 2020",
+    "locationsCount": "{{n}} ubicaciones",
+    "commodityLabel": "Producto básico:",
+    "analysisUpdated": "Análisis actualizado:",
+    "loadFailed": "No se pudo cargar la lista",
+    "listNotFound": "Lista no encontrada",
+    "listNotFoundId": "No se encontró la lista «{{id}}»"
+  },
+  "chip": {
+    "alertsPrefix": "Alertas",
+    "customSuffix": "(personalizado)",
+    "startDate": "Fecha de inicio:",
+    "endDate": "Fecha de fin:"
+  },
+  "window": {
+    "dataEndCaption": "Las alertas se cuentan desde {{floor}} hasta {{stamp}}, la última fecha de los datos de alertas. Ambas fechas están incluidas.",
+    "dateRangeControl": "Control de rango de fechas",
+    "editionLine": "Edición de alertas del {{date}}",
+    "editionLineNoList": "Edición de alertas de perturbación del {{date}}.",
+    "unconfirmedEndCaption": "Las alertas se cuentan desde {{floor}} hasta {{stamp}}. Ambas fechas están incluidas. La última fecha de los datos de alertas no se pudo confirmar cuando se ejecutó esta lista. Vuelva a ejecutarla para incluir alertas más recientes.",
+    "customEndCaption": "Las alertas se cuentan desde {{floor}} hasta {{stamp}}, la fecha de fin establecida para este análisis. Ambas fechas están incluidas."
+  }
+}

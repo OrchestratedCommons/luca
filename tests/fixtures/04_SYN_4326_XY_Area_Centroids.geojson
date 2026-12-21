@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "SYN_4326_XY_Area_Centroids",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 1, "Plot": "Synthetic Plot 01", "Lat": "48.100009906529934", "Lon": "67.399986741812043", "Area": "3.74" }, "geometry": { "type": "Point", "coordinates": [ 67.399986741812043, 48.100009906529934 ] } },
+{ "type": "Feature", "properties": { "fid": 2, "Plot": "Synthetic Plot 02", "Lat": "48.103136695943519", "Lon": "67.394344225169959", "Area": "2.61" }, "geometry": { "type": "Point", "coordinates": [ 67.394344225169959, 48.103136695943519 ] } },
+{ "type": "Feature", "properties": { "fid": 3, "Plot": "Synthetic Plot 03", "Lat": "48.097207352049701", "Lon": "67.406447545101472", "Area": "1.14" }, "geometry": { "type": "Point", "coordinates": [ 67.406447545101472, 48.097207352049701 ] } },
+{ "type": "Feature", "properties": { "fid": 4, "Plot": "Synthetic Plot 04", "Lat": "48.094971879082735", "Lon": "67.397988925460282", "Area": "2.76" }, "geometry": { "type": "Point", "coordinates": [ 67.397988925460282, 48.094971879082735 ] } },
+{ "type": "Feature", "properties": { "fid": 5, "Plot": "Synthetic Plot 05", "Lat": "48.104474763661123", "Lon": "67.404369658485422", "Area": "2.32" }, "geometry": { "type": "Point", "coordinates": [ 67.404369658485422, 48.104474763661123 ] } }
+]
+}

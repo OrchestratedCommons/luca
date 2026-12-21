@@ -1,0 +1,100 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.results-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.list-header {
+  margin-bottom: 1.5rem;
+}
+
+/* The title row: the h1 and the run-again action share it on desktop (action right-aligned),
+   and the action stacks below the title on a phone. flex-wrap keeps a long title from pushing the action out. */
+.list-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+@media (max-width: 480px) {
+  .list-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.list-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+/* In the title row the h1's UA top margin would drop the heading below the action; align both to the row top. */
+.list-title-row h1 {
+  margin-top: 0;
+}
+
+/* The in-flight update progress line uses the one burnt-orange status token (same as the Lists chip) */
+.list-update-progress {
+  color: var(--luc-status-updating);
+}
+
+.results-incomplete-note {
+  margin: 0 0 0.5rem;
+  color: var(--luc-warning, #a35f00);
+  background: var(--luc-warning-bg, #fff6e6);
+  border-left: 3px solid var(--luc-warning, #c27a00);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.list-meta {
+  display: flex;
+  gap: 1rem;
+  color: var(--luc-muted);
+  font-size: 0.9rem;
+}
+
+/* The list's data vintage: ONE line at every width (the full statement is its title); on a
+   390 px screen a wrapped line pushed the table's first row below the fold */
+.list-vintage {
+  margin: 0.2rem 0 0;
+  color: var(--luc-muted);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabs-container {
+  display: flex;
+  flex-wrap: wrap;   /* two long tab labels wrap at phone width (390 px) instead of overflowing the page */
+  border-bottom: 1px solid var(--luc-border);
+  margin-bottom: 1rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--luc-muted);
+  border-bottom: 3px solid transparent;
+}
+
+.tab:hover {
+  background-color: var(--luc-bg);
+}
+
+.tab.active {
+  color: var(--oc-ink);
+  font-weight: 600;
+  border-bottom: 3px solid var(--oc-ink);
+}
+
+.tab-content {
+  min-height: 400px;
+}

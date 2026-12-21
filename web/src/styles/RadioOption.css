@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The one radio-with-help pattern (see RadioOption.tsx): the radio and its label on one row, the
+   explanation on its own line below in smaller, muted, indented print, and clear space between options. */
+.radio-option {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.radio-option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.radio-option-help {
+  margin: 0.15rem 0 0 1.6rem;
+  font-size: 0.85rem;
+  color: var(--luc-mid, #44505e);
+}

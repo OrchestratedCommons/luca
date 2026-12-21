@@ -1,0 +1,32 @@
+{
+  "presets": {
+    "ariaLabel": "Alerts range presets"
+  },
+  "tab": {
+    "recentDisturbanceAlerts": "RECENT DISTURBANCE ALERTS",
+    "emissionsFactor": "EMISSIONS FACTOR"
+  },
+  "results": {
+    "postTab": "POST-2020 RISK ASSESSMENT",
+    "locationsCount": "{{n}} locations",
+    "commodityLabel": "Commodity:",
+    "analysisUpdated": "Analysis updated:",
+    "loadFailed": "Failed to load list",
+    "listNotFound": "List not found",
+    "listNotFoundId": "List '{{id}}' not found"
+  },
+  "chip": {
+    "alertsPrefix": "Alerts",
+    "customSuffix": "(custom)",
+    "startDate": "Start Date:",
+    "endDate": "End Date:"
+  },
+  "window": {
+    "dataEndCaption": "Alerts are counted from {{floor}} through {{stamp}}, the latest date in the alerts data. Both dates are included.",
+    "dateRangeControl": "Date range control",
+    "editionLine": "Alerts edition of {{date}}",
+    "editionLineNoList": "Disturbance alerts edition of {{date}}.",
+    "unconfirmedEndCaption": "Alerts are counted from {{floor}} through {{stamp}}. Both dates are included. The latest date in the alerts data could not be confirmed when this list was run. Run it again to include newer alerts.",
+    "customEndCaption": "Alerts are counted from {{floor}} through {{stamp}}, the end date set for this analysis. Both dates are included."
+  }
+}

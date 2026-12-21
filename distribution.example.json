@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "collection": "v1",
+  "scope": "extent-window",
+  "subset": [
+    "tcl_year"
+  ],
+  "datasets": [
+    {
+      "logical_name": "tcl_year",
+      "url": "https://example.invalid/v5/tcl_year.zarr.tar.zst",
+      "compression": "tar.zst",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 1,
+      "extracted_size_bytes": 1,
+      "target_subpath": "v5/tcl_year.zarr",
+      "declared_constants": {
+        "max_tcl_code": 24,
+        "max_alert_day": 4199
+      }
+    }
+  ],
+  "declared_constants": {
+    "max_tcl_code": 24,
+    "max_alert_day": 4199
+  }
+}

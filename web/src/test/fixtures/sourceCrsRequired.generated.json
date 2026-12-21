@@ -1,0 +1,35 @@
+{
+  "a2_csv_3857_xy_area_operator": {
+    "max_abs_coordinate": 7503651.417,
+    "locations": 5,
+    "hint": "EPSG:3857",
+    "choices": [
+      "EPSG:4326",
+      "OGC:CRS84",
+      "EPSG:3857",
+      "EPSG:24818"
+    ]
+  },
+  "a4_syn_utm_polygons_kml": {
+    "max_abs_coordinate": 500169.0,
+    "locations": 1,
+    "hint": null,
+    "choices": [
+      "EPSG:4326",
+      "OGC:CRS84",
+      "EPSG:3857",
+      "EPSG:24818"
+    ]
+  },
+  "a5_syn_3857_points_geojson": {
+    "max_abs_coordinate": 7502932.204,
+    "locations": 1,
+    "hint": "EPSG:3857",
+    "choices": [
+      "EPSG:4326",
+      "OGC:CRS84",
+      "EPSG:3857",
+      "EPSG:24818"
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "note": "The only text check-i18n.mjs lets stay untranslated, each entry with its reason, value-locked by i18nAllowlistMinimal.test.ts. files: source literals that are names (app name, product names) or a language's own name. names: removed from catalog values before the identical-to-English check (app name, product names, acronyms). sameWord: a translation spelled exactly like the English word; each one needs the operator's acceptance. No // i18n-ignore comments: this file is the single reviewable surface.",
+  "files": {
+    "src/components/AppShell.tsx": [
+      {
+        "text": "LUC Analytics",
+        "reason": "app name"
+      },
+      {
+        "text": "LUC",
+        "reason": "app name (wordmark, first line)"
+      },
+      {
+        "text": "Analytics",
+        "reason": "app name (wordmark, second line)"
+      }
+    ],
+    "src/components/LanguageSelector.tsx": [
+      {
+        "text": "Bahasa Indonesia",
+        "reason": "language name in its own language (endonym), the same in every language"
+      }
+    ],
+    "src/lib/basemaps.ts": [
+      {
+        "text": "Google Maps",
+        "reason": "product name"
+      },
+      {
+        "text": "Google Satellite",
+        "reason": "product name"
+      },
+      {
+        "text": "Planet",
+        "reason": "product name"
+      },
+      {
+        "text": "Sentinel-2 (Copernicus Data Space)",
+        "reason": "product name"
+      },
+      {
+        "text": "© Google",
+        "reason": "product name (copyright line the provider requires)"
+      },
+      {
+        "text": "© Planet",
+        "reason": "product name (copyright line the provider requires)"
+      }
+    ],
+    "src/lib/googleMaps.ts": [
+      {
+        "text": "Google Maps",
+        "reason": "product name"
+      },
+      {
+        "text": "Google Satellite",
+        "reason": "product name"
+      },
+      {
+        "text": "Planet",
+        "reason": "product name"
+      }
+    ]
+  },
+  "names": [
+    {
+      "text": "LUC Analytics",
+      "reason": "app name"
+    },
+    {
+      "text": "LUCA",
+      "reason": "app name (short form)"
+    },
+    {
+      "text": "LUC",
+      "reason": "app name (wordmark, first line)"
+    },
+    {
+      "text": "Analytics",
+      "reason": "app name (wordmark, second line)"
+    },
+    {
+      "text": "OpenStreetMap",
+      "reason": "product name"
+    },
+    {
+      "text": "OSM",
+      "reason": "product name (OpenStreetMap)"
+    },
+    {
+      "text": "Google Maps",
+      "reason": "product name"
+    },
+    {
+      "text": "Google Satellite",
+      "reason": "product name"
+    },
+    {
+      "text": "Google",
+      "reason": "product name"
+    },
+    {
+      "text": "Planet",
+      "reason": "product name"
+    },
+    {
+      "text": "Sentinel-2",
+      "reason": "product name"
+    },
+    {
+      "text": "Copernicus Data Space",
+      "reason": "product name"
+    },
+    {
+      "text": "Copernicus",
+      "reason": "product name (Copernicus Data Space)"
+    },
+    {
+      "text": "CDSE",
+      "reason": "product name (Copernicus Data Space Ecosystem)"
+    },
+    {
+      "text": "AWS STS",
+      "reason": "product name"
+    },
+    {
+      "text": "AWS",
+      "reason": "product name"
+    },
+    {
+      "text": "S3",
+      "reason": "product name"
+    },
+    {
+      "text": "SBTN",
+      "reason": "acronym"
+    },
+    {
+      "text": "JRC",
+      "reason": "acronym"
+    },
+    {
+      "text": "TCL",
+      "reason": "acronym"
+    },
+    {
+      "text": "GLAD-L",
+      "reason": "component name (acronym)"
+    },
+    {
+      "text": "GLAD-S2",
+      "reason": "component name (acronym)"
+    },
+    {
+      "text": "RADD",
+      "reason": "component name (acronym)"
+    },
+    {
+      "text": "DIST-ALERT",
+      "reason": "component name (acronym)"
+    }
+  ],
+  "sameWord": {
+    "es": {
+      "common:state.error": {
+        "value": "Error",
+        "reason": "same word in es (Spanish)"
+      },
+      "common:settings.memoryAppMinProvisional": {
+        "value": "provisional",
+        "reason": "same word in es (Spanish)"
+      },
+      "common:enums.status.error": {
+        "value": "Error",
+        "reason": "same word in es (Spanish)"
+      },
+      "common:dataUsed.local": {
+        "value": "local",
+        "reason": "same word in es (Spanish)"
+      }
+    },
+    "fr": {
+      "common:format.hectares": {
+        "value": "HECTARES",
+        "reason": "same word in fr (French)"
+      },
+      "common:analysisTags.post2020": {
+        "value": "POST-2020",
+        "reason": "same word in fr (French)"
+      },
+      "lists:table.colAnalyses": {
+        "value": "Analyses",
+        "reason": "same word in fr (French)"
+      },
+      "lists:table.colActions": {
+        "value": "Actions",
+        "reason": "same word in fr (French)"
+      },
+      "lists:upload.manual.latLabel": {
+        "value": "Latitude",
+        "reason": "same word in fr (French)"
+      },
+      "lists:upload.manual.lonLabel": {
+        "value": "Longitude",
+        "reason": "same word in fr (French)"
+      },
+      "lists:upload.size.unit.ha": {
+        "value": "hectares (ha)",
+        "reason": "same word in fr (French)"
+      },
+      "map:chips.config": {
+        "value": "Configuration",
+        "reason": "same word in fr (French)"
+      }
+    },
+    "id": {
+      "lists:upload.table.status": {
+        "value": "Status",
+        "reason": "same word in id (Indonesian)"
+      }
+    },
+    "pt": {
+      "common:format.hectares": {
+        "value": "HECTARES",
+        "reason": "same word in pt (Portuguese)"
+      },
+      "common:dataUsed.local": {
+        "value": "local",
+        "reason": "same word in pt (Portuguese)"
+      },
+      "lists:upload.manual.latLabel": {
+        "value": "Latitude",
+        "reason": "same word in pt (Portuguese)"
+      },
+      "lists:upload.manual.lonLabel": {
+        "value": "Longitude",
+        "reason": "same word in pt (Portuguese)"
+      },
+      "lists:upload.size.unit.ha": {
+        "value": "hectares (ha)",
+        "reason": "same word in pt (Portuguese)"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+name,latitude,longitude,geometry
+Both,1.0,1.0,POINT (2 2)
+PointOnly,3.0,3.0,
+WktOnly,,,POINT (4 4)

@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"Location_Name": "Projected Point"},
+      "geometry": {"type": "Point", "coordinates": [7502932.204, 6123509.076]}
+    }
+  ]
+}

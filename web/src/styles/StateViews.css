@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--luc-bg);
+  border-top: 3px solid var(--luc-chrome);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--luc-muted);
+}
+
+.error-panel {
+  background-color: var(--luc-err-bg);
+  border: 1px solid var(--luc-err-border);
+  color: var(--luc-err);
+  padding: 1rem;
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+}
+
+.error-panel h3 {
+  margin-top: 0;
+  color: var(--luc-err-strong);
+}
+
+.retry-button {
+  background-color: var(--luc-err);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.retry-button:hover {
+  background-color: var(--luc-err-strong); /* error-semantic hover colour */
+}

@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "errors": {
+    "UNSUPPORTED_FORMAT": {
+      "title": "Jenis berkas tidak didukung",
+      "body": "Jenis berkas itu tidak didukung. Unggah CSV, buku kerja Excel (.xlsx), GeoJSON, KML, atau shapefile dalam zip.",
+      "action": "Coba CSV, Excel (.xlsx), GeoJSON, KML, atau shapefile (.zip)."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "Berkas terlalu besar",
+      "body": "Berkas itu terlalu besar. Bagi menjadi daftar yang lebih kecil lalu unggah lagi.",
+      "action": "Bagi menjadi daftar yang lebih kecil."
+    },
+    "XLSX_TOO_WIDE": {
+      "title": "Lembar kerja terlalu lebar",
+      "body": "Lembar kerja ini memiliki terlalu banyak kolom dalam satu baris. Hapus kolom berlebih lalu unggah lagi.",
+      "action": "Hapus kolom berlebih dan coba lagi."
+    },
+    "TOO_MANY_LOCATIONS": {
+      "title": "Terlalu banyak lokasi",
+      "body": "Daftar itu berisi terlalu banyak lokasi. Bagi menjadi daftar yang lebih kecil lalu unggah lagi.",
+      "action": "Bagi menjadi daftar yang lebih kecil."
+    },
+    "EMPTY_LIST": {
+      "title": "Tidak ada lokasi ditemukan",
+      "body": "Tidak ada lokasi yang ditemukan dalam berkas itu. Periksa apakah berkas berisi baris data lalu coba lagi.",
+      "action": "Periksa apakah berkas berisi baris data."
+    },
+    "CORRUPT_ARCHIVE": {
+      "title": "Arsip tidak dapat dibuka",
+      "body": "Arsip itu tidak dapat dibuka. Ekspor ulang berkas lalu unggah lagi.",
+      "action": "Ekspor ulang lalu unggah lagi."
+    },
+    "CSV_MISSING_COLUMNS": {
+      "title": "Kami tidak menemukan kolom lokasi",
+      "body": "Kami tidak dapat mengenali kolom mana yang memuat lokasi. Gunakan pemetaan bidang untuk menunjukkannya.",
+      "action": "Atur pemetaan bidang lalu unggah lagi."
+    },
+    "FIELD_MAP_INVALID": {
+      "title": "Kolom itu tidak ada di berkas Anda",
+      "body": "Pemetaan bidang menunjuk ke kolom yang tidak ada di berkas Anda. Periksa pemetaannya lalu coba lagi.",
+      "action": "Periksa pemetaan bidang."
+    },
+    "NO_VALID_GEOMETRY": {
+      "title": "Tidak ada lokasi valid",
+      "body": "Tidak ada lokasi valid yang ditemukan dalam berkas itu. Periksa koordinatnya lalu coba lagi.",
+      "action": "Periksa koordinatnya."
+    },
+    "GEOMETRY_SOURCE_AMBIGUOUS": {
+      "title": "Dua cara menempatkan lokasi ini",
+      "body": "Berkas ini memiliki kolom bentuk dan kolom lintang/bujur, dan keduanya tidak cocok. Pilih salah satu di pemetaan bidang.",
+      "action": "Pilih kolom lokasi di pemetaan bidang."
+    },
+    "MALFORMED_KML": {
+      "title": "KML/KMZ tidak dapat dibaca",
+      "body": "Berkas KML/KMZ itu tidak dapat dibaca. Ekspor ulang lalu unggah lagi.",
+      "action": "Ekspor ulang lalu unggah lagi."
+    },
+    "POINT_SIZE_REQUIRED": {
+      "title": "Lokasi memerlukan ukuran",
+      "body": "Berkas ini berisi titik tanpa ukuran. Beri tahu kami seberapa besar setiap lokasi, lalu unggah lagi.",
+      "action": "Tambahkan ukuran untuk lokasi titik."
+    },
+    "SIZE_UNIT_REQUIRED": {
+      "title": "Pilih satuan",
+      "body": "Ukuran diberikan tanpa satuan. Pilih hektare, kilometer, atau meter — kami tidak pernah menebak satuannya.",
+      "action": "Pilih satuan."
+    },
+    "SIZE_COLUMN_NOT_FOUND": {
+      "title": "Kolom tidak ditemukan",
+      "body": "Kami tidak menemukan kolom itu di berkas Anda. Pastikan judulnya diketik persis sama, lalu coba lagi.",
+      "action": "Periksa judul kolom."
+    },
+    "SIZE_VALUE_INVALID": {
+      "title": "Nilai ukuran tidak dapat digunakan",
+      "body": "Satu atau beberapa nilai ukuran hilang, nol, atau terlalu besar. Periksa baris tersebut lalu unggah lagi.",
+      "action": "Periksa nilai ukuran."
+    },
+    "SOURCE_CRS_REQUIRED": {
+      "title": "Proyeksi peta yang mana?",
+      "body": "Koordinat ini bukan lintang dan bujur WGS 84 yang diharapkan — tampaknya berasal dari peta terproyeksi (misalnya Web Mercator, EPSG:3857). Beri tahu kami proyeksi yang dipakai berkas ini, lalu klik tombol Unggah dan analisis lagi.",
+      "action": "Beri tahu kami proyeksi berkas ini."
+    },
+    "SOURCE_CRS_INVALID": {
+      "title": "Proyeksi tidak dikenali",
+      "body": "Kami tidak mengenali proyeksi peta tersebut, atau proyeksi itu tidak dapat dipakai untuk jenis berkas ini. Pilih satu dari daftar lalu coba lagi.",
+      "action": "Pilih proyeksi yang didukung."
+    },
+    "SHAPEFILE_PRJ_MISSING": {
+      "title": "Shapefile tidak memiliki berkas .prj",
+      "body": "Shapefile ini tidak memiliki berkas .prj, jadi proyeksi petanya tidak diketahui. Tambahkan berkas .prj ke zip, atau pilih proyeksi berkas ini, lalu unggah lagi.",
+      "action": "Tambahkan berkas .prj ke zip, atau pilih proyeksi berkas ini, lalu unggah lagi."
+    },
+    "INGEST_ERROR": {
+      "title": "Berkas tidak dapat diproses",
+      "body": "Kami tidak dapat memproses berkas itu. Periksa berkas lalu coba lagi.",
+      "action": "Periksa berkas lalu coba lagi."
+    },
+    "DATASETS_UNAVAILABLE": {
+      "title": "Set data tidak tersedia",
+      "body": "Set data analisis sementara tidak tersedia. Silakan coba lagi sebentar lagi.",
+      "action": "Coba lagi sebentar lagi."
+    },
+    "GEOMETRY_TOO_SMALL": {
+      "title": "Petak terlalu kecil",
+      "body": "Petak terlalu kecil untuk analisis: kehilangan tutupan pohon dan peringatan (data 10 m) memerlukan sekitar 0.016 ha atau lebih, dan emisi (data sekitar 30 m di khatulistiwa) sekitar 0.16 ha atau lebih. Pada petak yang lebih kecil, hasil emisi dapat tidak ada atau nol. Petak yang panjang dan sempit dapat gagal pada ukuran berapa pun jika tidak mencakup pusat sel data mana pun.",
+      "action": "Gambar lokasi lebih besar, atau beri titik ukuran yang lebih besar."
+    },
+    "DATASETS_MISSING": {
+      "title": "Set data tidak ditemukan",
+      "body": "LUC Analytics tidak dapat menemukan set data analisisnya. Atur lokasi data di Pengaturan, lalu coba lagi.",
+      "action": "Atur lokasi data di Pengaturan."
+    },
+    "DATASETS_KEY_MISSING": {
+      "title": "Kunci AWS diperlukan",
+      "body": "Set data analisis dibaca dari WRI secara online, tetapi tidak ada kunci AWS yang diatur, sehingga daftar baru tidak dapat dianalisis.",
+      "action": "Buka Pengaturan > Kredensial > AWS (set data S3), masukkan kunci Anda, tekan Periksa kredensial, tekan Simpan, lalu kembali ke Daftar baru dan tambahkan lokasi Anda."
+    },
+    "SOURCE_CRS_UNREADABLE": {
+      "title": "Sistem koordinat set data tidak dapat dikonversi",
+      "body": "Set data analisis mendeklarasikan sistem koordinat yang tidak dapat dibaca atau dikonversi ke WGS 84 (EPSG:4326) oleh LUC Analytics, sehingga analisis dihentikan daripada menebaknya.",
+      "action": "Minta orang yang memasang aplikasi memeriksa sistem koordinat yang tercatat di set data yang disebut dalam pesan, atau menggantinya dengan salinan EPSG:4326."
+    },
+    "SOURCE_AREA_CRS": {
+      "title": "Set data luas tidak dalam WGS 84",
+      "body": "Set data luas (luas piksel, SBTN, atau JRC) tidak dalam WGS 84 (EPSG:4326). Mengonversi luas per pikselnya akan mengubah total, sehingga analisis dihentikan.",
+      "action": "Minta orang yang memasang aplikasi mengganti set data yang disebut dalam pesan dengan salinan EPSG:4326-nya, atau mengatur lokasi set data yang benar di Pengaturan."
+    },
+    "INTERRUPTED": {
+      "title": "Unggahan terputus",
+      "body": "Unggahan ini terputus sebelum selesai. Silakan ulangi unggahan.",
+      "action": "Ulangi unggahan."
+    },
+    "EXPIRED": {
+      "title": "Unggahan kedaluwarsa",
+      "body": "Unggahan ini kedaluwarsa sebelum disimpan. Silakan unggah lagi.",
+      "action": "Unggah lagi."
+    },
+    "DISCARDED": {
+      "title": "Unggahan dibuang",
+      "body": "Unggahan ini dibatalkan dan dibuang.",
+      "action": "Mulai unggahan baru."
+    },
+    "INTERNAL": {
+      "title": "Terjadi kesalahan tak terduga",
+      "body": "Terjadi kesalahan tak terduga saat memproses unggahan ini.",
+      "action": "Coba lagi."
+    },
+    "THREAD_START_FAILED": {
+      "title": "Pekerja tidak tersedia",
+      "body": "Pekerja unggahan tidak tersedia saat ini. Silakan coba lagi.",
+      "action": "Coba lagi."
+    },
+    "COMMIT_FAILED": {
+      "title": "Gagal menyimpan",
+      "body": "Unggahan tidak dapat disimpan. Silakan coba simpan lagi.",
+      "action": "Coba simpan lagi."
+    },
+    "NETWORK_ERROR": {
+      "title": "Tidak dapat terhubung ke server",
+      "body": "Kami tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.",
+      "action": "Periksa koneksi Anda."
+    },
+    "_fallback5xx": {
+      "title": "Masalah server",
+      "body": "Server terlalu lama merespons atau tidak dapat dijangkau — coba daftar yang lebih kecil atau coba lagi.",
+      "action": "Coba daftar yang lebih kecil atau coba lagi."
+    },
+    "_fallback4xx": {
+      "title": "Masalah permintaan",
+      "body": "Kami tidak dapat memproses permintaan unggahan itu. Periksa berkas lalu coba lagi.",
+      "action": "Periksa berkas lalu coba lagi."
+    },
+    "UPLOADS_DISABLED": {
+      "title": "Unggahan dinonaktifkan",
+      "body": "Unggahan dinonaktifkan dalam konfigurasi server ini, sehingga daftar baru tidak dapat dibuat atau dijalankan ulang.",
+      "action": "Untuk mengaktifkannya, atur ingest.upload_enabled: true di config.yaml server (di Docker, /data/config.yaml) lalu mulai ulang aplikasi. Aktifkan unggahan hanya jika kunci akses melindungi aplikasi."
+    }
+  },
+  "records": {
+    "GEOMETRY_INVALID": "Baris {{row}}: geometri lokasi tidak dapat dibaca.",
+    "POINT_SIZE_REQUIRED": "Baris {{row}}: Titik tanpa ukuran",
+    "SIZE_VALUE_INVALID": "Baris {{row}}: nilai ukuran tidak ada, nol, atau terlalu besar untuk digunakan.",
+    "GEOMETRY_NOT_AREA": "Baris {{row}}: Objek garis",
+    "GEOMETRY_SELF_INTERSECTION": "Baris {{row}}: Perpotongan diri",
+    "GEOMETRY_PINCHED": "Baris {{row}}: Bentuk terjepit",
+    "GEOMETRY_SPIKE": "Baris {{row}}: Tonjolan selebar nol",
+    "GEOMETRY_PARTS_SHARE_EDGE": "Baris {{row}}: Sisi bersama",
+    "GEOMETRY_PARTS_OVERLAP": "Baris {{row}}: Bagian tumpang tindih",
+    "GEOMETRY_HOLE_CROSSING": "Baris {{row}}: Lubang bersilangan",
+    "GEOMETRY_HOLE_OUTSIDE": "Baris {{row}}: Lubang salah letak",
+    "GEOMETRY_HOLES_SPLIT": "Baris {{row}}: Terbelah oleh lubang",
+    "GEOMETRY_TOO_SMALL": "Baris {{row}}: Petak terlalu kecil",
+    "ANALYSIS_ERROR": "Baris {{row}}: analisis gagal untuk lokasi ini.",
+    "DATASETS_UNAVAILABLE": "Baris {{row}}: tidak ada cakupan data untuk lokasi ini.",
+    "EF_LOSS_LAYER_MISSING": "Baris {{row}}: Tidak ada data kehilangan tutupan pohon",
+    "SOURCE_CRS_UNREADABLE": "Baris {{row}}: Sistem koordinat set data tidak dapat dikonversi",
+    "SOURCE_AREA_CRS": "Baris {{row}}: Set data luas tidak dalam WGS 84",
+    "INTERNAL": "Baris {{row}}: analisis gagal karena alasan yang tidak dikenali.",
+    "LEGACY_UNCODED": "Baris {{row}}: lokasi ini gagal dan alasannya tidak tercatat dalam bentuk yang dapat kami klasifikasikan."
+  }
+}

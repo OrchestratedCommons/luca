@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The data sources footer (components/DataSourcesFooter.tsx) and the data notice in Settings
+   (components/DataPrivacyNotice.tsx). */
+.data-sources-footer {
+  margin: 24px 16px 12px;
+  font-size: 12px;
+  color: var(--luc-muted);
+}
+.data-sources-footer summary {
+  cursor: pointer;
+  color: var(--luc-chrome);
+}
+.data-sources-body {
+  max-width: 72rem;
+  line-height: 1.45;
+}
+.data-sources-body h2 {
+  font-size: 13px;
+  margin: 12px 0 4px;
+}
+/* The hierarchy: a dataset is a heading with its license, its components and citations nest beneath it. */
+.data-sources-body h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 8px 0 2px;
+}
+.data-sources-body h4 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 0 2px;
+}
+.data-sources-body ul ul {
+  margin-top: 2px;
+}
+.data-sources-body ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.settings-data-notice {
+  border: 1px solid var(--luc-hairline);
+  border-radius: var(--luc-radius);
+  background: var(--luc-surface);
+  padding: 8px 12px;
+  margin: 8px 0 16px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.settings-data-notice h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.settings-data-notice p {
+  margin: 4px 0;
+}

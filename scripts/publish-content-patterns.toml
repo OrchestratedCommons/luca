@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+# Content rules for the publication check (scripts/publish_check.py).
+#
+# The regexes spell their leading letters as one-character classes, so this file never matches its own rules.
+# The check reads this file from its own repository and applies it to the tree it is given.
+
+[wording]
+# The trade name followed by its short product form, in any case.
+patterns = [
+  '''(?i)[G][Ff][Ww][ _-]*[Pp][Rr][Oo]''',
+]
+
+[codes]
+# Internal work codes. Each starts with a one-character class so the pattern survives a scan of this file.
+patterns = [
+  '''\b[T]1B''',
+  '''\b[U]2B''',
+  '''\b[R]-[0-9]{2}-[0-9]+''',
+  '''\b[o]p-[0-9]{8}T''',
+  '''\b[G]OV-[0-9]''',
+  '''\b[L]UCA[A-Z]+[0-9]''',
+  '''[T]ICKET-''',
+  '''[D]EBT-''',
+  '''[r]uns/[A-Z]''',
+]
+
+[run_records]
+# Path globs for build and review records that must not be published.
+globs = [
+  "runs/**",
+  "evidence/**",
+  "verdicts/**",
+  ".specs/**",
+  "NEXT-*.md",
+  "REVIEW-*.md",
+  "RESUME.md",
+  "DONE.json",
+  "BUILD-NOTES.md",
+]
+
+[geometry]
+# Location data files: any of these extensions, or a .csv whose header names a geometry or coordinate column.
+extensions = [".geojson", ".shp", ".zip", ".kml", ".kmz", ".gpkg"]
+csv_columns = ["wkt", "geometry", "geom", "polygon", "lat", "latitude", "lon", "lng", "longitude", "x", "y"]
+
+# A geometry file is also allowed when its path is under tests/fixtures/ and its file name contains the
+# case-sensitive marker "SYN". Every other allowed path is listed here with its reason.
+geometry_allowlist = [
+  # named app asset: land mask simplified from Natural Earth 1:10m Land, naturalearthdata.com, public domain; PROVENANCE.md row THIRD-PARTY
+  "app/ingest/assets/ne_10m_land.geojson",
+  # synthetic: same invented Synthetic Plot points as the SYN fixtures, tests/fixtures/README.md:5-6
+  "tests/fixtures/analysis_radius_002_km.csv",
+  # synthetic: same invented Synthetic Plot points as the SYN fixtures, tests/fixtures/README.md:5-6
+  "tests/fixtures/xlsx/RC_rowcount_twin.csv",
+  # synthetic: hand-written points at 1-4 degrees
+  "tests/fixtures/geometry_source/GS_discriminator.csv",
+  # synthetic: hand-written points at 1-4 degrees
+  "tests/fixtures/geometry_source/GS_dual_source.csv",
+  # synthetic: Test Location rows, empty geometry column
+  "tests/fixtures/mini.csv",
+  # synthetic: the 14-row fields table with SYN-IDs, tests/fixtures/README.md:5-6
+  "tests/fixtures/xlsx/01_synthetic_fields_XY_Centroid_Polygon.csv",
+]

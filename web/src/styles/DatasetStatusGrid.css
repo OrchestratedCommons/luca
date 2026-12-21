@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The shared dataset status grid (components/DatasetStatusGrid.tsx). Uses only tokens.css variables. */
+.dataset-status-grid-wrap .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- the shared component ---- */
+.dataset-status-grid-wrap { margin: 0.6rem 0 0.8rem; }
+.dataset-status-panel { background: var(--luc-bg); border: 1px solid var(--luc-border); border-radius: var(--luc-radius); overflow: hidden; }
+.dataset-status-grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8125rem; line-height: 1.3; }
+.dataset-status-grid col.c-date { width: 6.4rem; }
+.dataset-status-grid col.c-from { width: 6rem; }
+.dataset-status-grid th, .dataset-status-grid td { padding: 0.32rem 0.5rem; text-align: left; vertical-align: top; }
+.dataset-status-grid thead th { background: var(--luc-hairline); font-weight: 600; vertical-align: bottom; border-bottom: 1px solid var(--luc-border); }
+.dataset-status-grid tbody td { border-top: 1px solid var(--luc-hairline); }
+.dataset-status-grid td.dataset-status-name { overflow-wrap: anywhere; }
+.dataset-status-value { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dataset-status-grid td:last-child .dataset-status-value { white-space: normal; } /* only dates are nowrap */
+.dataset-status-marks { display: flex; gap: 0.25rem; margin-top: 0.15rem; min-height: 1.15rem; }
+.dataset-status-group th { background: var(--luc-hairline); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--luc-mid); border-top: 1px solid var(--luc-border); }
+.dataset-status-subgroup th { font-weight: 600; padding-bottom: 0.1rem; border-top: 1px solid var(--luc-hairline); }
+.dataset-status-subgroup + tr td { border-top: 0; }
+tr.is-sub td.dataset-status-name { padding-left: 1.5rem; }
+tr.is-sub + tr.is-sub td { border-top: 0; }
+/* the glyph chip: identical in the grid and in the key, which is what ties them together */
+.dataset-status-symbol { display: inline-block; min-width: 1.15rem; padding: 0 0.15rem; box-sizing: border-box; text-align: center; font-weight: 700; font-size: 0.75rem; line-height: 1.1rem; border: 1px solid var(--luc-border); border-radius: 3px; background: var(--luc-surface); color: var(--luc-ink); }
+.dataset-status-symbol-newer { border-color: var(--luc-chrome); color: var(--luc-chrome-strong); }
+.dataset-status-symbol-billed { border-color: var(--luc-warn-ink); color: var(--luc-warn-ink); background: var(--luc-warn-bg); }
+.dataset-status-symbol-local { border-color: var(--luc-ok); color: var(--luc-ok); background: var(--luc-ok-bg); }
+.dataset-status-key-note { font-size: 0.8125rem; margin: 0.35rem 0 0; color: var(--luc-mid); }
+.dataset-status-row-note { display: block; font-size: 0.75rem; color: var(--luc-mid); overflow-wrap: normal; margin-top: 0.15rem; line-height: 1.25; }
+/* key: outside the panel (white), one symbol per line */
+.dataset-status-key-title { font-weight: 600; font-size: 0.8125rem; margin: 0.5rem 0 0.25rem; }
+.dataset-status-key { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; }
+.dataset-status-key li { display: flex; gap: 0.5rem; align-items: baseline; margin: 0.15rem 0; }
+.dataset-status-key li .dataset-status-symbol { flex: none; }

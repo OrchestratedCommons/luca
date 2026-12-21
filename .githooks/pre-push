@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+#
+# Pre-push secret scan: refuses a push whose commits carry anything gitleaks flags.
+# Enable once per clone: scripts/setup-hooks.sh (sets core.hooksPath=.githooks).
+# git passes "<local_ref> <local_sha> <remote_ref> <remote_sha>" lines on stdin, one per pushed ref.
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SCAN_SCRIPT="${REPO_ROOT}/scripts/secret-scan.sh"
+REMOTE_NAME="${1:-origin}"
+
+exit_code=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "${local_ref:-}" ] || continue
+  # a branch deletion pushes no content
+  if [[ "$local_sha" =~ ^0+$ ]]; then
+    continue
+  fi
+  scan_rc=0
+  # invoked through bash so a checkout without the exec bit still runs the scan
+  bash "$SCAN_SCRIPT" --push-ref "$REMOTE_NAME" "$local_ref" "$local_sha" "$remote_ref" "$remote_sha" || scan_rc=$?
+  if [ "$scan_rc" -ne 0 ]; then
+    echo "[pre-push] secret scan failed for ${local_ref} (rc=${scan_rc}); push refused" >&2
+    exit_code=1
+  fi
+done
+
+exit "$exit_code"

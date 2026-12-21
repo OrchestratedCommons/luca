@@ -1,0 +1,26 @@
+{
+  "kind": "lucanalytics.mapkey.template",
+  "version": 1,
+  "name": "v1-before-change",
+  "savedAt": "2026-09-04T21:14:07.000Z",
+  "visible": {
+    "parcels": true,
+    "pixel-jrc": false,
+    "pixel-sbtn": true
+  },
+  "opacity": {
+    "pixel-jrc": 0.55,
+    "pixel-sbtn": 0.25
+  },
+  "showPixelBoundaries": true,
+  "color": {
+    "parcels": "#c6ec6a",
+    "selection": "#ffd400"
+  },
+  "basemap": "satellite",
+  "lossYears": [2021, 2022, 2023],
+  "alertRange": {
+    "start": "2021-01-01",
+    "end": "2023-12-31"
+  }
+}

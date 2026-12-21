@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "presets": {
+    "ariaLabel": "Préréglages de plage d'alertes"
+  },
+  "tab": {
+    "recentDisturbanceAlerts": "ALERTES DE PERTURBATION RÉCENTES",
+    "emissionsFactor": "FACTEUR D'ÉMISSIONS"
+  },
+  "results": {
+    "postTab": "ÉVALUATION DU RISQUE POST-2020",
+    "locationsCount": "{{n}} emplacements",
+    "commodityLabel": "Produit de base :",
+    "analysisUpdated": "Analyse mise à jour :",
+    "loadFailed": "Impossible de charger la liste",
+    "listNotFound": "Liste introuvable",
+    "listNotFoundId": "Liste « {{id}} » introuvable"
+  },
+  "chip": {
+    "alertsPrefix": "Alertes",
+    "customSuffix": "(personnalisé)",
+    "startDate": "Date de début :",
+    "endDate": "Date de fin :"
+  },
+  "window": {
+    "dataEndCaption": "Les alertes sont comptées du {{floor}} au {{stamp}}, la dernière date des données d’alertes. Les deux dates sont incluses.",
+    "dateRangeControl": "Contrôle de plage de dates",
+    "editionLine": "Édition des alertes du {{date}}",
+    "editionLineNoList": "Édition des alertes de perturbation du {{date}}.",
+    "unconfirmedEndCaption": "Les alertes sont comptées du {{floor}} au {{stamp}}. Les deux dates sont incluses. La dernière date des données d’alertes n’a pas pu être confirmée lors de l’exécution de cette liste. Relancez-la pour inclure les alertes plus récentes.",
+    "customEndCaption": "Les alertes sont comptées du {{floor}} au {{stamp}}, la date de fin définie pour cette analyse. Les deux dates sont incluses."
+  }
+}

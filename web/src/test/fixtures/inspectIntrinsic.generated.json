@@ -1,0 +1,201 @@
+{
+  "geojson": {
+    "format": "geojson",
+    "supported": true,
+    "header": [
+      "fid",
+      "Plot",
+      "Lat",
+      "Lon",
+      "Area"
+    ],
+    "targets": [
+      {
+        "target": "location_name",
+        "column": "Plot",
+        "method": "synonym",
+        "sample_values": [
+          "Synthetic Plot 01",
+          "Synthetic Plot 02",
+          "Synthetic Plot 03"
+        ],
+        "suggested_column": "Plot",
+        "required": false,
+        "group": null
+      },
+      {
+        "target": "crop_yield",
+        "column": null,
+        "method": "none",
+        "sample_values": [],
+        "suggested_column": null,
+        "required": false,
+        "group": null
+      },
+      {
+        "target": "commodity",
+        "column": null,
+        "method": "none",
+        "sample_values": [],
+        "suggested_column": null,
+        "required": false,
+        "group": null
+      }
+    ],
+    "geometry_source": "file",
+    "notes": [],
+    "sample_rows": [
+      [
+        "1",
+        "Synthetic Plot 01",
+        "48.100009906529934",
+        "67.399986741812043",
+        "3.74"
+      ],
+      [
+        "2",
+        "Synthetic Plot 02",
+        "48.103136695943519",
+        "67.394344225169959",
+        "2.61"
+      ],
+      [
+        "3",
+        "Synthetic Plot 03",
+        "48.097207352049701",
+        "67.406447545101472",
+        "1.14"
+      ],
+      [
+        "4",
+        "Synthetic Plot 04",
+        "48.094971879082735",
+        "67.397988925460282",
+        "2.76"
+      ],
+      [
+        "5",
+        "Synthetic Plot 05",
+        "48.104474763661123",
+        "67.404369658485422",
+        "2.32"
+      ]
+    ],
+    "size_suggestion": {
+      "column": "Area",
+      "kind": "area"
+    },
+    "size_entry_enabled": true,
+    "crop_yield_years": []
+  },
+  "kml": {
+    "format": "kml",
+    "supported": true,
+    "header": [
+      "Location_N",
+      "Latitude",
+      "Longitude",
+      "Analysis_A",
+      "Commodity",
+      "Country",
+      "State",
+      "Sub_State",
+      "gadmid"
+    ],
+    "targets": [
+      {
+        "target": "location_name",
+        "column": null,
+        "method": "none",
+        "sample_values": [],
+        "suggested_column": null,
+        "required": false,
+        "group": null
+      },
+      {
+        "target": "crop_yield",
+        "column": null,
+        "method": "none",
+        "sample_values": [],
+        "suggested_column": null,
+        "required": false,
+        "group": null
+      },
+      {
+        "target": "commodity",
+        "column": "Commodity",
+        "method": "synonym",
+        "sample_values": [
+          "CROP",
+          "CROP",
+          "CROP"
+        ],
+        "suggested_column": null,
+        "required": false,
+        "group": null
+      }
+    ],
+    "geometry_source": "file",
+    "notes": [],
+    "sample_rows": [
+      [
+        "Synthetic Plot 01",
+        "48.10",
+        "67.40",
+        "3.74",
+        "CROP",
+        "Synthland",
+        "North Synth",
+        "Synth District",
+        "SYN.1.1"
+      ],
+      [
+        "Synthetic Plot 02",
+        "48.10",
+        "67.39",
+        "2.61",
+        "CROP",
+        "Synthland",
+        "North Synth",
+        "Synth District",
+        "SYN.1.2"
+      ],
+      [
+        "Synthetic Plot 03",
+        "48.10",
+        "67.41",
+        "1.14",
+        "CROP",
+        "Synthland",
+        "North Synth",
+        "Synth District",
+        "SYN.1.3"
+      ],
+      [
+        "Synthetic Plot 04",
+        "48.09",
+        "67.40",
+        "2.76",
+        "CROP",
+        "Synthland",
+        "North Synth",
+        "Synth District",
+        "SYN.1.4"
+      ],
+      [
+        "Synthetic Plot 05",
+        "48.10",
+        "67.40",
+        "2.32",
+        "CROP",
+        "Synthland",
+        "North Synth",
+        "Synth District",
+        "SYN.1.5"
+      ]
+    ],
+    "size_suggestion": null,
+    "size_entry_enabled": true,
+    "crop_yield_years": []
+  }
+}

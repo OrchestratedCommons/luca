@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "access": {
+    "lockedHeading": "Clé d'accès requise",
+    "lockedBody": "Ce serveur LUC Analytics demande une clé d'accès.\nOuvrez LUC Analytics depuis le raccourci « LUC Analytics » de votre bureau ou du menu Démarrer, ou depuis le lien enregistré dans vos favoris.\nSi vous n'avez ni l'un ni l'autre, relancez l'installateur : il ouvre l'application pour vous.\n<br><small>Administrateurs : la clé se trouve dans <code>/data/state/access-key</code>.</small>",
+    "keyMissingHeading": "Clé d'accès indisponible",
+    "keyMissingBody": "Ce serveur LUC Analytics exige une clé d'accès mais ne peut plus la lire (son fichier de clé a peut-être\nété supprimé). Redémarrez le serveur : il génère alors une nouvelle clé et affiche un nouveau lien.",
+    "requiredDetail": "Clé d'accès requise.",
+    "unavailableDetail": "Clé d'accès indisponible ; redémarrez le serveur.",
+    "welcomeHeading": "LUC Analytics est prêt",
+    "welcomeBody": "LUC Analytics est prêt sur cet ordinateur. <strong>Enregistrez le lien ci-dessous dans vos favoris (marque-pages)</strong> : c'est votre moyen d'y revenir.\nGardez-le privé : toute personne qui possède ce lien peut utiliser l'application. L'installateur a aussi placé un raccourci « LUC Analytics » sur votre bureau.\nNon pris en charge par le WRI. LUC Analytics est un projet indépendant. Le World Resources Institute (WRI) ne l'approuve pas, ne le soutient pas et ne le maintient pas. Envoyez vos questions et vos bogues à info@orchestratedcommons.org (notez qu'il n'y a aucun engagement d'assistance).",
+    "welcomeOpen": "Ouvrir LUC Analytics",
+    "welcomeCopy": "Copier le lien",
+    "welcomeNext": "Suivant : saisissez votre clé AWS dans Paramètres > Identifiants.",
+    "welcomeKeyExisting": "La clé AWS existante sera utilisée, sauf si vous choisissez de saisir une nouvelle clé.",
+    "welcomeKeyKeep": "Continuer sans changer la clé",
+    "welcomeKeyNew": "Saisir une nouvelle clé"
+  },
+  "ef": {
+    "yieldNeeded": "Rendement {year} manquant : ajoutez-le pour calculer le facteur d'émissions."
+  },
+  "attribution": {
+    "gnwCitation": "Global Nature Watch. {year}. World Resources Institute. Consulté le {date}.",
+    "methodNote": "Calculé avec LUC Analytics, un projet indépendant, selon des méthodes adaptées des scripts publiés par le WRI (post2020.py, ghg.py, GNW Self-Hosted Monitoring). Le WRI ne cautionne ni ce projet ni ses résultats.",
+    "syntheticNote": "Données de démonstration synthétiques générées par LUC Analytics. Aucun jeu de données du WRI n'a été lu pour ces chiffres.",
+    "termsLine": "L'utilisation de ces données est soumise aux Conditions d'utilisation spéciales du WRI pour GNW Self-Hosted Monitoring : {url}",
+    "jrcLicense": "Gratuit, sans restriction d'utilisation (règlement Copernicus de la Commission européenne)",
+    "datasets": {
+      "tcl": "Perte de couvert arboré",
+      "drivers": "Causes dominantes de la perte forestière",
+      "sbtn": "Forêts naturelles SBTN",
+      "jrc": "Couvert forestier mondial JRC 2020",
+      "alerts": "Alertes de perturbation intégrées mondiales",
+      "emissions": "Émissions brutes (modèle des flux de carbone forestier)"
+    },
+    "components": {
+      "integrated": "Alertes intégrées",
+      "gladl": "GLAD-L",
+      "glads2": "GLAD-S2",
+      "radd": "RADD",
+      "distalert": "DIST-ALERT"
+    },
+    "machineTranslatedNote": "Le texte de ce fichier a été traduit automatiquement et peut contenir des erreurs."
+  },
+  "dataUsed": {
+    "notRecorded": "millésime non enregistré",
+    "dateNotRecorded": "date non enregistrée",
+    "allDatasets": "(tous)",
+    "latestProfile": "Dernier (manifeste)",
+    "latestNotRead": "Configuration {name}, à partir d'une liste WRI enregistrée (non lue au démarrage de l'exécution)",
+    "modified": "{name} (modifié)",
+    "noProfile": "aucun"
+  },
+  "errors": {
+    "listNotFound": "Liste '{list_id}' introuvable",
+    "locationNotFound": "Emplacement {loc_id} introuvable dans la liste '{list_id}'",
+    "listNameEmpty": "Le nom de la liste ne doit pas être vide",
+    "listNameTooLong": "Nom de la liste trop long ({max} caractères max.)",
+    "locationNameEmpty": "Le nom de l'emplacement ne doit pas être vide",
+    "locationNameTooLong": "Nom de l'emplacement trop long ({max} caractères max.)",
+    "annotationTooLong": "Annotation trop longue ({max} caractères max.)",
+    "alertsWindowUnavailable": "Fenêtre d'alertes indisponible pour cette liste"
+  },
+  "importCsv": {
+    "denominator": "{errors} erreurs sur {total}",
+    "columnOrder": "Ordre",
+    "columnName": "Nom",
+    "columnPhase": "Étape",
+    "columnStatus": "Statut",
+    "columnErrorCode": "Code d’erreur",
+    "columnErrorNumber": "Numéro d’erreur",
+    "columnExplanation": "Explication",
+    "phaseParse": "Analyse syntaxique",
+    "phaseAnalysis": "Analyse",
+    "statusOk": "Réussi",
+    "statusError": "Erreur",
+    "error": {
+      "GEOMETRY_INVALID": "Ligne {row} : la géométrie de l’emplacement n’a pas pu être lue.",
+      "POINT_SIZE_REQUIRED": "Ligne {row} : Point sans taille",
+      "SIZE_VALUE_INVALID": "Ligne {row} : une valeur de taille est absente, nulle ou trop grande pour être utilisée.",
+      "GEOMETRY_NOT_AREA": "Ligne {row} : Objet linéaire",
+      "GEOMETRY_SELF_INTERSECTION": "Ligne {row} : Auto-intersection",
+      "GEOMETRY_PINCHED": "Ligne {row} : Forme pincée",
+      "GEOMETRY_SPIKE": "Ligne {row} : Pointe de largeur nulle",
+      "GEOMETRY_PARTS_SHARE_EDGE": "Ligne {row} : Bords partagés",
+      "GEOMETRY_PARTS_OVERLAP": "Ligne {row} : Parties superposées",
+      "GEOMETRY_HOLE_CROSSING": "Ligne {row} : Trou sécant",
+      "GEOMETRY_HOLE_OUTSIDE": "Ligne {row} : Trou mal placé",
+      "GEOMETRY_HOLES_SPLIT": "Ligne {row} : Coupée par des trous",
+      "GEOMETRY_TOO_SMALL": "Ligne {row} : Parcelle trop petite",
+      "ANALYSIS_ERROR": "Ligne {row} : l’analyse a échoué pour cet emplacement.",
+      "DATASETS_UNAVAILABLE": "Ligne {row} : aucune couverture de données pour cet emplacement.",
+      "EF_LOSS_LAYER_MISSING": "Ligne {row} : Aucune donnée de perte de couvert arboré",
+      "SOURCE_CRS_UNREADABLE": "Ligne {row} : Le système de coordonnées du jeu de données n’a pas pu être converti",
+      "SOURCE_AREA_CRS": "Ligne {row} : Jeu de données de surface hors WGS 84",
+      "INTERNAL": "Ligne {row} : l’analyse a échoué pour une raison non reconnue.",
+      "LEGACY_UNCODED": "Ligne {row} : cet emplacement a échoué et la raison n’a pas été consignée sous une forme que nous pouvons classer."
+    }
+  },
+  "language": {
+    "machineTranslatedNotice": "Cette interface a été traduite automatiquement et peut contenir des erreurs."
+  }
+}

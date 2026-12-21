@@ -1,0 +1,27 @@
+/*
+ * The shared floating pop-up surface (components/FloatingHint.tsx).
+ *
+ * Portalled to <body> and placed `position: fixed` by the shared rule in lib/floatingPlacement.ts,
+ * so no map container's clipping box can squeeze it. The width is stated inline by the placement
+ * (never narrower than the readable minimum), and wrapping is NORMAL: words are never broken inside
+ * themselves, which is what produced the one-to-three-character columns this replaces.
+ */
+.floating-hint {
+  position: fixed;
+  /* Above the map modal chrome (--mapview-z-modal-chrome: 950) and the identify card (1600). */
+  z-index: 1700;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  /* The panel must never eat the hover that opened it. */
+  pointer-events: none;
+}
+
+/* Map control hover labels (MapRail.tsx icon rail, mapChips/MapChipTab.tsx chip tabs) sit on the map: white halo, no box. */
+.floating-hint.map-control-hint {
+  color: #111;
+  font-weight: 600;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff, 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+}

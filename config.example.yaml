@@ -1,0 +1,645 @@
+# SPDX-License-Identifier: Apache-2.0
+# LUC Analytics config example (NO SECRETS: credentials are injected through the environment).
+# This file is the base layer: your untracked config.yaml overrides these values.
+#
+# Every setting the app reads is listed here with its default. A typo in your config.yaml is not silent: an
+# unknown key is logged as a warning naming its dotted path (for example "ingest.upload_enabeld"), and an
+# unknown key under `security` stops the load.
+#
+# When a change takes effect:
+#   [restart]  read once when the configuration loads (the configuration is cached for the life of the process),
+#              so a config.yaml edit applies after a restart. Every key is [restart] unless it is marked live.
+#   [live]     also writable at run time from the Settings page, which saves it to the runtime overlay
+#              (see `runtime:` below) and applies it at once. A value edited in this file still applies at restart.
+#              The live keys: analysis.memory_budget_gb, analysis.zoom_adaptive.max_cells_ceiling,
+#              datasets.zarr_store.max_gb and viz.grid_store_max_gb.
+#
+# Safe defaults for a bare-metal install: uploads are OFF (ingest.upload_enabled) and downloads are OFF
+# (datasets.download_roots) because both let a caller write to this machine, and a bare-metal server
+# listens on the loopback interface with no access key. The Docker image enforces an access key on every
+# request, so on first start the container entrypoint seeds /data/config.yaml from this file with uploads
+# turned on and downloads allowed under /data/datasets (an existing /data/config.yaml is never touched).
+# Turn them on for a bare-metal install only once access control is in
+# place in front of it.
+datasets:
+  # [restart] unless marked live.
+  # fsspec-openable dataset root. Neutral placeholder: override it in your config.yaml with a real
+  # local path (e.g. /path/to/sourcefiles) or cloud prefix (e.g. s3://your-bucket/prefix).
+  root: ./data/current
+  uris:                                  # {root} is substituted; absolute URIs override root
+    pixel_area:  "{root}/v5/area_m_10m_f32.zarr"
+    sbtn_area:   "{root}/v2/sbtn.area.zarr"
+    jrc_area:    "{root}/v4/jrc.area.zarr"
+    int_dist:    "{root}/v3/intdist_date_conf.zarr"
+    tcl_drivers: "{root}/v5/tcl_drivers.zarr"
+    tcl_year:    "{root}/v5/tcl_year.zarr"
+    # OPTIONAL, only for the emissions-factor analysis (a list that opts in). A post2020/alerts run never reads them.
+    # Name an explicit source for each; there is no default location. Filtered tree-cover loss year (only loss that
+    # qualifies for counting) and the three gross-emissions layers (CO2, CH4, N2O; Mg CO2e per ha).
+    # filtered_tcl_year: "{root}/ef/filtered_tcl_year.zarr"
+    # emis_co2:          "{root}/ef/emissions_co2.zarr"
+    # emis_ch4:          "{root}/ef/emissions_ch4.zarr"
+    # emis_n2o:          "{root}/ef/emissions_n2o.zarr"
+  storage_options: {}                    # fsspec pass-through; provider auth via env only,
+                                         # e.g. {profile: myorg}  or  {anon: false}
+  # Optional per-dataset source declarations.
+  # Keys are logical dataset keys (pixel_area, sbtn_area, jrc_area, int_dist, tcl_drivers, tcl_year).
+  # sources:
+  #   pixel_area:
+  #     source_kind: s3                  # one of: local | https | s3
+  #     location: s3://gnw-monitoring-data/zarrs/pixel.area.v1.zarr   # take it from the manifest (below)
+  #     requester_pays: true             # legal only for source_kind: s3 (defaults false); WRI's bucket needs it
+  sources: {}
+  # Where the published datasets are: WRI's public requester-pays bucket s3://gnw-monitoring-data
+  # (us-east-1), located through its manifest. Store paths change upstream (a published store is never
+  # overwritten), so this config names only the manifest and each dataset's manifest ENTRY NAME; Settings reads
+  # the path from the manifest on "Use manifest path" / "Check upstream" (one billed GET, requester pays).
+  upstream:
+    manifest_uri: s3://gnw-monitoring-data/post2020-manifest.json
+    region: us-east-1                    # the region of every S3 source ...
+    regions: {}                          # ... unless named per dataset, e.g. {int_dist: us-east-1}
+    entries:                             # dataset key -> manifest entry name (never a path)
+      pixel_area:  pixel_area_zarr
+      sbtn_area:   sbtn_area_zarr
+      jrc_area:    jrc_area_zarr
+      int_dist:    int_dist_zarr
+      tcl_drivers: tcl_drivers_zarr
+      tcl_year:    tcl_zarr
+    published_locations:                 # WRI-published stores NOT listed in the manifest (no currency check)
+      filtered_tcl_year: s3://gnw-monitoring-data/zarrs/filtered.tcl.year.v1.zarr
+      emis_co2: s3://gnw-monitoring-data/zarrs/emissions.co2.MgCO2e_ha-1.v1.zarr
+      emis_ch4: s3://gnw-monitoring-data/zarrs/emissions.ch4.MgCO2e_ha-1.v1.zarr
+      emis_n2o: s3://gnw-monitoring-data/zarrs/emissions.n2o.MgCO2e_ha-1.v1.zarr
+    # WRI's other manifests, read in the same check (one more small billed GET each), and the datasets each
+    # locates. Omitted = the emissions-factor manifest below, which lists the four emissions-factor stores. [] = none.
+    extra_manifests:
+      - uri: s3://gnw-monitoring-data/ghg-manifest.json
+        entries:
+          filtered_tcl_year: filtered_tcl_zarr
+          emis_co2: forest_gross_emissions_co2
+          emis_ch4: forest_gross_emissions_ch4
+          emis_n2o: forest_gross_emissions_n2o
+    manifest_max_bytes: 1048576
+    snapshot_path: null                  # the last manifest read; null = beside source_store_path
+    # The PUBLISHER's own dataset-version metadata (the GFW Data API). A published store's URI carries the
+    # version token (`...intdist_date_conf.v20261004.zarr`) and the API declares that version's content date
+    # range, so the alerts window can end at the data's own last date even when the store declares no zarr
+    # attrs (WRI's int_dist store declares none). Read once per version token and cached beside the manifest
+    # snapshot; a failed read falls through to the run date (never a silent "latest").
+    publisher_api_base_url: https://data-api.globalforestwatch.org
+    publisher_dataset_id: gfw_integrated_alerts
+    # How often each dataset changes upstream. It sets the RECOMMENDED sourcing shown on its card (never a switch):
+    # static | annual -> download once, read locally; quarterly | monthly -> read from S3 per analysis ($).
+    # Datasets not named keep the defaults (int_dist monthly; tcl_year, tcl_drivers annual; the rest static).
+    cadence: {}                          # e.g. {jrc_area: annual}
+  # Prices for the measured S3 reads of each run (requests and bytes are counted; these put a cost on them).
+  # Defaults are AWS us-east-1 list prices. HEAD (and any other request) is billed at the GET rate; GB = 1024^3 bytes.
+  cost_model:
+    get_per_1000: 0.0004                 # USD per 1,000 GET / HEAD requests
+    list_per_1000: 0.005                 # USD per 1,000 LIST requests
+    transfer_per_gb: 0.09                # USD per GB transferred out to the internet
+    label: AWS us-east-1 list prices
+  source_store_path: ./data/source_config.json   # runtime JSON overlay for non-secret source settings
+  # Downloaded datasets are written ONLY under these directories (on disk or a mapped drive);
+  # anything else is refused by name (not_under_download_root). Empty = downloads off.
+  download_roots: []                     # e.g. [/srv/luc-analytics/datasets]
+  # READ-ONLY roots the rooted Browse also lists for a folder the app only reads (a card's "A folder I
+  # already have", adopt, designate). Nothing is ever written under them: a download destination under a browse-only
+  # root is refused by name (browse_only_root). Empty = Browse lists the download roots only. Restart-bound.
+  browse_roots: []                       # e.g. [/srv/shared-datasets]
+  # A pasted Windows drive path (D:\data\... or D:/data/...) is read as <this>/<drive letter>/... when that mount
+  # exists (WSL's automount root), else refused by name (windows_drive_not_mounted). POSIX servers only.
+  windows_drive_mount_root: /mnt
+  download_poll_interval_s: 2            # the supervised download worker's poll (0 disables the worker)
+  cache_dir: ./data/cache                # local hydrated-window cache root (analysis data)
+  # The shared local zarr chunk store: ONE directory per (dataset, source identity), shared by
+  # every list processed on that version. `root` defaults to <cache_dir>/.zarr-store (restart-bound); `max_gb`
+  # is LIVE (a runtime-overlay datasets.zarr_store.max_gb wins, else this value); `min_free_gb` is the free-space
+  # reserve below which a chunk is served from the source but never stored (restart-bound).
+  # `snapshot_max_age_h` is how long a validated metadata/listing snapshot is trusted by the map path's
+  # local-first open.
+  zarr_store:
+    root: null                           # null -> <cache_dir>/.zarr-store
+    max_gb: 50                           # [live] oldest shared stores evicted (alerts first) once the total exceeds this
+    min_free_gb: 10                      # never store a chunk that would leave the filesystem below this
+    snapshot_max_age_h: 24               # a map open trusts a snapshot validated within this many hours
+  version_id: "v1"                       # dataset-version invalidation token; bump to a NEW string on updates
+  # [restart] Optional override of the DECLARED integer maxima. The zarr attributes are read first; this is
+  # the second tier. Leave empty to use the STATISTICS_MAXIMUM read from the zarr attributes; to override, set
+  # either or both keys:
+  #   declared_constants:
+  #     max_tcl_code: 24      # tcl_year code 24 -> year 2024 -> derived floor 2025-01-01
+  #                           #   (the effective window floor is 2026-01-01 after clamping)
+  #     max_alert_day: 4306   # days after 2014-12-31 -> alerts coverage date 2026-10-15
+  declared_constants: {}
+
+  # [restart] Distribution-manifest hydration settings.
+  distribution:
+    extent_bbox: null                  # [W,S,E,N] EPSG:4326; used by build-distribution when --extent omitted
+    disk_margin_fraction: 0.10
+    download_timeout_s: 300
+    manifest_load_timeout_s: 60        # timeout for loading distribution manifest over http(s)
+    manifest_max_bytes: 8388608        # 8 MiB cap for manifest payload (local or remote)
+    manifest_max_datasets: 32          # hard cap on datasets[] entry count in untrusted manifest
+    manifest_max_subset_entries: 32    # hard cap on subset[] entry count in untrusted manifest
+    max_url_length: 4096               # max length for per-dataset artifact URL strings
+    max_target_subpath_length: 1024    # max length for per-dataset target_subpath strings
+    download_chunk_bytes: 1048576      # artifact stream chunk size (1 MiB)
+    artifact_max_bytes: 8589934592     # per-artifact absolute download cap (8 GiB)
+    extracted_max_bytes: 34359738368   # per-artifact absolute extracted payload cap (32 GiB)
+    extracted_size_tolerance_bytes: 65536 # bounded tolerance beyond declared extracted_size_bytes (64 KiB)
+    archive_member_max_count: 200000   # per-artifact max tar member count
+    archive_member_max_bytes: 4294967296 # per-member max payload bytes (4 GiB)
+    max_compression_ratio: 512.0      # max declared extracted/compressed expansion ratio
+    zstd_max_window_size: 2147483648   # zstd decompressor window cap (2 GiB)
+    stale_temp_timeout_factor: 2.0     # stale temp cutoff multiplier × download_timeout_s
+    default_compression: "tar.zst"
+    base_url: ""                       # the deployer sets a public-read prefix; NO credentials
+
+analysis:
+  # [restart] unless marked live.
+  loss_year_min: 2021            # display loss years (to add a year, edit here only)
+  loss_year_max: 2025
+  alerts_start_date: auto
+  alerts_end_date: auto
+  alerts_start_floor: "2026-01-01"
+  none_floor_ha: 0.01
+  mixed_threshold: 0.5
+  # Area-cutoff guard: the working-set budget for one analysis. The 2.0 GB default matches the
+  # recommended minimum shown beside the budget. Raising it (e.g. to 3.0) is a one-line edit here.
+  # Runtime overrides live in runtime.overlay_path (analysis.memory_budget_gb only).
+  memory_budget_gb: 2.0                # [live]
+  # The RECOMMENDED minimum allocation shown beside the budget (read-only text; never written by Settings).
+  # null = the provisional 2.0 GB; set a number once you have measured one.
+  app_min_gb: null
+  # One parent budget and named subsidiary shares (fractions of the parent; the sum MUST be
+  # <= 1.0, refused at config load naming the offending total). `analysis_working_set` and
+  # `native_render` are REFUSED below 0.01 (a zero share would 500 every /grid); `reserve`
+  # is a named slot (shipped 0.0) so the next memory-limited feature needs no new top-level
+  # knob. The shares are read-only and derived: changing a share is a config.yaml edit plus a
+  # restart; there is NO runtime write path for them.
+  memory_shares:
+    analysis_working_set: 0.75
+    native_render: 0.25
+    reserve: 0.0
+  budget_near_fraction: 0.8
+  grid_max_cells: 40000              # base grid response cap (AOI-intersecting cells)
+  # The DEFAULT ladder is the four finest factors (target envelope: Docker <= 2 GB RAM).
+  # The three coarsest factors are OPT-IN: uncomment to enable them. A band whose tier is not
+  # enabled resolves to the COARSEST ENABLED tier (with this default, bands z0-8 resolve to 125).
+  tier_factor_ladder: [1, 8, 16, 125] # 1=native
+  # tier_factor_ladder: [1, 8, 16, 125, 960, 7500, 60000] # OPT-IN: all seven factors
+  zoom_adaptive:
+    enabled: true
+    baseline_zoom: 12
+    native_zoom: 19
+    step_mult: 2.0
+    refine_cap: 16.0
+    max_cells_ceiling: 200000        # [live]
+
+runtime:
+  # [restart]
+  # The app-written runtime overlay. The keys below are the COMPLETE ALLOWLIST. Any other key rejects the
+  # WHOLE overlay file (fail-closed, so a bad key cannot silently revert a saved memory setting).
+  # The wire value `max_cells_native` persists here as analysis.zoom_adaptive.max_cells_ceiling.
+  # The memory shares are never written here: they are load-time only and read-only derived.
+  #
+  #   analysis:
+  #     memory_budget_gb: 2.0                  # the parent budget
+  #     zoom_adaptive:
+  #       max_cells_ceiling: 200000            # max_cells_native
+  #     host_limit_gb: 8.0                     # the Override (detected host) or the ENTERED
+  #                                            #   ceiling (probe cannot determine one); absent = detected/unknown
+  #     os_reserve_gb: 3.0                     # editable; default max(3 GB, 10% of the host)
+  #     app_min_gb: 2.0                        # editable; provisional 2.0 GB
+  #
+  # Must not point to config.yaml, config.example.yaml, secret_key_file, or
+  # anything under security.secret_store_dir.
+  overlay_path: ./data/runtime-overlay.yaml
+
+output:
+  # [restart]
+  duckdb_path: "results.duckdb"
+  csv_dir: "exports"
+  # Seconds an in-process display-DB connect waits out DuckDB's same-process configuration clash (a read-only
+  # connect while another thread holds a read-write one, or the reverse) before it gives up. 0 = no wait.
+  connect_retry_s: 2.0
+
+logging:
+  # [restart] Log level of the `app` logger tree, set once when `luc-analytics serve` starts:
+  # DEBUG, INFO, WARNING or ERROR.
+  level: INFO
+
+ingest:
+  # [restart]
+  max_upload_bytes: 10485760      # 10 MiB: upload size cap (413-class reject)
+  xlsx_max_columns: 512           # 413-class width bound (actual streamed width)
+  max_locations: 5000             # max features per uploaded list
+  csv_lat_column: latitude
+  csv_lon_column: longitude
+  csv_wkt_column: geometry
+  # Off by default: an upload writes to this machine, and a bare-metal server has no access key unless you set one.
+  # Set true ONLY once access control is in place in front of the deployment. The Docker image always enforces an
+  # access key, so its seeded config sets this to true.
+  upload_enabled: false
+  kml_enabled: true       # per-format KML toggle; requires upload_enabled=true
+
+  # Area-reconciliation threshold. A produced AOI has an ANALYTIC area (a disc of
+  # radius r is exactly pi*r^2) that is independent of how the pipeline MEASURES it (a sum
+  # of pixel_area over a center-in raster clip). When the two differ by more than this
+  # fraction, the deviation is logged at finalize AND the displayed value is
+  # visibly MARKED as not reconciled; it is never silently displayed or "corrected".
+  # This is the SINGLE source of the threshold: the frontend receives a
+  # server-computed verdict, not this number.
+  aoi_area_check_warn_pct: 0.10
+
+  # Advisory data-quality checks (upload preflight + async per-record report).
+  validation_enabled: true
+  validation_fuzzy_field_map: true
+  validation_coord_check: true
+  validation_self_intersection: true
+  validation_land_water: true
+  validation_lat_abs_max: 90.0
+  validation_lon_abs_max: 180.0
+  land_polygons_path: ""      # "" => bundled app/ingest/assets/ne_10m_land.geojson
+  fuzzy_field_synonyms:
+    size_area: ["area", "area_ha", "hectares", "ha", "plot_area"]
+    size_radius: ["radius", "radius_km", "buffer_radius"]
+
+  # --- source CRS declaration + reprojection on ingest ---
+  # There is NO default source CRS: a projected file with no declared CRS is REFUSED
+  # (SOURCE_CRS_REQUIRED), never guessed. The hint below is advisory copy only and is
+  # never applied to choose a CRS.
+  source_crs_enabled: true              # kill-switch for BOTH the accept path and the projected-coordinate check
+  source_crs_choices:                   # allow-list offered to the caller
+    - "EPSG:4326"
+    - "OGC:CRS84"
+    - "EPSG:3857"
+    - "EPSG:24818"
+  crs_projected_magnitude_threshold: 360.0   # |coord| above this cannot be angular in any convention
+  crs_hint_min_abs_x: 1000000.0              # above any UTM easting; enables the advisory EPSG:3857 hint
+  crs_area_margin_deg: 2.0                   # widen a CRS area-of-use check by this many degrees
+  # Apply the name column the resolver already identified, so the displayed list carries the
+  # source document's own names instead of the row index. The code default is false (a bare
+  # IngestConfig() uses row-order naming); this is the deployed value. Set false to fall back
+  # to row-order naming.
+  field_map_name_auto_apply: true
+  field_map_sample_value_max_chars: 120
+  field_map_ui_enabled: true            # kill-switch for the manual field-map step; false = silent auto-map
+  field_map_sample_rows: 50             # rows scanned to build the proposal
+  field_map_sample_values: 3            # sample values shown per column
+  field_map_size_entry_enabled: true    # the Area/Radius entry in the field-map step
+
+  # --- AOI geometry production (a point plus an area or radius becomes a disc; opt-in buffer) ---
+  geometry_build_enabled: true
+  aoi_quad_segs: 32                     # segments per quarter circle; lower values visibly polygonize the disc
+  aoi_units:                            # the offered unit lists: area in hectares, radius in km, buffer in metres
+    area: [ha]
+    radius: [km]
+    buffer: [m]
+  aoi_max_radius_m: 500000.0
+  aoi_max_buffer_m: 500000.0
+  aoi_require_point_size: false         # true = refuse an all-point file that carries no sizing (422)
+
+  async_upload:
+    enabled: true
+    job_backend: inprocess
+    job_store_suffix: ".jobs.duckdb"
+    max_concurrent_jobs: 1
+    max_inflight_jobs: 32
+    progress_flush_ms: 500
+    job_commit_ttl_s: 3600
+    job_sweep_interval_s: 0
+    job_artifact_ttl_s: 3600
+    # [restart] A job still in an active worker state (queued/parsing/awaiting_window/analysing/partial_committing/
+    # discarding) whose row has not changed for this many seconds, and whose worker thread is gone, is marked
+    # interrupted so it stops blocking reruns of its list; checked when a rerun is requested and on every job sweep.
+    # 0 disables the check.
+    job_stale_active_s: 3600
+security:
+  # [restart] A key not listed below is refused when the config loads (a typo here must not fail open).
+  # Every credential (the shared AWS credential for S3 sources, Planet, Google, CDSE) resolves through ONE chain,
+  # first hit wins, and Settings shows which tier is in use:
+  #   1) environment variables  (AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY [+ AWS_SESSION_TOKEN]; PLANET_API_KEY
+  #      "user:key"; GOOGLE_MAPS_API_KEY; CDSE_INSTANCE_ID; legacy LUC_ANALYTICS_SOURCE_S3_KEY "keyid:secret")
+  #   2) Docker secrets         (<docker_secrets_dir>/<the same name>, e.g. /run/secrets/AWS_ACCESS_KEY_ID)
+  #   3) OS credential manager  (Windows Credential Manager targets below)
+  #   4) the encrypted store    (credentials saved on the Settings page; deletable there)
+  #
+  # Master key of the encrypted store, in order: env LUC_ANALYTICS_SECRET_KEY -> Docker secret LUC_ANALYTICS_SECRET_KEY ->
+  # the legacy keyfile below (READ when present, never created) -> a key file the app generated under state_dir ->
+  # a key the app saved in the OS credential store. When none exists the app creates one in the OS credential store
+  # if it is reachable, else a key file under state_dir (never inside the application tree), and logs where.
+  # A key file beside the data lets anyone who can read that folder decrypt the credentials: prefer env / secret.
+  # Generate one: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+  secret_key_file: ./secret.key
+  # Where a generated key goes. Unset -> env LUC_ANALYTICS_STATE_DIR -> the per-user state dir
+  # (~/.local/state/luc-analytics, or %LOCALAPPDATA%\luc-analytics on Windows). The Docker image sets /data/state.
+  state_dir: null
+  # Docker secret files. Unset -> /run/secrets.
+  docker_secrets_dir: null
+  # Per-provider encrypted credentials directory (<provider>.enc.json files).
+  secret_store_dir: ./data/secrets.d
+  # Windows Credential Manager target names by provider (consulted only when env is absent).
+  credential_manager_names:
+    google:
+      - GOOGLE_MAPS_TILE_API_KEY
+      - GOOGLE_MAPS_API_KEY
+    cdse:
+      - CDSE_INSTANCE_ID
+  # Two-target credentials (id + secret). Default (also when omitted): the shared AWS credential for S3 sources.
+  credential_manager_pairs:
+    dataset_source_s3:
+      id: [AWS_ACCESS_KEY_ID]
+      secret: [AWS_SECRET_ACCESS_KEY]
+  # The deployer's lock on the credential SOURCE, per credential (a provider name, or "*" for every
+  # credential): a source id, or "auto" to force the Automatic order (which stops a user pinning it). It
+  # overrides whatever a user chooses in Settings, the app never writes it, and a change applies at the next
+  # start. EMPTY (the shipped default, the Docker image included) means no lock. An unknown provider or source
+  # id is refused when the config loads. Source ids: env, docker_secret, credential_manager, store.
+  # While a lock applies, Settings refuses BOTH the source switch and any change to the lookup names below (the
+  # lock owns the source choice, so it owns what that source reads); the page shows the lock text instead.
+  credential_source_lock: {}
+  # The USER's per-credential source choice. Settings writes it to the runtime overlay
+  # (security.credential_source_pins) and load merges it, so a switch is live with no restart; a value here is
+  # only the base that choice falls back to. Empty means Automatic (the first source set, top to bottom).
+  # Settings' "Use automatic order" REMOVES the entry (it does not write "auto"), so an absent key always means
+  # Automatic. A pin to a source that has no value blocks that one credential by token; it never falls back.
+  credential_source_pins: {}
+  # Per-credential lookup NAMES that a named source reads (Credential Manager today), written by Settings to
+  # the runtime overlay (security.credential_names) and merged at load. The credential_manager_pairs /
+  # credential_manager_names values above are the DEFAULTS ("Reset to default" restores them); changing a name
+  # never writes to the external store, it only changes which entry the app reads. Shape:
+  #   dataset_source_s3:
+  #     credential_manager:
+  #       id: [AWS_ACCESS_KEY_ID]
+  #       secret: [AWS_SECRET_ACCESS_KEY]
+  # Environment variable names and Docker secret names are NOT editable (deployer surface).
+  credential_names: {}
+  # Seconds a credential-manager read is reused in process memory. A HIT uses cred_resolver_success_cache_s
+  # (below); a NOT-FOUND uses this one; a resolver FAILURE is never cached. 0 = read every time.
+  cred_resolver_cache_s: 30.0
+  # Seconds a credential-manager HIT is reused in process memory; 0 = off. 6 h so a key already read from
+  # Windows Credential Manager keeps working through a flaky WSL->Windows interop window.
+  cred_resolver_success_cache_s: 21600.0
+  # Optional explicit PowerShell path override for Windows CredRead.
+  # Leave unset for host-correct auto resolution (native Windows path / WSL interop path).
+  powershell_path: null
+  cred_resolver_timeout_s: 5.0
+  # The process starts COLD. The very first credential-manager read after a start pays the cold
+  # WSL->Windows interop + PowerShell start, which exceeds cred_resolver_timeout_s; while COLD every read uses
+  # this longer deadline. The first read ending hit or not_found makes the process WARM (then
+  # cred_resolver_timeout_s applies). The latch is ONE WAY: a timed_out or failed read while COLD leaves it
+  # COLD, and once WARM a later timed_out/failed read does not return it to COLD. Finite and > 0.
+  cred_resolver_cold_timeout_s: 30.0
+  # Start a background warm-up that resolves every provider named by credential_manager_pairs /
+  # credential_manager_names through the ONE chain (env -> Docker secret -> credential manager), so the first
+  # job after a start finds a warm cache and does no CredRead. Startup never waits on it and never fails
+  # because of it. false = no warm-up; the first job pays the cold read itself.
+  cred_resolver_warmup: true
+  # Explicit deadline for every probe leg (the credential probe +
+  # `doctor --check-store`). A hung or blackholed endpoint must give up and be classified
+  # within this bound, never block the caller indefinitely. Read when the configuration loads: a config.yaml
+  # edit applies after a restart.
+  probe_timeout_s: 30.0
+  # The AWS STS endpoint "Check credentials" calls. null = AWS's own endpoint for datasets.upstream.region.
+  sts_endpoint_url: null
+
+maps:
+  # [restart]
+  # DEPRECATED + IGNORED as a key source (retained only for backward-compatible parsing).
+  # Google basemap credentials resolve from, in order:
+  #   1) GOOGLE_MAPS_API_KEY env (authoritative),
+  #   2) Windows Credential Manager names above (when env absent),
+  #   3) encrypted secret store (/api/settings/providers/google).
+  google_maps_js_api_key: null
+
+  # --- OpenStreetMap and Google basemap proxies ---
+  osm_tiles_url_template: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  osm_subdomains: "abc"
+  google_tile_base_url: "https://tile.googleapis.com/v1"
+  google_create_session_map_type: "satellite"
+  google_session_refresh_buffer_seconds: 300   # refresh a Google tile session this long before it expires
+  basemap_upstream_timeout_seconds: 20.0
+  basemap_max_zoom: 15                         # native max zoom for a provider not named in basemap_provider_max_zoom
+
+  # --- streamed satellite basemap (keyed; OFF by default) ---
+  # Leaflet XYZ tile-URL TEMPLATE. Keep '{z}/{x}/{y}' EXACTLY (Leaflet fills them per tile).
+  # Put the literal sentinel '__APIKEY__' where the provider key belongs. The server replaces
+  # ONLY that sentinel at request time (never string-format; that would collide with {z}/{x}/{y}).
+  # Example (Planet Basemaps):
+  #   "https://tiles.planet.com/basemaps/v1/planet-tiles/<MOSAIC>/gmap/{z}/{x}/{y}.png?api_key=__APIKEY__"
+  satellite_tiles_url_template: null
+  # DEPRECATED + IGNORED as a key source (retained only for backward-compatible parsing;
+  # a non-blank value logs a warning and is never used). The satellite key resolves from, in order:
+  #   1) SATELLITE_TILES_API_KEY env, 2) a Docker secret of that name, 3) Windows Credential Manager
+  #   (security.credential_manager_names.satellite), 4) the encrypted secret store (provider "satellite").
+  # No key => satellite basemap is hidden and OpenStreetMap remains the default.
+  # A provider-side domain/referrer restriction on this key is MANDATORY before deploy; see the README.
+  satellite_tiles_api_key: null
+  # Attribution string the map must display for this provider (provider ToS requirement).
+  # REQUIRED (non-blank) for satellite to be considered configured.
+  satellite_tiles_attribution: null
+
+  # --- light-grey basemap (CARTO Positron; keyed; OFF by default, OpenStreetMap stays the default) ---
+  # No key ships with this code. Each deployer gets their OWN free CARTO basemaps key (carto.com/basemaps/apikey/)
+  # and stores it like the satellite key: LIGHT_TILES_API_KEY env, a Docker secret of that name, Windows
+  # Credential Manager, or the encrypted secret store (provider "light"). There is no yaml key field.
+  # Terms as read 2026-11-12 on https://carto.com/legal/basemap-terms (last updated 2026-09-29): free with a
+  # CARTO-issued key up to 5,000,000 tile requests/month non-commercial, 1,000,000/month commercial; above that
+  # a paid Basemaps plan is required. Attribution is required on the map: "© OpenStreetMap contributors,
+  # © CARTO" (https://carto.com/attribution/).
+  # Same sentinel rule as satellite: '__APIKEY__' marks the key; '{s}' is filled from light_subdomains.
+  # The key query-parameter name is `key` (CARTO docs, read 2026-11-12). Example:
+  #   "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=__APIKEY__"
+  light_tiles_url_template: null
+  # REQUIRED (non-blank) for light to be considered configured. Suggested: "© OpenStreetMap contributors, © CARTO"
+  light_tiles_attribution: null
+  light_subdomains: "abcd"
+
+  # Satellite is considered configured IFF ALL are true:
+  #  1) template is non-blank and contains '__APIKEY__',
+  #  2) a key resolves through the credential chain above (never from satellite_tiles_api_key),
+  #  3) attribution is non-blank.
+
+  # Planet time-mosaic basemap proxy (server-side key custody only).
+  planet_basemap_base_url: "https://tiles.planet.com/basemaps/v1/planet-tiles"
+  planet_mosaic_series: "global_monthly"
+  planet_tile_path_template: "{base}/{mosaic}/gmap/{z}/{x}/{y}.png"
+  planet_auth_mode: "apikey_user"   # or "user_apikey"
+  planet_tile_cache_ttl_s: 86400
+  planet_tile_cache_max_entries: 4096
+  planet_upstream_timeout_s: 20.0
+
+  # --- CDSE (Copernicus Data Space Ecosystem) Sentinel-2 provider (keyed; OFF by default) ---
+  # Credential custody: the INSTANCE ID is NEVER a config field. It lives in the
+  # secret store / env only, under the key named by cdse_credential_ref (default "cdse",
+  # env CDSE_INSTANCE_ID). The template holds the literal '__INSTANCE_ID__' sentinel, which
+  # the server substitutes at request time (never string-format; that would collide with
+  # {z}/{y}/{x}). Recommended template (WMTS, tile coords as query params, z/y/x order):
+  #   https://sh.dataspace.copernicus.eu/ogc/wmts/__INSTANCE_ID__?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}
+  # CDSE is considered configured IFF cdse_enabled is true AND template + attribution +
+  # layer + tile_matrix_set are all non-blank (partial config refuses loudly at startup).
+  # The template MUST also contain the literal '__INSTANCE_ID__' sentinel: an enabled CDSE
+  # template without it is REFUSED at startup (CDSE_TEMPLATE_MISSING_INSTANCE_ID);
+  # otherwise every tile request would go upstream with no instance id and fail silently.
+  cdse_enabled: true
+  # Which secret-store key to resolve for the instance id. Default is the fixed provider
+  # name "cdse" (env fallback CDSE_INSTANCE_ID). The value itself is NEVER here.
+  cdse_credential_ref: "cdse"
+  cdse_tiles_url_template: "https://sh.dataspace.copernicus.eu/ogc/wmts/__INSTANCE_ID__?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}"
+  # Attribution string the map must display (Copernicus Sentinel attribution is a ToS
+  # requirement). REQUIRED (non-blank) for CDSE to be considered configured.
+  cdse_tiles_attribution: "Contains modified Copernicus Sentinel data [Year]"
+  cdse_layer: "TRUE_COLOR"
+  cdse_tile_matrix_set: "PopularWebMercator256"
+  cdse_priority: "mostRecent"
+  cdse_max_cloud_cover_pct: 100.0
+  cdse_max_date_span_days: 366
+  cdse_show_logo: false             # true = let Sentinel Hub stamp its logo on every tile (the attribution bar names the imagery year)
+  cdse_min_date: "2015-06-23"       # ISO date; an earlier `dates` value is refused (Sentinel-2A first light)
+  cdse_upstream_timeout_s: 20.0
+
+  # Per-provider native max zoom. Keys are the backend tile provider id.
+  # Provide the FULL map, or omitted providers fall back to basemap_max_zoom (global default 15).
+  # google-satellite proxies via 'google' (no separate key).
+  basemap_provider_max_zoom:
+    osm: 19       # OSM standard max
+    google: 22    # Google Map Tiles API 2D ceiling (serves 0-22 where imagery exists)
+    satellite: 20 # generic provider: set to your satellite source's real max
+    planet: 18    # Planet global_monthly gmap documented max
+    cdse: 14      # CDSE WMTS native ceiling (Sentinel-2 10 m)
+    light: 20     # CARTO light_all raster ceiling
+
+  # Google auth probe gating for keyed listing in /api/basemap/capabilities.
+  # If disabled, Google listing falls back to key-exists behavior (legacy mode).
+  google_auth_probe_enabled: true
+  # Dedicated probe timeout (seconds), clamped to [0.5, 20.0].
+  google_auth_probe_timeout_s: 3.0
+  # Positive authorization verdict TTL (seconds), clamped to [60, 86400].
+  google_auth_probe_ok_ttl_s: 3600
+  # Negative/indeterminate verdict TTL (seconds), clamped to [10, 86400].
+  # May exceed ok_ttl and is still valid.
+  google_auth_probe_fail_ttl_s: 300
+
+demo:
+  # [restart]
+  # `parity_state` feeds the /api/health message about how the results are labelled. "production" means the
+  # data and scripts are in public production and alerts are first-class; it drives only the layer `validated`
+  # label, and the precompute requires alerts under every value.
+  # The banner makes no claim of equivalence with any other product; the only statement it makes is
+  # banner_message's. Change the wording here, in this one place.
+  parity_state: "production"
+  banner_message: "Results computed using methods adapted from WRI's published scripts"
+
+ui:
+  # [restart]
+  show_eudr_badge: false   # display-only [EUDR] badge on the POST-2020 RISK ASSESSMENT tab (no analysis/export effect)
+  # [restart] The one folder saved map configurations (.mpky files) are kept in; the Configuration panel lists
+  # exactly what is in it. A POSIX path or a Windows drive path (C:\folder). null = ./data/map-configurations
+  # (beside datasets.source_store_path).
+  map_configurations_dir: null
+  # CONFIG-EDITOR WARNING: `cell_px` VARYING ACROSS BANDS IS THE ONE PLACE A
+  # CONFIG EDIT CAN REINTRODUCE THE DEFECT OF INCONSISTENT MAP RENDERING.
+  # Three zoom bands with three different `cell_px` values would give the map three different
+  # visual languages, created by a file edit, with no code change and no test going red.
+  # The column is defaulted-constant deliberately: leave it 4. Only the four numeric columns
+  # are accepted: no expressions, callables or conditionals may appear in a band row; the loader rejects
+  # them. The table is validated at load by both validators (including the
+  # CSS-px derived-footprint floor), and a refusal renders nothing.
+  # Margin for the shipped seven rows: every
+  # band clears the CSS-px derived-footprint floor, narrowest at the coarsest bands
+  # (z0-2 agg 60000 and z3-5 agg 7500 at ~4.27 px, ~6.7% above the 4 px floor).
+  # A projection constant above ~163,840 flips the coarsest bands from RENDERING to
+  # REFUSING: work out the slack BEFORE editing, not after the app refuses to start.
+  render_bands:
+    - { zoom_min: 16, zoom_max: 22, agg: 1,     cell_px: 4 }
+    - { zoom_min: 13, zoom_max: 15, agg: 8,     cell_px: 4 }
+    - { zoom_min: 12, zoom_max: 12, agg: 16,    cell_px: 4 }
+    - { zoom_min:  9, zoom_max: 11, agg: 125,   cell_px: 4 }
+    - { zoom_min:  6, zoom_max:  8, agg: 960,   cell_px: 4 }
+    - { zoom_min:  3, zoom_max:  5, agg: 7500,  cell_px: 4 }
+    - { zoom_min:  0, zoom_max:  2, agg: 60000, cell_px: 4 }
+  # ef_palette_anchor: how the client anchors the emission-factor look-back year palette.
+  # "absolute" = fixed calendar-year ramp (default); "latest" = ramp relative to the latest year.
+  # Anything else is refused at load. Served to the client through /api/meta ef_lookback.palette_anchor.
+  ef_palette_anchor: absolute
+  hysteresis_zoom: 0.5            # tuning value (config, not a literal); proven non-oscillating for a given h
+  projection_m_per_px_z0: 156543.03   # ONE declared value; neither the server nor the client recomputes it
+
+# Large-AOI async precompute drain worker.
+viz_worker:
+  # [restart]
+  # `enabled: false` is the ONE explicit way to turn the worker off. Leaving it true
+  # with poll_interval_s: 0 is rejected at config load, because that combination reads as ON
+  # while never scheduling the drain loop (the worker would ship dark).
+  enabled: true
+  poll_interval_s: 30
+  batch_limit: 8
+  max_concurrent_locations: 1
+  # Staleness watchdog: a Processing row whose updated_at froze past this SIZE-SCALED
+  # threshold is failed as worker_died and becomes one-click retryable.
+  #   threshold_s = min(stale_processing_timeout_s, max(stale_floor_s,
+  #                   ceil(stale_multiplier * est_bytes / stale_bytes_per_s)))
+  # stale_processing_timeout_s is the ABSOLUTE CEILING; est_bytes = footprint.estimate_window_bytes.
+  stale_processing_timeout_s: 1800
+  stale_bytes_per_s: 3550
+  stale_multiplier: 4
+  stale_floor_s: 300
+  per_location_timeout_s: 600
+  reclaim_on_startup: true
+
+
+
+# The global grid store (the map's one shared lattice); it IS the map path.
+viz:
+  # [restart] unless marked live: read at config load, so a change applies after a restart.
+  # The global grid's TIER SET, native first. This is NOT analysis.tier_factor_ladder: they are two
+  # different facts (the pyramid's materialisation set vs the global grid's tier set), and nothing
+  # reads both for one decision. Checked at load: every factor divides the native-grid gcd,
+  # divides 64 or is divided by 64 (the nesting check, so a footprint is a union of whole cells of every
+  # tier <= 64), and is <= 65,535 (the u32 lane bound). Opt-in steps: 2, 4, 32, 320, 960,
+  # 4800, 14400.
+  tier_factors: [1, 8, 16, 64]
+  # The on-demand calculation executor's thread count (>= 1). Created in the
+  # lifespan beside the viz-drain thread, ONLY when the process is single-worker
+  # (WEB_CONCURRENCY == 1); read once at start, so it is restart-bound. A calculation job outlives the
+  # request that submitted it.
+  jit_workers: 2
+  # The job table's RAM cap in MiB (> 0), read at every job insert. The table holds the tiles of a
+  # publish that was refused (storage limit, disk reserve, a clear epoch change after 3 restarts),
+  # served only to a request carrying that job's id. Over the cap the OLDEST FINISHED job's tiles are
+  # dropped first (a computing job is never dropped, and a lone finished job keeps its tiles); a poll
+  # on a dropped job answers `expired` and the client re-ensures. This is not eviction: the table holds
+  # exactly the results that must not persist, and no stored visualization data is removed.
+  jit_cache_mb: 256
+  # The map store's own size limit in GiB (> 0), read at every pass. A pass whose incoming bytes
+  # would push the store's size over this limit is refused `not_stored_storage_limit` and publishes
+  # nothing: its tiles go to the job table for the requesting session. Settings has a card that edits it.
+  grid_store_max_gb: 2.0               # [live]
+
+# The "?" menu of the app (About, User guide, Downloads).
+help:
+  # [restart]
+  # The contact address that About shows.
+  contact_email: "info@orchestratedcommons.org"
+  # The Downloads entry links to the latest image file of each build, and to its .sha256 check file. Use
+  # http(s) URLs that you can point at each new edition (a redirect or a shared-folder link). An empty value
+  # uses the link built into the app (app/config_help.py, BUILTIN_DOWNLOADS); when that is empty too, the menu
+  # says that no download link is set. amd64: Windows or Linux on Intel or AMD, and Intel Macs. arm64: Windows
+  # on ARM and Apple Silicon Macs.
+  downloads:
+    amd64:
+      url: ""
+      checksum_url: ""
+    arm64:
+      url: ""
+      checksum_url: ""
+  # Direct links to the one-command install and upgrade scripts: install-luca.ps1 (windows) and install-luca.sh
+  # (mac_linux). An empty value uses the link built into the app (app/config_help.py, BUILTIN_INSTALL_SCRIPTS);
+  # when that is empty too, the Downloads entry says that the scripts are in the download folders. With a link set,
+  # the entry also shows a copy-paste command and a "verify first" pair (download, show the SHA-256, run).
+  # Built-in links: https://luca.orchestratedcommons.org/install-luca.ps1 (windows) and https://luca.orchestratedcommons.org/install-luca.sh (mac_linux).
+  install_scripts:
+    windows: ""
+    mac_linux: ""

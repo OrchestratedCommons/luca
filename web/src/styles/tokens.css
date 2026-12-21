@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * The data-layer and driver colours are derived from (not a precise implementation of)
+ * World Resources Institute's Global Nature Watch Horizon product
+ * (https://horizon.globalnaturewatch.org/). The app chrome uses the Orchestrated
+ * Commons teal. Modified for LUC Analytics; see NOTICE. */
+
+/* web/src/styles/tokens.css — locked token layer
+ * SINGLE SOURCE OF TRUTH. Do not edit values without agreement from the maintainers.
+ * Invariant: UI actions use --luc-chrome-* ONLY; datasets use --luc-data-* ONLY.
+ * No dataset may use the chrome hue. */
+:root {
+  /* Chrome (UI actions: buttons, links, active tab, focus rings, form focus) */
+  --luc-chrome: #1A6E7F;          /* primary / action */
+  --luc-chrome-strong: #145866;   /* hover / pressed / active text */
+  --luc-chrome-soft: #E3F1F4;     /* selected fills, tints */
+  --luc-chrome-soft-strong: #A9D3DC;
+  --oc-ink: #13233A;
+  --oc-signal: #E07A3A;           /* brand mark only */
+
+  /* Dataset hue registry (fixed, global; one hue per dataset everywhere) */
+  --luc-data-sbtn: #177e4e;       /* SBTN Natural Forest — green */
+  --luc-data-jrc: #6366f1;        /* JRC Forest Cover — indigo */
+  --luc-data-eftcl: #e8590c;      /* Tree Cover Loss counted for emissions (EF look-back layer) */
+  --luc-data-tcl: #ff1db4;        /* Tree cover loss — magenta (distinct from alert ramp) */
+  --luc-data-alert-highest: #c92a6d; /* Alerts confidence — highest anchor */
+  --luc-data-alert-high: #dc6699; /* Alerts confidence — high (native high tint) */
+  --luc-data-alert-density: #cf2f74; /* Alerts confidence — coarse density */
+  --luc-data-alert-mid1: #b23168;
+  --luc-data-alert-mid2: #c14d80;
+  --luc-data-alert-mid3: #e0699a;
+  --luc-data-alert-low: #f6c2d6;
+  --luc-data-parcels: #c6ec6a;    /* Location parcels — lime */
+
+  /* Map selection */
+  --luc-selection: #ffd400;       /* active parcel halo; row-select @25% alpha */
+
+  /* Driver-class palette (PROVISIONAL: exact hex sampling pending;
+   * tokenized here preserving the lossChart.ts values — not a hue change). */
+  --luc-driver-perm-agric:   #e8710a;
+  --luc-driver-hard-commod:  #d93025;
+  --luc-driver-shift-cult:   #f9ab00;
+  --luc-driver-logging:      #1a73e8;
+  --luc-driver-wildfire:     #c5221f;
+  --luc-driver-settle-infra: #5f6368;
+  --luc-driver-other-nat:    #188038;
+
+  /* Neutrals */
+  --luc-bg: #f7f9f8;
+  --luc-surface: #ffffff;
+  --luc-on-ink: #FFFFFF;
+  --luc-hairline: #e3e8e6;
+  --luc-border: #c9d2ce;
+  --luc-muted-light: #9aa5ae;
+  --luc-muted: #5f6b7a;
+  --luc-mid: #44505e;
+  --luc-ink: #1f2937;
+
+  /* Semantic (used by error/warn surfaces) */
+  --luc-ok: #1e8e3e;
+  --luc-ok-bg: #e6f4ea;
+  --luc-warn-ink: #8a5a00;
+  --luc-warn-bg: #fff7e0;
+  --luc-err: #c0261f;
+  --luc-err-bg: #fdecea;
+  --luc-err-strong: #9e1c17;
+  --luc-err-border: #d4564d;
+  --luc-info: #2563eb;
+  --luc-info-bg: #e8f0fe;
+
+  /* In-progress update status: the burnt-orange "Updating" status colour. ONE pair, consumed by both the
+   * Lists "Updating" chip and the results progress line; neither consumer carries the hex literal. */
+  --luc-status-updating: #a84300;
+  --luc-status-updating-bg: #fdf0e6;
+
+  /* Geometry */
+  --luc-radius: 6px;
+  --luc-radius-lg: 10px;
+  --luc-shadow-1: 0 1px 3px rgba(16,24,32,.10);
+  --luc-shadow-2: 0 4px 16px rgba(16,24,32,.16);
+
+  /* Typography (Inter throughout) */
+  --luc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

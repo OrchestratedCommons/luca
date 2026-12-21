@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "access": {
+    "lockedHeading": "Chave de acesso necessária",
+    "lockedBody": "Este servidor do LUC Analytics pede uma chave de acesso.\nAbra o LUC Analytics pelo atalho \"LUC Analytics\" na área de trabalho ou no menu Iniciar, ou pelo link que você salvou nos favoritos.\nSe não tiver nenhum dos dois, execute o instalador de novo: ele abre o aplicativo para você.\n<br><small>Administradores: a chave está em <code>/data/state/access-key</code>.</small>",
+    "keyMissingHeading": "Chave de acesso indisponível",
+    "keyMissingBody": "Este servidor do LUC Analytics exige uma chave de acesso, mas não consegue mais lê-la (o arquivo da chave pode ter\nsido excluído). Reinicie o servidor: ele gera uma nova chave e exibe um novo link.",
+    "requiredDetail": "Chave de acesso necessária.",
+    "unavailableDetail": "Chave de acesso indisponível; reinicie o servidor.",
+    "welcomeHeading": "O LUC Analytics está pronto",
+    "welcomeBody": "O LUC Analytics está pronto neste computador. <strong>Salve o link abaixo nos seus favoritos</strong>: é o seu caminho de volta.\nMantenha-o privado: qualquer pessoa com este link pode usar o aplicativo. O instalador também colocou um atalho \"LUC Analytics\" na sua área de trabalho.\nNão é suportado pela WRI. O LUC Analytics é um projeto independente. O World Resources Institute (WRI) não o endossa, apoia ou mantém. Envie dúvidas e erros para info@orchestratedcommons.org (observe que não há compromisso de suporte).",
+    "welcomeOpen": "Abrir o LUC Analytics",
+    "welcomeCopy": "Copiar link",
+    "welcomeNext": "A seguir: insira a sua chave da AWS em Configurações > Credenciais.",
+    "welcomeKeyExisting": "A chave da AWS existente será usada, a menos que você escolha inserir uma nova chave.",
+    "welcomeKeyKeep": "Continuar sem alterar a chave",
+    "welcomeKeyNew": "Inserir uma nova chave"
+  },
+  "ef": {
+    "yieldNeeded": "Falta a produtividade de {year}: adicione-a para calcular o fator de emissões."
+  },
+  "attribution": {
+    "gnwCitation": "Global Nature Watch. {year}. World Resources Institute. Acessado em {date}.",
+    "methodNote": "Calculado com o LUC Analytics, um projeto independente, usando métodos adaptados dos scripts publicados pelo WRI (post2020.py, ghg.py, GNW Self-Hosted Monitoring). O WRI não endossa este projeto nem seus resultados.",
+    "syntheticNote": "Dados sintéticos de demonstração gerados pelo LUC Analytics. Nenhum conjunto de dados do WRI foi lido para estes números.",
+    "termsLine": "O uso destes dados está sujeito aos Termos de Uso Especiais do WRI para GNW Self-Hosted Monitoring: {url}",
+    "jrcLicense": "Gratuito, sem restrição de uso (Regulamento Copernicus da Comissão Europeia)",
+    "datasets": {
+      "tcl": "Perda de cobertura arbórea",
+      "drivers": "Causas dominantes da perda florestal",
+      "sbtn": "Florestas naturais SBTN",
+      "jrc": "Cobertura florestal global JRC 2020",
+      "alerts": "Alertas integrados de perturbação globais",
+      "emissions": "Emissões brutas (modelo de fluxo de carbono florestal)"
+    },
+    "components": {
+      "integrated": "Alertas integrados",
+      "gladl": "GLAD-L",
+      "glads2": "GLAD-S2",
+      "radd": "RADD",
+      "distalert": "DIST-ALERT"
+    },
+    "machineTranslatedNote": "O texto deste arquivo foi traduzido automaticamente e pode conter erros."
+  },
+  "dataUsed": {
+    "notRecorded": "vigência não registrada",
+    "dateNotRecorded": "data não registrada",
+    "allDatasets": "(todos)",
+    "latestProfile": "Mais recente (manifesto)",
+    "latestNotRead": "Configuração {name}, de uma lista salva da WRI (não lida quando a execução começou)",
+    "modified": "{name} (alterado)",
+    "noProfile": "nenhum"
+  },
+  "errors": {
+    "listNotFound": "Lista '{list_id}' não encontrada",
+    "locationNotFound": "Local {loc_id} não encontrado na lista '{list_id}'",
+    "listNameEmpty": "O nome da lista não pode ficar vazio",
+    "listNameTooLong": "Nome da lista longo demais (máx. {max} caracteres)",
+    "locationNameEmpty": "O nome do local não pode ficar vazio",
+    "locationNameTooLong": "Nome do local longo demais (máx. {max} caracteres)",
+    "annotationTooLong": "Anotação longa demais (máx. {max} caracteres)",
+    "alertsWindowUnavailable": "Janela de alertas indisponível para esta lista"
+  },
+  "importCsv": {
+    "denominator": "{errors} erros de {total}",
+    "columnOrder": "Ordem",
+    "columnName": "Nome",
+    "columnPhase": "Fase",
+    "columnStatus": "Situação",
+    "columnErrorCode": "Código de erro",
+    "columnErrorNumber": "Número do erro",
+    "columnExplanation": "Explicação",
+    "phaseParse": "Análise sintática",
+    "phaseAnalysis": "Análise",
+    "statusOk": "Correto",
+    "statusError": "Erro",
+    "error": {
+      "GEOMETRY_INVALID": "Linha {row}: não foi possível ler a geometria do local.",
+      "POINT_SIZE_REQUIRED": "Linha {row}: Ponto sem tamanho",
+      "SIZE_VALUE_INVALID": "Linha {row}: falta um valor de tamanho, é zero ou é grande demais para ser usado.",
+      "GEOMETRY_NOT_AREA": "Linha {row}: Objeto de linha",
+      "GEOMETRY_SELF_INTERSECTION": "Linha {row}: Autointerseção",
+      "GEOMETRY_PINCHED": "Linha {row}: Forma estrangulada",
+      "GEOMETRY_SPIKE": "Linha {row}: Ponta de largura zero",
+      "GEOMETRY_PARTS_SHARE_EDGE": "Linha {row}: Bordas compartilhadas",
+      "GEOMETRY_PARTS_OVERLAP": "Linha {row}: Partes sobrepostas",
+      "GEOMETRY_HOLE_CROSSING": "Linha {row}: Buraco que cruza",
+      "GEOMETRY_HOLE_OUTSIDE": "Linha {row}: Buraco mal posicionado",
+      "GEOMETRY_HOLES_SPLIT": "Linha {row}: Dividida por buracos",
+      "GEOMETRY_TOO_SMALL": "Linha {row}: Parcela pequena demais",
+      "ANALYSIS_ERROR": "Linha {row}: a análise falhou para este local.",
+      "DATASETS_UNAVAILABLE": "Linha {row}: não há cobertura de dados para este local.",
+      "EF_LOSS_LAYER_MISSING": "Linha {row}: Sem dados de perda de cobertura arbórea",
+      "SOURCE_CRS_UNREADABLE": "Linha {row}: Não foi possível converter o sistema de coordenadas do conjunto de dados",
+      "SOURCE_AREA_CRS": "Linha {row}: Conjunto de dados de área fora de WGS 84",
+      "INTERNAL": "Linha {row}: a análise falhou por um motivo não reconhecido.",
+      "LEGACY_UNCODED": "Linha {row}: este local falhou e o motivo não foi registrado de uma forma que possamos classificar."
+    }
+  },
+  "language": {
+    "machineTranslatedNotice": "Esta interface foi traduzida automaticamente e pode conter erros."
+  }
+}

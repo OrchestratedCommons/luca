@@ -1,0 +1,147 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The "?" menu of the top bar, its two dialogs, and the user guide / license pages. */
+
+.help-menu {
+  position: relative;
+  margin-left: 0.5rem;
+}
+
+.help-menu-button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--luc-border);
+  background: transparent;
+  color: var(--luc-mid);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.help-menu-button:hover,
+.help-menu-button[aria-expanded='true'] {
+  background-color: var(--luc-chrome-soft);
+  color: var(--luc-chrome);
+}
+
+.help-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 11rem;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+}
+
+.help-menu-list button {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  font: inherit;
+  color: var(--luc-mid);
+  cursor: pointer;
+}
+
+.help-menu-list button:hover,
+.help-menu-list button:focus {
+  background-color: var(--luc-chrome-soft);
+  color: var(--luc-chrome);
+}
+
+.help-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 32, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 1rem;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.help-dialog {
+  width: 100%;
+  max-width: 34rem;
+  background: #fff;
+  border: 2px solid #4a5560;
+  border-radius: 0.4rem;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.help-dialog h2 { font-size: 1.1rem; margin: 0.2rem 0 0.6rem; }
+.help-dialog h3 { font-size: 1rem; margin: 0.8rem 0 0.3rem; }
+.help-dialog-actions { display: flex; justify-content: flex-end; margin-top: 0.8rem; }
+.help-about-name { display: flex; align-items: center; gap: 0.5rem; }
+
+.help-beta-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--luc-chrome-soft);
+  color: var(--luc-chrome-strong);
+}
+
+.help-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0; }
+.help-facts dt { font-weight: 600; }
+.help-facts dd { margin: 0; overflow-wrap: anywhere; }
+.help-legal-links, .help-download-list { margin: 0; padding-left: 1.2rem; }
+.help-download-list li { margin: 0.4rem 0; }
+.help-download-label { display: block; font-weight: 600; }
+.help-download-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.help-download-missing { color: var(--luc-mid); font-style: italic; }
+.help-install-cmd p { margin: 0.3rem 0; }
+.help-install-cmd pre {
+  margin: 0.2rem 0;
+  padding: 0.3rem 0.5rem;
+  background: var(--luc-chrome-soft);
+  border-radius: 0.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.help-install-cmd summary { cursor: pointer; }
+
+.guide-page {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.guide-nav { flex: 0 0 15rem; position: sticky; top: 0; }
+.guide-nav ul { list-style: none; margin: 0; padding: 0; }
+.guide-nav li { margin: 0.2rem 0; }
+.guide-nav a { display: block; padding: 0.3rem 0.5rem; border-radius: 4px; color: var(--luc-mid); text-decoration: none; }
+.guide-nav a.active { background: var(--luc-chrome-soft); color: var(--luc-chrome); font-weight: 600; }
+.guide-body { flex: 1; min-width: 0; max-width: 52rem; }
+.guide-body a { color: var(--luc-chrome); text-decoration: underline; }
+.guide-body a:visited { color: var(--luc-chrome); }
+.guide-body a:hover { color: var(--luc-chrome-strong); }
+.guide-body a:focus-visible { outline: 2px solid var(--luc-chrome); outline-offset: 2px; }
+.guide-fallback-note { background: var(--luc-chrome-soft); padding: 0.5rem 0.8rem; border-radius: 4px; }
+
+.markdown-view { line-height: 1.5; }
+.markdown-view pre { background: #f4f6f8; padding: 0.6rem 0.8rem; border-radius: 4px; overflow-x: auto; }
+.markdown-view code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+.markdown-view table { border-collapse: collapse; margin: 0.6rem 0; display: block; overflow-x: auto; }
+.markdown-view th, .markdown-view td { border: 1px solid var(--luc-border); padding: 0.3rem 0.5rem; text-align: left; }
+.markdown-view h1, .markdown-view h2, .markdown-view h3 { scroll-margin-top: 0.5rem; }
+
+.legal-page { max-width: 52rem; margin: 0 auto; }
+.legal-text { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+
+@media (max-width: 720px) {
+  .guide-page { flex-direction: column; }
+  .guide-nav { position: static; flex: none; width: 100%; }
+}

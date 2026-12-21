@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* web/src/styles/MapOverlaySurface.css — the overlay-only rules, scoped by [data-surface="overlay"].
+   Imported by MapView.tsx and OverlayMapView.tsx alongside their own sheets. */
+
+/* Scoping membership is by WHICH SURFACES RENDER a class (renderer-membership), NOT which
+   component declares it. Before scoping any further rule, apply that test.
+
+   Worked example — .map-identify-highlight: MapLayers mounts on BOTH surfaces
+   (in MapView.tsx), WHICH IS WHY A CENSUS OF EDITING COMPONENTS GETS
+   THIS WRONG. The guard in MapLayers.tsx (`surface === 'list'`) is what settles it
+   as OVERLAY-ONLY. THE MOUNT IS THE TRAP, THE GUARD IS THE ANSWER. */
+
+[data-surface="overlay"] .map-status.map-error {
+  color: var(--luc-err);
+  background-color: var(--luc-err-bg);
+}
+
+[data-surface="overlay"] .map-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--luc-border);
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  background: var(--luc-bg);
+}
+
+[data-surface="overlay"] .map-legend-item {
+  padding: 0.25rem 0;
+  color: var(--luc-mid);
+}
+
+/* List dialog (390x844): the map box is the container minus the locations list above it.
+   The inner map box was `height: 100%` of the outer .map-container while starting BELOW the .map-legend list, so its
+   bottom hung past the dialog by the list's height. Measured: outer 271..722, inner 408..859 (137px, the list's height).
+   Nothing had lived at the map's bottom edge except the credits, so the overhang went unseen until the chip block and its
+   sheet did. A flex column gives the map exactly the room the list leaves. */
+[data-surface="overlay"] .map-content > .map-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+[data-surface="overlay"] .map-container--overlay-map {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/* List dialog at phone width (390x844) with a sheet open: the stack under the rail did not fit, so the notice covered it.
+   Measured: the dialog is 600px on both surfaces, but here the map starts under the header AND the locations list, so the map was
+   314px; the stack under the rail needs notice 38 + sheet 120 + three 8px gaps = 182px and had 115px. The never-fold
+   notice cannot fold and the rail cannot move, so on a phone-width list dialog the dialog takes the height the viewport offers
+   and the list keeps two rows (it scrolls). The Location dialog is not touched. */
+@media (max-width: 480px) {
+  [data-surface="overlay"] .map-legend {
+    max-height: 56px;
+  }
+}
+
+/* The same budget problem at desktop width (1440x900, list dialog, Style sheet open). The dialog was 600px tall on
+   both surfaces, and the list dialog spends ~137px of it on the locations list, so its map was ~369px (the Location dialog's ~536px):
+   the Style sheet sat at its 120px floor with a 71px body over 240px of boundary and halo controls. The list dialog takes 90vh at
+   every width (not only phone width). The Location dialog is not touched. */
+[data-surface="overlay"] .map-content {
+  height: 90vh;
+}

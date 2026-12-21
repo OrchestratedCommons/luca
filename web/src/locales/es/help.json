@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "menu": {
+    "ariaLabel": "Ayuda",
+    "buttonLabel": "Ayuda (?)",
+    "about": "Acerca de",
+    "guide": "Guía del usuario",
+    "downloads": "Descargas"
+  },
+  "dialog": {
+    "close": "Cerrar"
+  },
+  "about": {
+    "title": "Acerca de {{app}}",
+    "beta": "Versión beta",
+    "version": "Versión",
+    "build": "Compilación",
+    "commitUnknown": "no registrada",
+    "license": "Licencia",
+    "contact": "Contacto",
+    "wriNote": "No cuenta con el apoyo de WRI. LUC Analytics es un proyecto independiente. El World Resources Institute (WRI) no lo respalda, no le presta apoyo ni lo mantiene. Envíe consultas y errores a info@orchestratedcommons.org (tenga en cuenta que no hay compromiso de soporte).",
+    "legalHeading": "Licencia y avisos",
+    "legal": {
+      "LICENSE": "Texto de la licencia",
+      "NOTICE": "Aviso",
+      "DATA-ATTRIBUTION": "Atribución de los datos",
+      "THIRD-PARTY-NOTICES": "Avisos de terceros"
+    },
+    "loadFailed": "No se pudo cargar la información de la aplicación."
+  },
+  "downloads": {
+    "title": "Descargar la aplicación",
+    "intro": "Cada enlace descarga el archivo de imagen más reciente de la aplicación para Docker Desktop (.tar.gz). El archivo de comprobación (.sha256) tiene su propio enlace. Descargue los dos archivos. Seleccione la compilación para su equipo.",
+    "amd64Win": "Windows o Linux (procesador Intel o AMD)",
+    "arm64": "Windows en ARM, o Mac con chip de Apple (M1 o posterior)",
+    "amd64Mac": "Mac con procesador Intel",
+    "download": "Descargar el archivo de imagen",
+    "checksum": "Archivo de comprobación (SHA-256)",
+    "notConfigured": "No hay un enlace de descarga para esta compilación.",
+    "howTo": "Cómo instalar la aplicación: guía del usuario, página 1",
+    "scriptsTitle": "Instalar o actualizar con un solo comando",
+    "scriptsIntro": "El script de instalación descarga el archivo de imagen más reciente, lo comprueba e inicia la aplicación. Si la aplicación ya está instalada, el script la actualiza y conserva sus datos. Para los pasos, consulte la guía del usuario, página 1.",
+    "scriptWindows": "Windows (con PowerShell)",
+    "scriptMacLinux": "Mac o Linux (Terminal)",
+    "scriptDownload": "Descargar {{file}}",
+    "scriptInFolder": "{{file}} está en la carpeta de descarga.",
+    "scriptRun": "Copie el comando y péguelo en la ventana. El comando descarga el script y lo ejecuta.",
+    "scriptVerify": "Verificar el script (opcional, recomendado)",
+    "scriptVerifyIntro": "Opcional, recomendado si desea confirmar que el script de instalación no se ha modificado desde su publicación. El primer comando descarga el script y muestra su valor SHA-256. Compárelo con el valor de la página de descarga. Si los valores son iguales, ejecute el segundo comando. El script de instalación comprueba automáticamente el archivo de imagen de la aplicación.",
+    "loadFailed": "No se pudieron cargar los enlaces de descarga."
+  },
+  "guide": {
+    "contents": "Páginas de la guía del usuario",
+    "englishFallback": "Esta página no está disponible en su idioma. Se muestra en inglés.",
+    "loadFailed": "No se pudo cargar la página de la guía del usuario."
+  },
+  "legal": {
+    "loadFailed": "No se pudo cargar el archivo."
+  }
+}

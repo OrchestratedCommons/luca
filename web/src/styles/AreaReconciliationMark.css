@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The not-reconciled mark.
+ *
+ * Inline, non-blocking, quiet style: this is a WARNING beside a
+ * value, never a refusal. Deliberately NO alarm colour (no red/amber background, no border,
+ * no badge fill) — it uses the same muted chrome as every other advisory in the app, so an
+ * unreconciled number reads as "we cannot vouch for this", not as an error state. */
+
+.area-reconciliation-mark {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--luc-muted);
+  white-space: normal;
+  text-align: right;
+  cursor: help;
+}
+
+.area-reconciliation-mark-glyph {
+  margin-right: 0.2em;
+  font-size: 0.95em;
+  color: var(--luc-chrome);
+}
+
+.area-reconciliation-mark-text {
+  font-style: italic;
+}
+
+/* In the drawer's identity line the mark sits inline after the total-area value rather
+ * than stacked under a right-aligned table cell. */
+.identity-section .area-reconciliation-mark {
+  display: inline;
+  margin-top: 0;
+  margin-left: 0.4rem;
+  text-align: left;
+}

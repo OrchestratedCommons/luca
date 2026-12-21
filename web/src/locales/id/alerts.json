@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "presets": {
+    "ariaLabel": "Prasetel rentang peringatan"
+  },
+  "tab": {
+    "recentDisturbanceAlerts": "PERINGATAN GANGGUAN TERBARU",
+    "emissionsFactor": "FAKTOR EMISI"
+  },
+  "results": {
+    "postTab": "PENILAIAN RISIKO PASCA-2020",
+    "locationsCount": "{{n}} lokasi",
+    "commodityLabel": "Komoditas:",
+    "analysisUpdated": "Analisis diperbarui:",
+    "loadFailed": "Gagal memuat daftar",
+    "listNotFound": "Daftar tidak ditemukan",
+    "listNotFoundId": "Daftar '{{id}}' tidak ditemukan"
+  },
+  "chip": {
+    "alertsPrefix": "Peringatan",
+    "customSuffix": "(kustom)",
+    "startDate": "Tanggal mulai:",
+    "endDate": "Tanggal akhir:"
+  },
+  "window": {
+    "dataEndCaption": "Peringatan dihitung dari {{floor}} hingga {{stamp}}, tanggal terakhir dalam data peringatan. Kedua tanggal disertakan.",
+    "dateRangeControl": "Kontrol rentang tanggal",
+    "editionLine": "Edisi peringatan {{date}}",
+    "editionLineNoList": "Edisi peringatan gangguan {{date}}.",
+    "unconfirmedEndCaption": "Peringatan dihitung dari {{floor}} hingga {{stamp}}. Kedua tanggal disertakan. Tanggal terakhir dalam data peringatan tidak dapat dikonfirmasi saat daftar ini dijalankan. Jalankan ulang untuk menyertakan peringatan yang lebih baru.",
+    "customEndCaption": "Peringatan dihitung dari {{floor}} hingga {{stamp}}, tanggal akhir yang ditetapkan untuk analisis ini. Kedua tanggal disertakan."
+  }
+}

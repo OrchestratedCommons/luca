@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "menu": {
+    "ariaLabel": "Aide",
+    "buttonLabel": "Aide (?)",
+    "about": "À propos",
+    "guide": "Guide de l’utilisateur",
+    "downloads": "Téléchargements"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "about": {
+    "title": "À propos de {{app}}",
+    "beta": "Version bêta",
+    "version": "Numéro de version",
+    "build": "Compilation",
+    "commitUnknown": "non enregistrée",
+    "license": "Licence",
+    "contact": "Adresse de contact",
+    "wriNote": "Non pris en charge par le WRI. LUC Analytics est un projet indépendant. Le World Resources Institute (WRI) ne l'approuve pas, ne le soutient pas et ne le maintient pas. Envoyez vos questions et vos bogues à info@orchestratedcommons.org (notez qu'il n'y a aucun engagement d'assistance).",
+    "legalHeading": "Licence et avis",
+    "legal": {
+      "LICENSE": "Texte de la licence",
+      "NOTICE": "Avis",
+      "DATA-ATTRIBUTION": "Attribution des données",
+      "THIRD-PARTY-NOTICES": "Avis des tiers"
+    },
+    "loadFailed": "Impossible de charger les informations de l’application."
+  },
+  "downloads": {
+    "title": "Télécharger l’application",
+    "intro": "Chaque lien télécharge le fichier image le plus récent de l’application pour Docker Desktop (.tar.gz). Le fichier de contrôle (.sha256) a son propre lien. Téléchargez les deux fichiers. Sélectionnez la compilation pour votre ordinateur.",
+    "amd64Win": "Windows ou Linux (processeur Intel ou AMD)",
+    "arm64": "Windows sur ARM, ou Mac avec puce Apple (M1 ou plus récent)",
+    "amd64Mac": "Mac avec processeur Intel",
+    "download": "Télécharger le fichier image",
+    "checksum": "Fichier de contrôle (SHA-256)",
+    "notConfigured": "Aucun lien de téléchargement n’est défini pour cette compilation.",
+    "howTo": "Comment installer l’application : guide de l’utilisateur, page 1",
+    "scriptsTitle": "Installer ou mettre à jour avec une seule commande",
+    "scriptsIntro": "Le script d’installation télécharge le fichier image le plus récent, le contrôle et démarre l’application. Si l’application est déjà installée, le script la met à jour et conserve vos données. Pour les étapes, consultez le guide de l’utilisateur, page 1.",
+    "scriptWindows": "Windows (avec PowerShell)",
+    "scriptMacLinux": "Mac ou Linux (Terminal)",
+    "scriptDownload": "Télécharger {{file}}",
+    "scriptInFolder": "{{file}} se trouve dans le dossier de téléchargement.",
+    "scriptRun": "Copiez la commande et collez-la dans la fenêtre. La commande télécharge le script et l'exécute.",
+    "scriptVerify": "Vérifier le script (facultatif, recommandé)",
+    "scriptVerifyIntro": "Facultatif, recommandé si vous voulez confirmer que le script d'installation n'a pas été modifié depuis sa publication. La première commande télécharge le script et affiche sa valeur SHA-256. Comparez-la avec la valeur indiquée sur la page de téléchargement. Si les valeurs sont identiques, exécutez la deuxième commande. Le script d'installation contrôle automatiquement le fichier image de l'application.",
+    "loadFailed": "Impossible de charger les liens de téléchargement."
+  },
+  "guide": {
+    "contents": "Pages du guide de l’utilisateur",
+    "englishFallback": "Cette page n’est pas disponible dans votre langue. Elle s’affiche en anglais.",
+    "loadFailed": "Impossible de charger la page du guide de l’utilisateur."
+  },
+  "legal": {
+    "loadFailed": "Impossible de charger le fichier."
+  }
+}

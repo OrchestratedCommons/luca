@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "luc-analytics"
+version = "0.9.0b0"
+description = "LUC Analytics: land-use-change analysis of location lists against public zarr datasets, with a web UI"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+maintainers = [{ name = "Elliott Ichimura", email = "info@orchestratedcommons.org" }]
+dependencies = [
+    "fastapi>=0.111",
+    "httpx>=0.27",
+    "uvicorn[standard]>=0.29",
+    "duckdb>=0.10",
+    "pydantic>=2.12",
+    "pyyaml>=6.0",
+    "xarray",
+    "zarr==3.2.1",
+    "rioxarray",
+    "pyogrio",
+    "shapely>=2",
+    "pyproj",
+    "fsspec",
+    "s3fs",
+    "dask[array,dataframe]",
+    "defusedxml",
+    "openpyxl>=3.1",
+    "pandas",
+    "numpy",
+    "python-ulid",
+    "python-multipart>=0.0.9",
+    "cryptography>=42",
+    "click",
+    "zstandard>=0.22"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+    "httpx>=0.27"
+]
+
+[project.scripts]
+luc-analytics = "app.cli:cli"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+# The server's user-facing text catalog (app/i18n.py reads it).
+app = ["locales/*.json"]
+
+[tool.pytest.ini_options]
+# Collect only tests/ (the web app has its own vitest suite).
+testpaths = ["tests"]
+markers = [
+    "smoke: integration tests that need a local dataset copy (skipped when it is absent)",
+    "register: regression tests for previously fixed defects",
+    "memory_bounded: per-polygon memory-ceiling regression (large-chunk fixture; opt-in subprocess RSS test)"
+]

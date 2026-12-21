@@ -1,0 +1,146 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* "Run again with current data" dialog */
+.rerun-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.rerun-dialog {
+  background: var(--luc-surface, #fff);
+  color: var(--luc-ink, #1a1a1a);
+  border-radius: 8px;
+  padding: 20px 24px;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.rerun-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.rerun-dialog ul {
+  margin: 4px 0 12px;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+
+.rerun-billed {
+  border-left: 3px solid var(--luc-warning, #c27a00);
+  padding-left: 10px;
+  margin: 12px 0;
+}
+
+.rerun-ack {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.rerun-error {
+  color: var(--luc-err-strong, #9e1c17);
+}
+
+.rerun-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rerun-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rerun-section {
+  border-top: 1px solid var(--luc-border, #d8dee4);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.rerun-section h3 {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+}
+
+.rerun-heading-sentence {
+  margin: 0 0 6px;
+}
+
+.rerun-hint,
+.rerun-note {
+  color: var(--luc-muted, #5f6b7a);
+  font-size: 0.84rem;
+}
+
+.rerun-note {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--luc-chrome-soft-strong, #a9d3dc);
+}
+
+.rerun-change-hint {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--luc-muted, #5f6b7a);
+}
+
+.rerun-latest-switch {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.rerun-latest-switch.off {
+  background: var(--luc-surface, #fff);
+  color: var(--luc-chrome, #1a6e7f);
+  border: 1.5px solid var(--luc-chrome, #1a6e7f);
+}
+
+.rerun-latest-switch.on {
+  background: var(--luc-chrome-strong, #145866);
+  color: #fff;
+  border: 1.5px solid var(--luc-chrome-strong, #145866);
+}
+
+.rerun-latest-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rerun-status {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+}
+
+.rerun-status-on {
+  color: var(--luc-chrome-strong, #145866);
+  font-weight: 600;
+}
+
+.rerun-warn {
+  font-size: 0.88rem;
+  color: #8a4b00;
+  background: #fff4e0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 8px 0 0;
+}
+
+
+.rerun-updating {
+  color: var(--luc-muted, #5f6b7a);
+  font-style: italic;
+}

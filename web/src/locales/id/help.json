@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "mt": true,
+    "provenance": "llm-mt-firstpass-2026-07"
+  },
+  "menu": {
+    "ariaLabel": "Bantuan",
+    "buttonLabel": "Bantuan (?)",
+    "about": "Tentang",
+    "guide": "Panduan pengguna",
+    "downloads": "Unduhan"
+  },
+  "dialog": {
+    "close": "Tutup"
+  },
+  "about": {
+    "title": "Tentang {{app}}",
+    "beta": "Versi beta",
+    "version": "Versi",
+    "build": "Kompilasi",
+    "commitUnknown": "tidak tercatat",
+    "license": "Lisensi",
+    "contact": "Kontak",
+    "wriNote": "Tidak didukung oleh WRI. LUC Analytics adalah proyek independen. World Resources Institute (WRI) tidak mendukung, menyokong, atau memeliharanya. Kirim pertanyaan dan bug ke info@orchestratedcommons.org (perhatikan bahwa tidak ada komitmen dukungan).",
+    "legalHeading": "Lisensi dan pemberitahuan",
+    "legal": {
+      "LICENSE": "Teks lisensi",
+      "NOTICE": "Pemberitahuan",
+      "DATA-ATTRIBUTION": "Atribusi data",
+      "THIRD-PARTY-NOTICES": "Pemberitahuan pihak ketiga"
+    },
+    "loadFailed": "Informasi aplikasi tidak dapat dimuat."
+  },
+  "downloads": {
+    "title": "Unduh aplikasi",
+    "intro": "Setiap tautan mengunduh file image terbaru aplikasi untuk Docker Desktop (.tar.gz). File pemeriksaan (.sha256) memiliki tautannya sendiri. Unduh kedua file. Pilih kompilasi untuk komputer Anda.",
+    "amd64Win": "Windows atau Linux (prosesor Intel atau AMD)",
+    "arm64": "Windows di ARM, atau Mac dengan chip Apple (M1 atau lebih baru)",
+    "amd64Mac": "Mac dengan prosesor Intel",
+    "download": "Unduh file image",
+    "checksum": "File pemeriksaan (SHA-256)",
+    "notConfigured": "Belum ada tautan unduhan untuk kompilasi ini.",
+    "howTo": "Cara memasang aplikasi: panduan pengguna, halaman 1",
+    "scriptsTitle": "Pasang atau perbarui dengan satu perintah",
+    "scriptsIntro": "Skrip pemasangan mengunduh file image terbaru, memeriksanya, lalu memulai aplikasi. Jika aplikasi sudah terpasang, skrip memperbaruinya dan menyimpan data Anda. Untuk langkah-langkahnya, lihat panduan pengguna, halaman 1.",
+    "scriptWindows": "Windows (dengan PowerShell)",
+    "scriptMacLinux": "Mac atau Linux (Terminal)",
+    "scriptDownload": "Unduh {{file}}",
+    "scriptInFolder": "{{file}} ada di folder unduhan.",
+    "scriptRun": "Salin perintah dan tempelkan ke jendela. Perintah ini mengunduh skrip dan menjalankannya.",
+    "scriptVerify": "Verifikasi skrip (opsional, disarankan)",
+    "scriptVerifyIntro": "Opsional, disarankan jika Anda ingin memastikan skrip pemasangan tidak diubah sejak dipublikasikan. Perintah pertama mengunduh skrip dan menunjukkan nilai SHA-256-nya. Bandingkan dengan nilai di halaman unduhan. Jika nilainya sama, jalankan perintah kedua. Skrip pemasangan memeriksa file image aplikasi secara otomatis.",
+    "loadFailed": "Tautan unduhan tidak dapat dimuat."
+  },
+  "guide": {
+    "contents": "Halaman panduan pengguna",
+    "englishFallback": "Halaman ini tidak tersedia dalam bahasa Anda. Halaman ditampilkan dalam bahasa Inggris.",
+    "loadFailed": "Halaman panduan pengguna tidak dapat dimuat."
+  },
+  "legal": {
+    "loadFailed": "File tidak dapat dimuat."
+  }
+}

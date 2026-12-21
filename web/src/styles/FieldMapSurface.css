@@ -1,0 +1,143 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.field-map-surface {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field-map-panes {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  max-height: 28rem;
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+
+.field-map-pane {
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.6rem 0.7rem;
+  min-width: 0;
+}
+
+.field-map-pane h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--luc-muted);
+}
+
+.field-map-target-list,
+.field-map-column-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field-map-target-row,
+.field-map-column-row {
+  border: 1px solid color-mix(in srgb, var(--luc-border) 60%, transparent);
+  border-radius: 4px;
+  padding: 0.45rem 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-map-target-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.field-map-target-label {
+  font-size: 0.9rem;
+  color: var(--luc-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.field-map-dot {
+  color: var(--luc-border);
+  font-size: 0.75rem;
+}
+
+.field-map-dot.is-filled {
+  color: var(--luc-chrome);
+}
+
+.field-map-target-row select {
+  min-width: 0;
+}
+
+.field-map-method {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--luc-muted);
+}
+
+.field-map-uncertain {
+  color: var(--luc-warn-ink);
+}
+
+.field-map-chip {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--luc-muted);
+  background: color-mix(in srgb, var(--luc-border) 25%, white);
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  display: inline-block;
+}
+
+.field-map-optional-toggle,
+.field-map-samples-toggle {
+  background: none;
+  border: 1px solid var(--luc-border);
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.field-map-column-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.field-map-column-values {
+  color: var(--luc-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-map-not-used {
+  color: var(--luc-muted);
+  font-size: 0.82rem;
+}
+
+.field-map-mapped-to {
+  color: var(--luc-ink);
+  font-size: 0.82rem;
+}
+
+.field-map-complete {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--luc-ink);
+}
+
+.field-map-empty p {
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .field-map-panes {
+    grid-template-columns: 1fr;
+  }
+}
